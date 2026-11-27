@@ -109,9 +109,9 @@ export function MethodologyPage({
       'पारम्परिक-नियमाः मूलस्रोत-उल्लेखाः च प्रदत्त-CSV तः गृहीताः तथा स्वतन्त्रतया अपुष्टाः सन्ति।',
     ],
     [
-      'Map marker positions are schematic; the India outline is from Natural Earth low-res reference data.',
-      'मानचित्र के संकेतक स्थान उदाहरणार्थ हैं; भारत की बाहरी रेखा Natural Earth के कम रिज़ॉल्यूशन वाले संदर्भ डेटा से है।',
-      'मानचित्र-चिह्नस्थानानि सांकेतिकानि सन्ति; भारतरेखा Natural Earth न्यूनविभेदन-सन्दर्भात् गृहीता।',
+      'Map marker positions are schematic; the India map uses a complete schematic reference outline (including Jammu & Kashmir and Ladakh).',
+      'मानचित्र के संकेतक स्थान उदाहरणार्थ हैं; भारत का मानचित्र संपूर्ण जम्मू-कश्मीर और लद्दाख सहित पूर्ण संदर्भ रेखा दर्शाता है।',
+      'मानचित्र-चिह्नस्थानानि सांकेतिकानि सन्ति; भारतमानचित्रं सम्पूर्ण-जम्मूकश्मीर-लद्दाखसहितां सन्दर्भरेखां दर्शयति।',
     ],
   ];
 

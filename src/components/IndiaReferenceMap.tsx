@@ -18,7 +18,7 @@ import { anomalyColor, getPalette } from './UiPrimitives';
 type AnchorRegion = Exclude<RegionName, 'All India'>;
 
 const SVG_W = 540;
-const SVG_H = 520;
+const SVG_H = 536;
 const PAD = 24;
 
 function project(lon: number, lat: number): [number, number] {
@@ -281,7 +281,7 @@ export function IndiaReferenceMap({
             &gt; +10% ({t(lang, 'above')})
           </span>
         </div>
-        <span className="text-[var(--ink-subtle)]">Natural Earth 110m ref</span>
+        <span className="text-[var(--ink-subtle)]">India reference outline</span>
       </div>
     </div>
   );

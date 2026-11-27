@@ -101,7 +101,7 @@ export const TEXT: Record<Language, Record<string, string>> = {
     atlas_desc:
       'Geographic reference view with schematic regional markers. These markers are NOT climate-zone boundaries or district-level measurements.',
     outline_notice:
-      'Natural Earth low-resolution reference outline. Markers are representative label locations, not the extent or centroid of measured rainfall regions.',
+      'Complete schematic India reference outline (including full Jammu & Kashmir and Ladakh). Markers are representative label locations, not the extent or centroid of measured rainfall regions.',
     map_legend:
       'Marker colour indicates historical rainfall anomaly; All India is a separate overlapping summary, not a sixth geographical zone.',
     compare_year: 'Compare with year',
@@ -271,7 +271,7 @@ export const TEXT: Record<Language, Record<string, string>> = {
     atlas_desc:
       'नक्शे पर क्षेत्रीय संकेतक केवल संदर्भ के लिए हैं। वे वर्षा-क्षेत्र की सीमाएँ या जिलास्तरीय माप नहीं हैं।',
     outline_notice:
-      'कम रिज़ॉल्यूशन वाला संदर्भ मानचित्र (Natural Earth)। संकेतक प्रतिनिधि स्थान हैं, मापित क्षेत्र का विस्तार या केंद्र नहीं।',
+      'भारत का पूर्ण संदर्भ मानचित्र (संपूर्ण जम्मू-कश्मीर और लद्दाख सहित)। संकेतक प्रतिनिधि स्थान हैं, मापित क्षेत्र का विस्तार या केंद्र नहीं।',
     map_legend:
       'संकेतक का रंग ऐतिहासिक वर्षा विचलन दिखाता है। अखिल भारत अन्य क्षेत्रों को समाहित करने वाला अलग सारांश है।',
     compare_year: 'इस वर्ष से तुलना करें',
@@ -441,7 +441,7 @@ export const TEXT: Record<Language, Record<string, string>> = {
     atlas_desc:
       'भौगोलिक-सन्दर्भदृष्टिः सांकेतिक-क्षेत्रचिह्नैः सह। एतानि चिह्नानि जलवायुक्षेत्र-सीमाः अथवा जिलास्तरीय-मापनानि न सन्ति।',
     outline_notice:
-      'न्यून-विभेदन-सन्दर्भरेखा (Natural Earth)। चिह्नानि प्रतिनिधि-स्थानानि एव, न तु मापित-वृष्टिक्षेत्रस्य विस्तारः केन्द्रं वा।',
+      'भारतस्य पूर्ण-सन्दर्भरेखा (सम्पूर्ण-जम्मूकश्मीर-लद्दाखसहिता)। चिह्नानि प्रतिनिधि-स्थानानि एव, न तु मापित-वृष्टिक्षेत्रस्य विस्तारः केन्द्रं वा।',
     map_legend:
       'चिह्नवर्णः ऐतिहासिक-वृष्टिविचलनं दर्शयति। अखिलभारतम् अन्यक्षेत्राणां समष्टि-सारांशः अस्ति, न तु षष्ठं पृथक् भूक्षेत्रम्।',
     compare_year: 'अनेन वर्षेण तुलयत',
