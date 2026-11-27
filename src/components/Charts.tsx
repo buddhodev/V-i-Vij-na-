@@ -29,12 +29,11 @@ import {
   type Language,
   type ModelName,
   type RegionName,
-  type ThemeMode,
 } from '../data/translations';
 import { anomalyColor, getPalette } from './UiPrimitives';
 
-function tooltipStyle(theme: ThemeMode): React.CSSProperties {
-  const p = getPalette(theme);
+function tooltipStyle(): React.CSSProperties {
+  const p = getPalette();
   return {
     backgroundColor: p.tooltipBg,
     border: `1px solid ${p.tooltipBorder}`,
@@ -46,10 +45,8 @@ function tooltipStyle(theme: ThemeMode): React.CSSProperties {
   };
 }
 
-export function getModelSeriesColors(
-  theme: ThemeMode,
-): Record<ModelName, string> {
-  const p = getPalette(theme);
+export function getModelSeriesColors(): Record<ModelName, string> {
+  const p = getPalette();
   return {
     Climatology: p.climatologyLine,
     Persistence: p.amber,
@@ -63,16 +60,14 @@ export function RegionalAnomalyBars({
   rainfall,
   year,
   lang,
-  theme,
   onSelectRegion,
 }: {
   rainfall: RainfallRecord[];
   year: number;
   lang: Language;
-  theme: ThemeMode;
   onSelectRegion?: (region: RegionName) => void;
 }) {
-  const p = getPalette(theme);
+  const p = getPalette();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -136,7 +131,7 @@ export function RegionalAnomalyBars({
             />
             <Tooltip
               cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               formatter={(_val, _name, item) => {
                 const payload = item.payload;
                 return [
@@ -161,7 +156,7 @@ export function RegionalAnomalyBars({
               {chartData.map((entry) => (
                 <Cell
                   key={entry.region}
-                  fill={anomalyColor(entry.anomaly, theme)}
+                  fill={anomalyColor(entry.anomaly)}
                 />
               ))}
             </Bar>
@@ -176,15 +171,13 @@ export function RegionalAnomalyBars({
 export function RainfallTrendChart({
   rows,
   lang,
-  theme,
   highlightYear,
 }: {
   rows: Pick<RainfallRecord, 'year' | 'JJAS' | 'reference_mm' | 'anomaly_pct'>[];
   lang: Language;
-  theme: ThemeMode;
   highlightYear?: number;
 }) {
-  const p = getPalette(theme);
+  const p = getPalette();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -240,7 +233,7 @@ export function RainfallTrendChart({
               domain={['auto', 'auto']}
             />
             <Tooltip
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               labelFormatter={(yr) => `${t(lang, 'year')}: ${yr}`}
               formatter={(value, name) => {
                 if (typeof value !== 'number')
@@ -305,7 +298,6 @@ export function RainfallTrendChart({
 export function MonthlyProfileChart({
   rows,
   lang,
-  theme,
 }: {
   rows: Pick<
     RainfallRecord,
@@ -323,9 +315,8 @@ export function MonthlyProfileChart({
     | 'DEC'
   >[];
   lang: Language;
-  theme: ThemeMode;
 }) {
-  const p = getPalette(theme);
+  const p = getPalette();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -372,7 +363,7 @@ export function MonthlyProfileChart({
             />
             <Tooltip
               cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               formatter={(v) => [
                 `${Number(v).toFixed(1)} mm`,
                 t(lang, 'monthly_pattern'),
@@ -414,38 +405,22 @@ export function MonthlyProfileChart({
 }
 
 /** Diverging color interpolation matching -65% crimson → 0% midpoint → +65% blue. */
-function heatmapCellColor(anomalyPct: number, theme: ThemeMode): string {
+function heatmapCellColor(anomalyPct: number): string {
   const clamped = Math.max(-65, Math.min(65, anomalyPct));
   const norm = clamped / 65;
 
-  if (theme === 'light') {
-    // Midpoint #E2E8F0 (226, 232, 240)
-    if (norm < 0) {
-      const tVal = -norm;
-      const r = Math.round(226 + (220 - 226) * tVal);
-      const g = Math.round(232 + (38 - 232) * tVal);
-      const b = Math.round(240 + (38 - 240) * tVal);
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-    const tVal = norm;
-    const r = Math.round(226 + (37 - 226) * tVal);
-    const g = Math.round(232 + (99 - 232) * tVal);
-    const b = Math.round(240 + (235 - 240) * tVal);
-    return `rgb(${r}, ${g}, ${b})`;
-  }
-
-  // Dark midpoint #123344 (18, 51, 68)
+  // Midpoint #E2E8F0 (226, 232, 240)
   if (norm < 0) {
     const tVal = -norm;
-    const r = Math.round(18 + (255 - 18) * tVal);
-    const g = Math.round(51 + (107 - 51) * tVal);
-    const b = Math.round(68 + (112 - 68) * tVal);
+    const r = Math.round(226 + (220 - 226) * tVal);
+    const g = Math.round(232 + (38 - 232) * tVal);
+    const b = Math.round(240 + (38 - 240) * tVal);
     return `rgb(${r}, ${g}, ${b})`;
   }
   const tVal = norm;
-  const r = Math.round(18 + (90 - 18) * tVal);
-  const g = Math.round(51 + (185 - 51) * tVal);
-  const b = Math.round(68 + (246 - 68) * tVal);
+  const r = Math.round(226 + (37 - 226) * tVal);
+  const g = Math.round(232 + (99 - 232) * tVal);
+  const b = Math.round(240 + (235 - 240) * tVal);
   return `rgb(${r}, ${g}, ${b})`;
 }
 
@@ -455,13 +430,11 @@ export function AnomalyHeatmap({
   startYear,
   endYear,
   lang,
-  theme,
 }: {
   rainfall: RainfallRecord[];
   startYear: number;
   endYear: number;
   lang: Language;
-  theme: ThemeMode;
 }) {
   const [hovered, setHovered] = useState<{
     region: RegionName;
@@ -534,9 +507,7 @@ export function AnomalyHeatmap({
             className="w-28 h-2.5 rounded-[2px] border border-[var(--border-card)]"
             style={{
               background:
-                theme === 'light'
-                  ? 'linear-gradient(90deg, rgb(220,38,38) 0%, rgb(226,232,240) 50%, rgb(37,99,235) 100%)'
-                  : 'linear-gradient(90deg, rgb(255,107,112) 0%, rgb(18,51,68) 50%, rgb(90,185,246) 100%)',
+                'linear-gradient(90deg, rgb(220,38,38) 0%, rgb(226,232,240) 50%, rgb(37,99,235) 100%)',
             }}
           />
           <span>+65%</span>
@@ -574,7 +545,7 @@ export function AnomalyHeatmap({
                         })
                       }
                       onMouseLeave={() => setHovered(null)}
-                      style={{ backgroundColor: heatmapCellColor(anom, theme) }}
+                      style={{ backgroundColor: heatmapCellColor(anom) }}
                       className={`h-8 cursor-crosshair transition-opacity ${
                         isActive ? 'ring-1 ring-[var(--ink-primary)] z-10' : ''
                       }`}
@@ -615,12 +586,10 @@ export function AnomalyHeatmap({
 /** 5. Model MAE comparison horizontal bar chart. */
 export function ModelMaeChart({
   scores,
-  theme,
 }: {
   scores: RegionModelScore[];
-  theme: ThemeMode;
 }) {
-  const p = getPalette(theme);
+  const p = getPalette();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -664,7 +633,7 @@ export function ModelMaeChart({
             />
             <Tooltip
               cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               formatter={(v) => [`${Number(v).toFixed(2)} mm`, 'MAE']}
             />
             <Bar dataKey="mae_mm" radius={[0, 3, 3, 0]} barSize={24}>
@@ -687,15 +656,13 @@ export function HindcastChart({
   predictions,
   selectedModels,
   lang,
-  theme,
 }: {
   predictions: HoldoutPrediction[];
   selectedModels: ModelName[];
   lang: Language;
-  theme: ThemeMode;
 }) {
-  const p = getPalette(theme);
-  const seriesColors = getModelSeriesColors(theme);
+  const p = getPalette();
+  const seriesColors = getModelSeriesColors();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -738,7 +705,7 @@ export function HindcastChart({
               domain={['auto', 'auto']}
             />
             <Tooltip
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               formatter={(v, name) => [`${Number(v).toFixed(1)} mm`, String(name)]}
             />
             <Legend
@@ -777,13 +744,11 @@ export function HindcastChart({
 export function CoefficientBars({
   coefficients,
   lang,
-  theme,
 }: {
   coefficients: RidgeCoefficientItem[];
   lang: Language;
-  theme: ThemeMode;
 }) {
-  const p = getPalette(theme);
+  const p = getPalette();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -832,7 +797,7 @@ export function CoefficientBars({
             <ReferenceLine x={0} stroke={p.axisTick} strokeWidth={1.2} />
             <Tooltip
               cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               formatter={(v) => [
                 `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)} mm`,
                 t(lang, 'coef_unit'),
@@ -859,15 +824,13 @@ export function YearComparisonChart({
   yearA,
   yearB,
   lang,
-  theme,
 }: {
   rows: RainfallRecord[];
   yearA: number;
   yearB: number;
   lang: Language;
-  theme: ThemeMode;
 }) {
-  const p = getPalette(theme);
+  const p = getPalette();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -930,7 +893,7 @@ export function YearComparisonChart({
             />
             <Tooltip
               cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               formatter={(_v, _n, item) => {
                 const payload = item.payload;
                 return [
@@ -958,7 +921,7 @@ export function YearComparisonChart({
               {data.map((entry) => (
                 <Cell
                   key={entry.label}
-                  fill={anomalyColor(entry.anomaly, theme)}
+                  fill={anomalyColor(entry.anomaly)}
                 />
               ))}
             </Bar>
@@ -974,14 +937,12 @@ export function ArchiveOverlapChart({
   archive,
   primaryAllIndia,
   lang,
-  theme,
 }: {
   archive: WholeIndiaArchiveRecord[];
   primaryAllIndia: RainfallRecord[];
   lang: Language;
-  theme: ThemeMode;
 }) {
-  const p = getPalette(theme);
+  const p = getPalette();
   const axisTick = {
     fill: p.axisTick,
     fontSize: 11,
@@ -1030,7 +991,7 @@ export function ArchiveOverlapChart({
               domain={['auto', 'auto']}
             />
             <Tooltip
-              contentStyle={tooltipStyle(theme)}
+              contentStyle={tooltipStyle()}
               labelFormatter={(yr) => `${t(lang, 'year')}: ${yr}`}
               formatter={(v, name) => [`${Number(v).toFixed(1)} mm`, String(name)]}
             />

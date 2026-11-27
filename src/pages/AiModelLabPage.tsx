@@ -31,7 +31,6 @@ import {
   type Language,
   type ModelName,
   type RegionName,
-  type ThemeMode,
 } from '../data/translations';
 
 export function AiModelLabPage({
@@ -40,14 +39,12 @@ export function AiModelLabPage({
   predictions,
   region,
   lang,
-  theme,
 }: {
   rainfall: RainfallRecord[];
   scores: RegionModelScore[];
   predictions: HoldoutPrediction[];
   region: RegionName;
   lang: Language;
-  theme: ThemeMode;
 }) {
   const [selectedModels, setSelectedModels] = useState<ModelName[]>([
     'Climatology',
@@ -57,7 +54,7 @@ export function AiModelLabPage({
   const [inspectYear, setInspectYear] = useState<number>(2002);
   const [inspectMethod, setInspectMethod] = useState<ModelName>('Ridge ML');
 
-  const modelColors = getModelSeriesColors(theme);
+  const modelColors = getModelSeriesColors();
 
   const regionScores = useMemo(
     () =>
@@ -155,7 +152,7 @@ export function AiModelLabPage({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 mb-6">
         <section className="xl:col-span-5">
           <SectionHeading title={t(lang, 'model_comparison')} />
-          <ModelMaeChart scores={regionScores} theme={theme} />
+          <ModelMaeChart scores={regionScores} />
         </section>
 
         <section className="xl:col-span-7 flex flex-col justify-between gap-4">
@@ -266,7 +263,6 @@ export function AiModelLabPage({
           predictions={regionPreds}
           selectedModels={selectedModels}
           lang={lang}
-          theme={theme}
         />
       </section>
 
@@ -380,7 +376,6 @@ export function AiModelLabPage({
           <CoefficientBars
             coefficients={ridgeCoefficients}
             lang={lang}
-            theme={theme}
           />
           <p className="mt-2.5 text-xs text-[var(--ink-muted)] leading-relaxed">
             {t(lang, 'ridge_note')}

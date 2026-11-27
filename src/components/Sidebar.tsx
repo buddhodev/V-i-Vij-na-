@@ -8,9 +8,7 @@ import {
   LineChart,
   Map as MapIcon,
   Minus,
-  Moon,
   Plus,
-  Sun,
   X,
 } from 'lucide-react';
 import {
@@ -19,7 +17,6 @@ import {
   t,
   type Language,
   type RegionName,
-  type ThemeMode,
 } from '../data/translations';
 
 export type PageId =
@@ -50,8 +47,6 @@ interface SidebarProps {
   onSelectPage: (page: PageId) => void;
   lang: Language;
   onChangeLang: (lang: Language) => void;
-  theme: ThemeMode;
-  onChangeTheme: (theme: ThemeMode) => void;
   year: number;
   onChangeYear: (year: number) => void;
   region: RegionName;
@@ -65,8 +60,6 @@ export function Sidebar({
   onSelectPage,
   lang,
   onChangeLang,
-  theme,
-  onChangeTheme,
   year,
   onChangeYear,
   region,
@@ -79,31 +72,27 @@ export function Sidebar({
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[var(--bg-sidebar)] border-r border-[var(--border-subtle)]">
       {/* Brand header */}
-      <div className="px-5 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex items-start gap-3">
-            <div className="w-11 h-11 mt-0.5 rounded-lg bg-white border border-[var(--border-strong)] p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
-              <img
-                src="/assets/aistudio/image__1__cea27b55.png"
-                alt="Vṛṣṭi-Vijñāna MISRI logo"
-                className="w-full h-full object-contain"
-              />
+      <div className="px-5 pt-4 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <img
+            src="/assets/vrsti-logo-cropped.png"
+            alt="Vṛṣṭi-Vijñāna MISRI logo"
+            className="h-16 w-auto object-contain block mb-2.5"
+          />
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[17px] font-bold tracking-tight text-[var(--ink-primary)] truncate">
+                {t(lang, 'app')}
+              </span>
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-[0.08em] uppercase bg-[var(--bg-surface-active)] text-[var(--accent-teal)] border border-[var(--border-strong)] shrink-0">
+                MISRI
+              </span>
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[16px] font-bold tracking-tight text-[var(--ink-primary)] truncate">
-                  {t(lang, 'app')}
-                </span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-[0.08em] uppercase bg-[var(--bg-surface-active)] text-[var(--accent-teal)] border border-[var(--border-strong)] shrink-0">
-                  MISRI
-                </span>
-              </div>
-              <div className="mt-0.5 text-[11px] text-[var(--ink-muted)] leading-snug">
-                {t(lang, 'tagline')}
-              </div>
+            <div className="mt-0.5 text-[11px] text-[var(--ink-muted)] leading-snug">
+              {t(lang, 'tagline')}
             </div>
           </div>
-          <p className="mt-2.5 text-[11px] text-[var(--ink-muted)] leading-snug">
+          <p className="mt-2 text-[11px] text-[var(--ink-muted)] leading-snug">
             {t(lang, 'hackathon')}
           </p>
         </div>
@@ -187,43 +176,6 @@ export function Sidebar({
                 {label}
               </button>
             ))}
-          </div>
-        </div>
-
-        {/* Dark / Light theme toggle */}
-        <div>
-          <span className="block text-[11px] font-mono uppercase tracking-[0.11em] text-[var(--ink-muted)] mb-2">
-            {t(lang, 'theme')}
-          </span>
-          <div
-            role="group"
-            aria-label={t(lang, 'theme')}
-            className="grid grid-cols-2 gap-1 p-1 rounded-md bg-[var(--bg-inset)] border border-[var(--border-card)]"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeTheme('dark')}
-              className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded text-xs font-medium whitespace-nowrap transition-colors ${
-                theme === 'dark'
-                  ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)] border border-[var(--border-strong)]'
-                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent'
-              }`}
-            >
-              <Moon className="w-3.5 h-3.5" />
-              <span>{t(lang, 'theme_dark')}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeTheme('light')}
-              className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded text-xs font-medium whitespace-nowrap transition-colors ${
-                theme === 'light'
-                  ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)] border border-[var(--border-strong)]'
-                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent'
-              }`}
-            >
-              <Sun className="w-3.5 h-3.5" />
-              <span>{t(lang, 'theme_light')}</span>
-            </button>
           </div>
         </div>
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CloudRain, Menu, Moon, Sun } from 'lucide-react';
+import { CloudRain, Menu } from 'lucide-react';
 import { NAV_ITEMS, Sidebar, type PageId } from './components/Sidebar';
 import { loadAllDatasets, type AppDataset } from './data/loaders';
 import {
@@ -7,7 +7,6 @@ import {
   t,
   type Language,
   type RegionName,
-  type ThemeMode,
 } from './data/translations';
 import { AiModelLabPage } from './pages/AiModelLabPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -17,35 +16,15 @@ import { MethodologyPage } from './pages/MethodologyPage';
 import { MonsoonAtlasPage } from './pages/MonsoonAtlasPage';
 import { TraditionalKnowledgePage } from './pages/TraditionalKnowledgePage';
 
-function getInitialTheme(): ThemeMode {
-  try {
-    const saved = window.localStorage.getItem('vrsti_theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // Ignore storage access errors in restricted iframes
-  }
-  return 'dark';
-}
-
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>('dashboard');
   const [lang, setLang] = useState<Language>('en');
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [year, setYear] = useState<number>(2002);
   const [region, setRegion] = useState<RegionName>('Northwest India');
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
 
   const [dataset, setDataset] = useState<AppDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      window.localStorage.setItem('vrsti_theme', theme);
-    } catch {
-      // Ignore storage access errors
-    }
-  }, [theme]);
 
   useEffect(() => {
     let active = true;
@@ -74,8 +53,6 @@ export default function App() {
         onSelectPage={setActivePage}
         lang={lang}
         onChangeLang={setLang}
-        theme={theme}
-        onChangeTheme={setTheme}
         year={year}
         onChangeYear={setYear}
         region={region}
@@ -117,23 +94,6 @@ export default function App() {
             <span className="text-[var(--accent-teal)] font-semibold">
               {year}
             </span>
-            <button
-              type="button"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label={
-                theme === 'dark' ? t(lang, 'theme_light') : t(lang, 'theme_dark')
-              }
-              title={
-                theme === 'dark' ? t(lang, 'theme_light') : t(lang, 'theme_dark')
-              }
-              className="p-1.5 rounded-md border border-[var(--border-card)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-3.5 h-3.5" />
-              ) : (
-                <Moon className="w-3.5 h-3.5" />
-              )}
-            </button>
           </div>
         </div>
 
@@ -173,7 +133,6 @@ export default function App() {
                   year={year}
                   region={region}
                   lang={lang}
-                  theme={theme}
                   onChangeRegion={setRegion}
                 />
               )}
@@ -183,7 +142,6 @@ export default function App() {
                   year={year}
                   region={region}
                   lang={lang}
-                  theme={theme}
                 />
               )}
               {activePage === 'history' && (
@@ -192,7 +150,6 @@ export default function App() {
                   wholeIndiaArchive={dataset.wholeIndiaArchive}
                   region={region}
                   lang={lang}
-                  theme={theme}
                 />
               )}
               {activePage === 'models' && (
@@ -202,7 +159,6 @@ export default function App() {
                   predictions={dataset.predictions}
                   region={region}
                   lang={lang}
-                  theme={theme}
                 />
               )}
               {activePage === 'knowledge' && (

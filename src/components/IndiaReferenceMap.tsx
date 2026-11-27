@@ -11,7 +11,6 @@ import {
   t,
   type Language,
   type RegionName,
-  type ThemeMode,
 } from '../data/translations';
 import { anomalyColor, getPalette } from './UiPrimitives';
 
@@ -35,17 +34,15 @@ export function IndiaReferenceMap({
   selectedRegion,
   onSelectRegion,
   lang,
-  theme,
 }: {
   rainfall: RainfallRecord[];
   year: number;
   selectedRegion: AnchorRegion;
   onSelectRegion: (region: AnchorRegion) => void;
   lang: Language;
-  theme: ThemeMode;
 }) {
   const [hoveredRegion, setHoveredRegion] = useState<AnchorRegion | null>(null);
-  const p = getPalette(theme);
+  const p = getPalette();
 
   const polygonPaths = useMemo(() => {
     return INDIA_OUTLINE_RINGS.map((ring) => {
@@ -94,7 +91,7 @@ export function IndiaReferenceMap({
             </span>
             <span className="text-[var(--ink-subtle)]">·</span>
             <span
-              style={{ color: anomalyColor(activeRow.anomaly_pct, theme) }}
+              style={{ color: anomalyColor(activeRow.anomaly_pct) }}
               className="font-semibold"
             >
               {activeRow.anomaly_pct >= 0 ? '+' : ''}
@@ -189,7 +186,7 @@ export function IndiaReferenceMap({
               const row = rowByRegion.get(region);
               if (!row) return null;
               const [cx, cy] = project(lon, lat);
-              const color = anomalyColor(row.anomaly_pct, theme);
+              const color = anomalyColor(row.anomaly_pct);
               const isSelected = region === selectedRegion;
               const isHovered = region === hoveredRegion;
               const radius = isSelected ? 11.5 : isHovered ? 9.5 : 8;

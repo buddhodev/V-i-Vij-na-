@@ -23,7 +23,6 @@ import {
   t,
   type Language,
   type RegionName,
-  type ThemeMode,
 } from '../data/translations';
 
 export function HistoricalAnalysisPage({
@@ -31,13 +30,11 @@ export function HistoricalAnalysisPage({
   wholeIndiaArchive,
   region,
   lang,
-  theme,
 }: {
   rainfall: RainfallRecord[];
   wholeIndiaArchive: WholeIndiaArchiveRecord[];
   region: RegionName;
   lang: Language;
-  theme: ThemeMode;
 }) {
   const [activeTab, setActiveTab] = useState<'primary' | 'archive'>('primary');
   const [startYear, setStartYear] = useState<number>(1950);
@@ -322,7 +319,7 @@ export function HistoricalAnalysisPage({
                   title={t(lang, 'trend')}
                   subtitle={`${regionName(lang, region)} · ${startYear}–${endYear}`}
                 />
-                <RainfallTrendChart rows={filtered} lang={lang} theme={theme} />
+                <RainfallTrendChart rows={filtered} lang={lang} />
               </section>
 
               <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 mb-6">
@@ -334,7 +331,6 @@ export function HistoricalAnalysisPage({
                   <MonthlyProfileChart
                     rows={filtered}
                     lang={lang}
-                    theme={theme}
                   />
                 </section>
 
@@ -444,7 +440,6 @@ export function HistoricalAnalysisPage({
                   startYear={startYear}
                   endYear={endYear}
                   lang={lang}
-                  theme={theme}
                 />
               </section>
 
@@ -508,7 +503,6 @@ export function HistoricalAnalysisPage({
               <RainfallTrendChart
                 rows={wholeIndiaArchive}
                 lang={lang}
-                theme={theme}
               />
             </section>
             <section className="xl:col-span-5">
@@ -519,7 +513,6 @@ export function HistoricalAnalysisPage({
               <MonthlyProfileChart
                 rows={wholeIndiaArchive}
                 lang={lang}
-                theme={theme}
               />
             </section>
           </div>
@@ -534,7 +527,6 @@ export function HistoricalAnalysisPage({
               archive={wholeIndiaArchive}
               primaryAllIndia={primaryAllIndia}
               lang={lang}
-              theme={theme}
             />
           </section>
 

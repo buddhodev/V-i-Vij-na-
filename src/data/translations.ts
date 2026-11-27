@@ -1,7 +1,6 @@
 /** Trilingual app copy (English, Hindi, Sanskrit). Source-language quotations are never machine-translated. */
 
 export type Language = 'en' | 'hi' | 'sa';
-export type ThemeMode = 'dark' | 'light';
 
 export type RegionName =
   | 'All India'
@@ -64,9 +63,6 @@ export const TEXT: Record<Language, Record<string, string>> = {
     tagline: 'MI (Monsoon Intelligence) for a Sustainable Rural India',
     hackathon: 'IIT Indore · Sustainability Hackathon 2026',
     language: 'Language',
-    theme: 'Appearance',
-    theme_dark: 'Dark',
-    theme_light: 'Light',
     region: 'Rainfall region',
     year: 'Historical year',
     sidebar: 'Explore the platform',
@@ -234,9 +230,6 @@ export const TEXT: Record<Language, Record<string, string>> = {
     tagline: 'सतत ग्रामीण भारत के लिए एमआई (मानसून इंटेलिजेंस)',
     hackathon: 'आईआईटी इंदौर · सस्टेनेबिलिटी हैकाथॉन 2026',
     language: 'भाषा',
-    theme: 'थीम',
-    theme_dark: 'डार्क',
-    theme_light: 'लाइट',
     region: 'वर्षा क्षेत्र',
     year: 'ऐतिहासिक वर्ष',
     sidebar: 'प्लेटफ़ॉर्म देखें',
@@ -404,9 +397,6 @@ export const TEXT: Record<Language, Record<string, string>> = {
     tagline: 'धारणीय-ग्रामीण-भारताय एमआई (प्रावृट्-प्रज्ञानम्)',
     hackathon: 'भा.प्रौ.सं. इन्दौर · धारणीय-हैकथॉन् २०२६',
     language: 'भाषा',
-    theme: 'दृष्टिरूपम्',
-    theme_dark: 'तमः',
-    theme_light: 'प्रकाशः',
     region: 'वृष्टि-क्षेत्रम्',
     year: 'ऐतिहासिक-वर्षम्',
     sidebar: 'मञ्च-अन्वेषणम्',

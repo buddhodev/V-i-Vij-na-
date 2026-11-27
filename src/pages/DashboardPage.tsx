@@ -15,7 +15,6 @@ import {
   t,
   type Language,
   type RegionName,
-  type ThemeMode,
 } from '../data/translations';
 
 export function DashboardPage({
@@ -24,7 +23,6 @@ export function DashboardPage({
   year,
   region,
   lang,
-  theme,
   onChangeRegion,
 }: {
   rainfall: RainfallRecord[];
@@ -32,7 +30,6 @@ export function DashboardPage({
   year: number;
   region: RegionName;
   lang: Language;
-  theme: ThemeMode;
   onChangeRegion: (r: RegionName) => void;
 }) {
   const observation = useMemo(
@@ -122,7 +119,6 @@ export function DashboardPage({
             rainfall={rainfall}
             year={year}
             lang={lang}
-            theme={theme}
             onSelectRegion={onChangeRegion}
           />
         </section>
@@ -135,7 +131,6 @@ export function DashboardPage({
           <RainfallTrendChart
             rows={regionSeries}
             lang={lang}
-            theme={theme}
             highlightYear={year}
           />
         </section>

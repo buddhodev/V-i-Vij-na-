@@ -15,7 +15,6 @@ import {
   t,
   type Language,
   type RegionName,
-  type ThemeMode,
 } from '../data/translations';
 
 type AnchorRegion = Exclude<RegionName, 'All India'>;
@@ -25,13 +24,11 @@ export function MonsoonAtlasPage({
   year,
   region,
   lang,
-  theme,
 }: {
   rainfall: RainfallRecord[];
   year: number;
   region: RegionName;
   lang: Language;
-  theme: ThemeMode;
 }) {
   const initialSelected: AnchorRegion =
     region === 'All India' ? 'Northwest India' : region;
@@ -105,7 +102,6 @@ export function MonsoonAtlasPage({
             selectedRegion={selected}
             onSelectRegion={setSelected}
             lang={lang}
-            theme={theme}
           />
           <p className="mt-2.5 text-xs text-[var(--ink-muted)] leading-relaxed">
             {t(lang, 'outline_notice')}
@@ -166,7 +162,6 @@ export function MonsoonAtlasPage({
             rainfall={rainfall}
             year={year}
             lang={lang}
-            theme={theme}
             onSelectRegion={(r) => {
               if (r !== 'All India') setSelected(r);
             }}
@@ -204,7 +199,6 @@ export function MonsoonAtlasPage({
             yearA={year}
             yearB={compareYear}
             lang={lang}
-            theme={theme}
           />
         </section>
       </div>
