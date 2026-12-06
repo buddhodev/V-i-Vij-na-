@@ -1067,3 +1067,215 @@ export function ArchiveOverlapChart({
     </div>
   );
 }
+
+/** 10. Residual ACF Correlogram (lags 1–10) with ±1.96/√n 95% white-noise significance bands. */
+export function ResidualAcfChart({
+  acfPoints,
+  ciBound,
+}: {
+  acfPoints: { lag: number; acf: number }[];
+  ciBound: number;
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  const chartData = useMemo(
+    () =>
+      acfPoints.map((pt) => ({
+        lagLabel: `L${pt.lag}`,
+        lag: pt.lag,
+        acf: Number(pt.acf.toFixed(4)),
+        exceeds: Math.abs(pt.acf) > ciBound,
+      })),
+    [acfPoints, ciBound],
+  );
+
+  const maxAbs = Math.max(
+    0.55,
+    ciBound + 0.12,
+    ...chartData.map((d) => Math.abs(d.acf) + 0.08),
+  );
+  const yDomain: [number, number] = [
+    Number((-maxAbs).toFixed(2)),
+    Number(maxAbs.toFixed(2)),
+  ];
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[250px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={chartData}
+            margin={{ top: 10, right: 16, left: 4, bottom: 4 }}
+          >
+            <CartesianGrid
+              stroke={p.grid}
+              strokeDasharray="3 3"
+              vertical={false}
+            />
+            <XAxis
+              dataKey="lagLabel"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+            />
+            <YAxis
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={46}
+              domain={yDomain}
+              tickFormatter={(v) => Number(v).toFixed(2)}
+            />
+            <ReferenceLine y={0} stroke={p.axisTick} strokeWidth={1.1} />
+            <ReferenceLine
+              y={ciBound}
+              stroke={p.blue}
+              strokeDasharray="4 4"
+              strokeWidth={1.3}
+              label={{
+                value: `+${ciBound.toFixed(2)}`,
+                position: 'insideTopRight',
+                fill: p.blue,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <ReferenceLine
+              y={-ciBound}
+              stroke={p.blue}
+              strokeDasharray="4 4"
+              strokeWidth={1.3}
+              label={{
+                value: `-${ciBound.toFixed(2)}`,
+                position: 'insideBottomRight',
+                fill: p.blue,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <Tooltip
+              cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
+              contentStyle={tooltipStyle()}
+              formatter={(v) => [Number(v).toFixed(4), 'Residual ACF']}
+              labelFormatter={(lbl) => `Lag ${String(lbl).replace('L', '')}`}
+            />
+            <Bar dataKey="acf" radius={[2, 2, 0, 0]} maxBarSize={26}>
+              {chartData.map((entry) => (
+                <Cell
+                  key={entry.lag}
+                  fill={entry.exceeds ? p.red : p.teal}
+                />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="mt-2.5 flex flex-wrap items-center gap-4 text-[11px] font-mono text-[var(--ink-muted)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: p.teal }}
+          />
+          Within 95% white-noise band (±{ciBound.toFixed(2)})
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: p.red }}
+          />
+          Exceeds 95% bound (residual structure)
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** 11. Residual time-series chart (Observed − Predicted mm) around 0 mm. */
+export function ResidualTimelineChart({
+  data,
+}: {
+  data: { year: number; residual: number; observed: number; predicted: number }[];
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[250px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={data}
+            margin={{ top: 10, right: 16, left: 4, bottom: 4 }}
+          >
+            <CartesianGrid
+              stroke={p.grid}
+              strokeDasharray="3 3"
+              vertical={false}
+            />
+            <XAxis
+              dataKey="year"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              minTickGap={18}
+            />
+            <YAxis
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={50}
+              tickFormatter={(v) => `${v > 0 ? '+' : ''}${v}`}
+            />
+            <ReferenceLine y={0} stroke={p.axisTick} strokeWidth={1.2} />
+            <Tooltip
+              cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
+              contentStyle={tooltipStyle()}
+              labelFormatter={(yr) => `Year ${yr}`}
+              formatter={(_v, _n, item) => {
+                const d = item.payload;
+                return [
+                  `${d.residual >= 0 ? '+' : ''}${d.residual.toFixed(1)} mm (obs ${d.observed} vs pred ${d.predicted})`,
+                  'Residual (y − ŷ)',
+                ];
+              }}
+            />
+            <Bar dataKey="residual" radius={[2, 2, 0, 0]} maxBarSize={14}>
+              {data.map((entry) => (
+                <Cell
+                  key={entry.year}
+                  fill={entry.residual >= 0 ? p.blue : p.red}
+                />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="mt-2.5 flex flex-wrap items-center gap-4 text-[11px] font-mono text-[var(--ink-muted)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: p.blue }}
+          />
+          Under-predicted (Observed &gt; Forecast)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: p.red }}
+          />
+          Over-predicted (Observed &lt; Forecast)
+        </span>
+      </div>
+    </div>
+  );
+}
+

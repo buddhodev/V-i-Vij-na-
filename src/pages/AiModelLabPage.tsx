@@ -14,11 +14,16 @@ import {
   RiskIndicator,
   SectionHeading,
 } from '../components/UiPrimitives';
+import { ValidationSuiteSection } from '../components/ValidationSuiteSection';
 import type {
   AstroFeatureRecord,
+  BlockBootstrapRuleRow,
+  Holdout8020Row,
   HoldoutPrediction,
   RainfallRecord,
   RegionModelScore,
+  ResidualAcfRow,
+  RollingCvRow,
 } from '../data/loaders';
 import {
   computeRidgeCoefficients,
@@ -40,6 +45,10 @@ export function AiModelLabPage({
   scores,
   predictions,
   astroFeatures,
+  rollingCv,
+  holdout8020,
+  residualsAcf,
+  blockBootstrapRules,
   region,
   lang,
 }: {
@@ -47,9 +56,16 @@ export function AiModelLabPage({
   scores: RegionModelScore[];
   predictions: HoldoutPrediction[];
   astroFeatures: AstroFeatureRecord[];
+  rollingCv: RollingCvRow[];
+  holdout8020: Holdout8020Row[];
+  residualsAcf: ResidualAcfRow[];
+  blockBootstrapRules: BlockBootstrapRuleRow[];
   region: RegionName;
   lang: Language;
 }) {
+  const [activeTab, setActiveTab] = useState<'validation' | 'holdout'>(
+    'validation',
+  );
   const [selectedModels, setSelectedModels] = useState<ModelName[]>([
     'Climatology',
     'Ridge ML',
@@ -227,10 +243,49 @@ export function AiModelLabPage({
         metaItems={[
           regionName(lang, region),
           t(lang, 'holdout'),
-          '16 pre-31-May astronomical features · 30-seed random control',
+          'Rolling-Origin CV · 80/20 Split · Block Bootstrap · Ljung-Box',
         ]}
       />
 
+      {/* View Switcher: 5-Method Validation Suite vs Fixed Holdout Benchmark */}
+      <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab('validation')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'validation'
+              ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)]'
+              : 'bg-[var(--bg-surface)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          {t(lang, 'tab_validation_suite')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('holdout')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'holdout'
+              ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)]'
+              : 'bg-[var(--bg-surface)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          {t(lang, 'tab_holdout_benchmark')}
+        </button>
+      </div>
+
+      {activeTab === 'validation' ? (
+        <ValidationSuiteSection
+          rainfall={rainfall}
+          astroFeatures={astroFeatures}
+          rollingCv={rollingCv}
+          holdout8020={holdout8020}
+          residualsAcf={residualsAcf}
+          blockBootstrapRules={blockBootstrapRules}
+          region={region}
+          lang={lang}
+        />
+      ) : (
+        <>
       {/* Top 4 KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-6">
         <KpiCard
@@ -744,6 +799,8 @@ export function AiModelLabPage({
           <span>{t(lang, 'download_data')}</span>
         </button>
       </div>
+        </>
+      )}
 
       <Footnote lang={lang} extra={t(lang, 'classification_notice')} />
     </div>

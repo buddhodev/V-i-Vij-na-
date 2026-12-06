@@ -160,6 +160,10 @@ export default function App() {
                   scores={dataset.scores}
                   predictions={dataset.predictions}
                   astroFeatures={dataset.astroFeatures}
+                  rollingCv={dataset.rollingCv}
+                  holdout8020={dataset.holdout8020}
+                  residualsAcf={dataset.residualsAcf}
+                  blockBootstrapRules={dataset.blockBootstrapRules}
                   region={region}
                   lang={lang}
                 />
@@ -169,6 +173,7 @@ export default function App() {
                   rules={dataset.rules}
                   editorialNotes={dataset.editorialNotes}
                   ruleAudit={dataset.ruleAudit}
+                  blockBootstrapRules={dataset.blockBootstrapRules}
                   lang={lang}
                 />
               )}

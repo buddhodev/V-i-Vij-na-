@@ -60,27 +60,27 @@ export function MethodologyPage({
       evaluated: true,
       description:
         lang === 'hi'
-          ? 'प्रशिक्षण 1874–1995, संदर्भ 1871–1995, अलग परीक्षण 1996–2016; भविष्य के वर्ष प्रशिक्षण में नहीं।'
+          ? 'पाँच समय-श्रृंखला सत्यापन विधियाँ: रोलिंग-ओरिजिन CV (विस्तारित और स्लाइडिंग विंडो, 1966–2016), कालानुक्रमिक 80/20 होल्डआउट (1874–1987 बनाम 1988–2016) एवं 1996–2016 बेंचमार्क, नाइव व जलवायु-औसत कौशल स्कोर (RMSE/MAPE), तथा ल्जुंग-बॉक्स अवशिष्ट जाँच।'
           : lang === 'sa'
-            ? 'प्रशिक्षणम् 1874–1995, सन्दर्भः 1871–1995, पृथक्-परीक्षणम् 1996–2016; भविष्यत्-वर्षाणि प्रशिक्षणे न मिश्रितानि।'
-            : 'Training years 1874–1995, fixed reference 1871–1995, untouched holdout 1996–2016, no random future-year mixing.',
+            ? 'पञ्च कालश्रृङ्खला-परीक्षणविधयः: रोलिङ्ग्-ओरिजिन् CV (विस्तारित-स्लाइडिङ्ग्, 1966–2016), 80/20 कालक्रम-होल्डआउट् (1874–1987 बनाम 1988–2016) तथा 1996–2016 आधारः, नाइव्/माध्य-कौशलम् (RMSE/MAPE), ल्जुङ्ग्-बॉक्स् अवशिष्टपरीक्षणं च।'
+            : 'Five formal time-series validation protocols with zero future-year leakage: Rolling-Origin CV (Expanding & Sliding windows, 1966–2016), Chronological Out-of-Sample Holdout (80/20 split 1988–2016 + 1996–2016 benchmark), Naïve Persistence & Climatology Skill Backtesting (RMSE, MAPE), and Ljung-Box Residual White-Noise Diagnostics.',
     },
     {
       step: 5,
       name: t(lang, 'methods_hybrid'),
       status:
         lang === 'hi'
-          ? 'खगोलीय एब्लेशन पूर्ण · ENSO/IOD लंबित'
+          ? 'खगोलीय एब्लेशन व ब्लॉक बूटस्ट्रैप पूर्ण · ENSO/IOD लंबित'
           : lang === 'sa'
-            ? 'खगोलपरीक्षणं पूर्णम् · ENSO/IOD शेषम्'
-            : 'Astronomical Ablation Evaluated · ENSO/IOD Pending',
+            ? 'खगोलपरीक्षणं ब्लॉक-बूट्स्ट्रैप् च पूर्णम् · ENSO/IOD शेषम्'
+            : 'Astronomical Ablation & Block Bootstrap Evaluated · ENSO/IOD Pending',
       evaluated: true,
       description:
         lang === 'hi'
-          ? 'पाँच शास्त्रीय ग्रंथों (574 खगोलीय नियम) से 16 प्री-31-मई निरयण खगोलीय संकेतक (लाहिरी अयनांश) निकाले गए और 1996–2016 अलग वर्षों पर हाइब्रिड मॉडल तथा 30-सीड रैंडम कंट्रोल से तुलना की गई। ENSO/IOD जलवायु सूचकांक अभी उपलब्ध नहीं हैं।'
+          ? 'पाँच शास्त्रीय ग्रंथों (574 खगोलीय नियम) से 16 प्री-31-मई निरयण संकेतक निकाले गए और 5,000-पुनरावृत्ति सर्कुलर ब्लॉक बूटस्ट्रैपिंग (L=5 वर्ष), 10,000-क्रमचय परीक्षण (BH-FDR), तथा 30-सीड रैंडम कंट्रोल के साथ जाँचे गए। ENSO/IOD जलवायु सूचकांक अभी उपलब्ध नहीं हैं।'
           : lang === 'sa'
-            ? 'पञ्चभ्यः शास्त्रीयग्रन्थेभ्यः (574 खगोलनियमाः) १६ पूर्व-३१-मई निरयण-संकेतकाः (लाहिरी-अयनांशः) गणिताः तथा १९९६–२०१६ अस्पृष्टवर्षेषु सङ्करप्रतिरूपैः ३०-बीज-यादृच्छिकनियन्त्रणेन च तुलिताः। ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।'
-            : '16 strictly pre-31-May sidereal astronomical indicators (Lahiri ayanamsha) from all 5 classical Sanskrit texts (574 rules) have been evaluated in Astro-Only, Ridge+Astro, and RF+Astro hybrids against a 30-seed matched random-feature control on untouched 1996–2016 holdout years, plus 16 rule-level 10,000-shuffle permutation tests (BH-FDR). Independent ENSO/IOD climate indices are still pending.',
+            ? 'पञ्चभ्यः शास्त्रीयग्रन्थेभ्यः (574 खगोलनियमाः) १६ पूर्व-३१-मई निरयण-संकेतकाः ५,०००-आवृत्ति वर्तुल-ब्लॉक-बूट्स्ट्रैपिङ्ग् (L=5 वर्ष), १०,०००-क्रमचयपरीक्षणं (BH-FDR), तथा ३०-बीज-यादृच्छिकनियन्त्रणेन सह परीक्षिताः। ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।'
+            : '16 strictly pre-31-May sidereal astronomical indicators (Lahiri ayanamsha) from all 5 classical Sanskrit texts (574 rules) evaluated in Astro-Only, Ridge+Astro, and RF+Astro hybrids against a matched random-feature control, plus 5,000-rep circular block bootstrapping (L = 5 yr contiguous blocks) and 10,000-shuffle permutation tests (BH-FDR). Independent ENSO/IOD climate indices are still pending.',
     },
   ];
 

@@ -527,8 +527,8 @@ export function computeBhsHybridHoldout(rainfall: RainfallRecord[]): {
       testRows: FeatureRow[];
       preds: number[];
     }[] = [
-      { name: 'Ridge + BHS Astro-TEK', testRows: testHyb, preds: ridgeHybPreds },
-      { name: 'RF + BHS Astro-TEK', testRows: testHyb, preds: rfHybPreds },
+      { name: 'Ridge + Astro Hybrid', testRows: testHyb, preds: ridgeHybPreds },
+      { name: 'RF + Astro Hybrid', testRows: testHyb, preds: rfHybPreds },
       {
         name: 'Ridge + Random Control',
         testRows: testCtrl,
@@ -652,7 +652,9 @@ export function computeValidationErrorBand(
   if (cached !== undefined) return cached;
 
   const mode =
-    modelName === 'Ridge + BHS Astro-TEK' || modelName === 'RF + BHS Astro-TEK'
+    modelName === 'Ridge + Astro Hybrid' ||
+    modelName === 'RF + Astro Hybrid' ||
+    modelName === 'Astro-Only Ridge'
       ? 'hybrid'
       : modelName === 'Ridge + Random Control'
         ? 'randomControl'
@@ -665,7 +667,8 @@ export function computeValidationErrorBand(
   let errors: number[];
   if (
     modelName === 'Ridge ML' ||
-    modelName === 'Ridge + BHS Astro-TEK' ||
+    modelName === 'Ridge + Astro Hybrid' ||
+    modelName === 'Astro-Only Ridge' ||
     modelName === 'Ridge + Random Control'
   ) {
     const model = fitStandardizedRidge(train, 10.0);

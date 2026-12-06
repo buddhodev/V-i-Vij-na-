@@ -1,0 +1,17 @@
+rule_id,source_texts,verse_ref,condition,claimed_direction,obs_diff_pct,block_len_yrs,n_replications,boot_ci_low_pct,boot_ci_high_pct,ci_includes_zero,perm_p_value,block_boot_p_value,block_boot_fdr_q
+KP-08 / KP-09,Kṛṣi Parāśara · Bṛhat Saṃhitā · Nārada · Narapati,KP 44–45 · BS 19 · NM 3.2–3 · NJ SV 5,Caitra Śukla Pratipadā on benefic weekday (Mon/Wed/Thu/Fri),Wet (+),-1.83,5,5000,-5.28,1.46,Yes,0.268,0.2693,0.6606
+KP-09 (Dry),Kṛṣi Parāśara · Nāradīya Mayūracitra,KP 45 · NM 3.2–3,Caitra Śukla Pratipadā on Tuesday or Saturday (Mars/Saturn lord),Dry (-),2.2,5,5000,-1.81,6.1,Yes,0.2326,0.248,0.6606
+KP-07,Kṛṣi Parāśara,KP 43,Phālguna Śukla 5–9 coincidence of Sun in Aquarius & Moon in Rohiṇī,Wet (+),-1.16,5,5000,-4.96,2.67,Yes,0.5342,0.5367,0.6606
+KP-11,Kṛṣi Parāśara,KP 53,Meṣa Saṅkrānti (Aries ingress) occurs near midnight IST (21:00–03:00),Wet (+),-1.69,5,5000,-4.73,1.44,Yes,0.375,0.3587,0.6606
+NJ-023 (Samudra),Narapati Jayacaryā Svarodaya,Samudra 1–2,Meṣa Saṅkrānti lunar nakṣatra falls in Samudra / Taṭa sector,Wet (+),1.69,5,5000,-1.36,4.72,Yes,0.2968,0.3273,0.6606
+NJ-023 (Parvata),Narapati Jayacaryā Svarodaya,Samudra 1–2,Meṣa Saṅkrānti lunar nakṣatra falls in Parvata (mountain) sector,Dry (-),-2.01,5,5000,-6.44,2.12,Yes,0.2841,0.2951,0.6606
+NJ-003 / NJ-005,Narapati Jayacaryā Svarodaya,"SN 11–15, 27–28",Saptanāḍī Cakra on 31 May: majority planets in northern watery nāḍīs (Nīra/Jala/Amṛta),Wet (+),4.14,5,5000,-2.09,10.23,Yes,0.2489,0.248,0.6606
+KP-18 / NJ-022,Kṛṣi Parāśara · Narapati Jayacaryā · Bṛhat Saṃhitā,KP 75–78 · NJ SN 33 · BS 9.41,Mars ahead of Sun (0°–90° sidereal elongation) on 31 May,Dry (-),1.13,5,5000,-2.37,4.66,Yes,0.4916,0.4965,0.6606
+KP-18 / NM-006,Kṛṣi Parāśara · Nāradīya Mayūracitra · Bṛhat Saṃhitā,KP 75–78 · NM 2.6–9 · BS Ch. 6/10,Saturn or Mars in dry/malefic nakṣatra (Rohiṇī/Ārdrā/Maghā/Svāti/Mūla/Dhaniṣṭhā) or Mars in Leo on 31 May,Dry (-),-1.89,5,5000,-5.6,1.46,Yes,0.2575,0.2472,0.6606
+NM-12.14,Nāradīya Mayūracitra,NM 12.14–16 · 14.9,Makara Saṅkrānti (Pauṣa ingress) falls on a benefic weekday (Mon/Wed/Thu/Fri),Wet (+),-1.2,5,5000,-4.26,1.95,Yes,0.4621,0.4629,0.6606
+BS-Ch.8,Bṛhat Saṃhitā (Varāhamihira),"BS 8.2, 8.25–50",Jupiter in northern watery half of sidereal zodiac (0°–180° on 31 May),Wet (+),0.99,5,5000,-2.16,4.24,Yes,0.5495,0.5237,0.6606
+BS-9.37 / NJ-JP8,Bṛhat Saṃhitā · Narapati Jayacaryā,BS 9.37 · NJ JP 8,Jupiter and Venus near sidereal opposition (>120° separation) on 31 May,Dry (-),0.85,5,5000,-2.67,4.47,Yes,0.6349,0.6425,0.7343
+GS-004,Gārgī Saṃhitā (Pariśiṣṭa),"GS 11, 13–14",Prior Kārttika Pūrṇimā joined with Kṛttikā nakṣatra (Puṣyabandha),Wet (+),0.28,5,5000,-3.05,3.77,Yes,0.8706,0.8726,0.8726
+GS-064,Gārgī Saṃhitā (Pariśiṣṭa),GS 122,Venus helical setting / combust (<10° from Sun) during Phālguna,Dry (-),2.68,5,5000,-1.03,6.51,Yes,0.1815,0.1924,0.6606
+GS-071,Gārgī Saṃhitā (Pariśiṣṭa),GS 133–134,Five Sundays falling within the Caitra lunar month,Dry (-),0.54,5,5000,-3.03,4.29,Yes,0.7646,0.7716,0.823
+GS-080,Gārgī Saṃhitā (Pariśiṣṭa),GS 171–174,"Jyeṣṭha Kṛṣṇa Pratipadā on Monday, Thursday, or Friday (benefic)",Wet (+),1.39,5,5000,-1.92,4.83,Yes,0.4066,0.4145,0.6606

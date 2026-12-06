@@ -242,6 +242,15 @@ export const TEXT: Record<Language, Record<string, string>> = {
     archive_download: 'Download Whole-India Archive (CSV)',
     archive_mean_diff: 'Mean absolute difference (1901–2016)',
     archive_stored_heading: 'Stored Examination Archive (1901–2024)',
+    tab_holdout_benchmark: 'Holdout Benchmark (1996–2016)',
+    tab_validation_suite: '5-Method Validation Suite',
+    val_suite_intro:
+      'Test the traditional astronomical formulas and ML hybrids with all five classical time-series validation protocols: Rolling-Origin CV (Expanding & Sliding), Chronological Holdout (80/20), Circular Block Bootstrapping (5,000 reps), Naïve/Climatology Backtesting, and Ljung-Box Residual Diagnostics.',
+    val_sec1_title: '01 · Time Series Cross-Validation (Rolling Origin)',
+    val_sec2_title: '02 · Out-of-Sample Chronological Holdout (Train–Test Split)',
+    val_sec3_title: '03 · Circular Block Bootstrapping (5,000 Replications)',
+    val_sec4_title: '04 · Benchmark Backtesting (RMSE, MAPE & Skill vs. Naïve)',
+    val_sec5_title: '05 · Residual Diagnostics (Ljung-Box Test & ACF Correlogram)',
   },
   hi: {
     app: 'वृष्टि-विज्ञान',
@@ -419,6 +428,15 @@ export const TEXT: Record<Language, Record<string, string>> = {
     archive_download: 'अखिल-भारत संग्रह डाउनलोड करें (CSV)',
     archive_mean_diff: 'औसत पूर्ण अंतर (1901–2016)',
     archive_stored_heading: 'संग्रहित परीक्षण अभिलेख (1901–2024)',
+    tab_holdout_benchmark: 'होल्डआउट परीक्षण (1996–2016)',
+    tab_validation_suite: '5-विधि सांख्यिकीय परीक्षण सूट',
+    val_suite_intro:
+      'पाँच पारंपरिक समय-श्रृंखला सत्यापन विधियों से खगोलीय सूत्रों और एमएल हाइब्रिड मॉडल का परीक्षण करें: रोलिंग-ओरिजिन क्रॉस-वैलिडेशन, 80/20 कालानुक्रमिक होल्डआउट, 5,000-पुनरावृत्ति ब्लॉक बूटस्ट्रैपिंग, नाइव/जलवायु-औसत बैकटेस्टिंग, और ल्जुंग-बॉक्स अवशिष्ट जाँच।',
+    val_sec1_title: '01 · समय-श्रृंखला क्रॉस-वैलिडेशन (रोलिंग ओरिजिन)',
+    val_sec2_title: '02 · कालानुक्रमिक आउट-ऑफ़-सैंपल होल्डआउट (ट्रेन–टेस्ट विभाजन)',
+    val_sec3_title: '03 · सर्कुलर ब्लॉक बूटस्ट्रैपिंग (5,000 पुनरावृत्तियाँ)',
+    val_sec4_title: '04 · बेंचमार्क बैकटेस्टिंग (RMSE, MAPE और नाइव कौशल स्कोर)',
+    val_sec5_title: '05 · अवशिष्ट निदान (ल्जुंग-बॉक्स परीक्षण और ACF चार्ट)',
   },
   sa: {
     app: 'वृष्टि-विज्ञानम्',
@@ -596,6 +614,15 @@ export const TEXT: Record<Language, Record<string, string>> = {
     archive_download: 'अखिलभारत-अभिलेखं प्राप्नुत (CSV)',
     archive_mean_diff: 'माध्य-निरपेक्ष-अन्तरम् (1901–2016)',
     archive_stored_heading: 'संग्रहित-परीक्षण-अभिलेखः (1901–2024)',
+    tab_holdout_benchmark: 'पृथक्-परीक्षणम् (1996–2016)',
+    tab_validation_suite: 'पञ्चविधि-सांख्यिकीय-परीक्षणम्',
+    val_suite_intro:
+      'पञ्चभिः पारम्परिक-कालश्रृङ्खला-परीक्षणविधिभिः खगोलसूत्राणि यन्त्राधिगम-प्रतिरूपाणि च परीक्षत: रोलिङ्ग्-ओरिजिन् CV, 80/20 कालक्रम-होल्डआउट्, 5,000-आवृत्ति ब्लॉक-बूट्स्ट्रैप्, नाइव्/माध्य-बैक्टेस्टिङ्ग्, तथा ल्जुङ्ग्-बॉक्स् अवशिष्ट-परीक्षणम्।',
+    val_sec1_title: '01 · कालश्रृङ्खला-क्रॉस्-वैलिडेशन् (रोलिङ्ग् ओरिजिन्)',
+    val_sec2_title: '02 · कालक्रम-बहिः-परीक्षणम् (प्रशिक्षण–परीक्षण विभाजनम्)',
+    val_sec3_title: '03 · वर्तुल-ब्लॉक-बूट्स्ट्रैपिङ्ग् (5,000 आवृत्तयः)',
+    val_sec4_title: '04 · आधार-प्रतिरूप-तुलना (RMSE, MAPE, नाइव्-कौशलम्)',
+    val_sec5_title: '05 · अवशिष्ट-निदानम् (ल्जुङ्ग्-बॉक्स् परीक्षणं तथा ACF)',
   },
 };
 

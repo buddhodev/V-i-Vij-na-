@@ -156,6 +156,81 @@ export interface AstroFeatureRecord {
   mars_in_leo_or_dry: number;
 }
 
+export interface RollingCvRow {
+  region: RegionName;
+  scheme: 'Expanding Window' | 'Sliding Window (50 yr)';
+  model: string;
+  n_test_years: number;
+  test_window: string;
+  mae_mm: number;
+  rmse_mm: number;
+  mape_pct: number;
+  skill_vs_naive_pct: number;
+  skill_vs_clim_pct: number;
+  beats_naive: string;
+  beats_clim: string;
+  boot_delta_mae_vs_clim_mm: number;
+  boot_ci_low_mm: number;
+  boot_ci_high_mm: number;
+  boot_prob_beats_clim_pct: number;
+  resid_bias_mm: number;
+  resid_std_mm: number;
+  lag1_acf: number;
+  lb_q5: number;
+  lb_p5: number;
+  lb_q10: number;
+  lb_p10: number;
+  white_noise_verdict: string;
+}
+
+export interface Holdout8020Row {
+  region: RegionName;
+  model: string;
+  train_window: string;
+  test_window: string;
+  n_train: number;
+  n_test: number;
+  mae_mm: number;
+  rmse_mm: number;
+  mape_pct: number;
+  skill_vs_naive_pct: number;
+  skill_vs_clim_pct: number;
+  beats_naive: string;
+  beats_clim: string;
+  lb_q5: number;
+  lb_p5: number;
+  white_noise_verdict: string;
+}
+
+export interface ResidualAcfRow {
+  region: RegionName;
+  model: string;
+  lag: number;
+  acf: number;
+  ci_bound: number;
+  lb_q5: number;
+  lb_p5: number;
+  lb_q10: number;
+  lb_p10: number;
+}
+
+export interface BlockBootstrapRuleRow {
+  rule_id: string;
+  source_texts: string;
+  verse_ref: string;
+  condition: string;
+  claimed_direction: string;
+  obs_diff_pct: number;
+  block_len_yrs: number;
+  n_replications: number;
+  boot_ci_low_pct: number;
+  boot_ci_high_pct: number;
+  ci_includes_zero: string;
+  perm_p_value: number;
+  block_boot_p_value: number;
+  block_boot_fdr_q: number;
+}
+
 export interface AppDataset {
   rainfall: RainfallRecord[];
   wholeIndiaArchive: WholeIndiaArchiveRecord[];
@@ -165,6 +240,10 @@ export interface AppDataset {
   scores: RegionModelScore[];
   ruleAudit: AstroRuleAuditRow[];
   astroFeatures: AstroFeatureRecord[];
+  rollingCv: RollingCvRow[];
+  holdout8020: Holdout8020Row[];
+  residualsAcf: ResidualAcfRow[];
+  blockBootstrapRules: BlockBootstrapRuleRow[];
 }
 
 export function riskLabel(anomalyPct: number, threshold = 10.0): RainfallClass {
@@ -246,6 +325,10 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     scoresText,
     auditText,
     astroFeatText,
+    rollingCvText,
+    holdout8020Text,
+    residualsAcfText,
+    blockBootText,
   ] = await Promise.all([
     fetchCsvText('/assets/aistudio/rainfall_clean_mm_6b4ab5ac.csv'),
     fetchCsvText(
@@ -269,6 +352,10 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     fetchCsvText('/assets/aistudio/astro_ablation_scores.csv'),
     fetchCsvText('/assets/aistudio/astro_rule_audit.csv'),
     fetchCsvText('/assets/aistudio/astro_features_1871_2016.csv'),
+    fetchCsvText('/assets/aistudio/validation_rolling_cv.csv'),
+    fetchCsvText('/assets/aistudio/validation_holdout_80_20.csv'),
+    fetchCsvText('/assets/aistudio/validation_residuals_acf.csv'),
+    fetchCsvText('/assets/aistudio/validation_block_bootstrap_rules.csv'),
   ]);
 
   const rawRain = parseCsvRows<Record<string, string>>(rainText);
@@ -537,6 +624,97 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       mars_in_leo_or_dry: Number(r.mars_in_leo_or_dry),
     }));
 
+  const rollingCv: RollingCvRow[] = parseCsvRows<Record<string, string>>(
+    rollingCvText,
+  )
+    .filter((r) => r.region && r.model)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      scheme: r.scheme.trim() as RollingCvRow['scheme'],
+      model: r.model.trim(),
+      n_test_years: Number(r.n_test_years),
+      test_window: (r.test_window ?? '').trim(),
+      mae_mm: Number(r.mae_mm),
+      rmse_mm: Number(r.rmse_mm),
+      mape_pct: Number(r.mape_pct),
+      skill_vs_naive_pct: Number(r.skill_vs_naive_pct),
+      skill_vs_clim_pct: Number(r.skill_vs_clim_pct),
+      beats_naive: (r.beats_naive ?? '').trim(),
+      beats_clim: (r.beats_clim ?? '').trim(),
+      boot_delta_mae_vs_clim_mm: Number(r.boot_delta_mae_vs_clim_mm),
+      boot_ci_low_mm: Number(r.boot_ci_low_mm),
+      boot_ci_high_mm: Number(r.boot_ci_high_mm),
+      boot_prob_beats_clim_pct: Number(r.boot_prob_beats_clim_pct),
+      resid_bias_mm: Number(r.resid_bias_mm),
+      resid_std_mm: Number(r.resid_std_mm),
+      lag1_acf: Number(r.lag1_acf),
+      lb_q5: Number(r.lb_q5),
+      lb_p5: Number(r.lb_p5),
+      lb_q10: Number(r.lb_q10),
+      lb_p10: Number(r.lb_p10),
+      white_noise_verdict: (r.white_noise_verdict ?? '').trim(),
+    }));
+
+  const holdout8020: Holdout8020Row[] = parseCsvRows<Record<string, string>>(
+    holdout8020Text,
+  )
+    .filter((r) => r.region && r.model)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      model: r.model.trim(),
+      train_window: (r.train_window ?? '').trim(),
+      test_window: (r.test_window ?? '').trim(),
+      n_train: Number(r.n_train),
+      n_test: Number(r.n_test),
+      mae_mm: Number(r.mae_mm),
+      rmse_mm: Number(r.rmse_mm),
+      mape_pct: Number(r.mape_pct),
+      skill_vs_naive_pct: Number(r.skill_vs_naive_pct),
+      skill_vs_clim_pct: Number(r.skill_vs_clim_pct),
+      beats_naive: (r.beats_naive ?? '').trim(),
+      beats_clim: (r.beats_clim ?? '').trim(),
+      lb_q5: Number(r.lb_q5),
+      lb_p5: Number(r.lb_p5),
+      white_noise_verdict: (r.white_noise_verdict ?? '').trim(),
+    }));
+
+  const residualsAcf: ResidualAcfRow[] = parseCsvRows<Record<string, string>>(
+    residualsAcfText,
+  )
+    .filter((r) => r.region && r.model)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      model: r.model.trim(),
+      lag: Number(r.lag),
+      acf: Number(r.acf),
+      ci_bound: Number(r.ci_bound),
+      lb_q5: Number(r.lb_q5),
+      lb_p5: Number(r.lb_p5),
+      lb_q10: Number(r.lb_q10),
+      lb_p10: Number(r.lb_p10),
+    }));
+
+  const blockBootstrapRules: BlockBootstrapRuleRow[] = parseCsvRows<
+    Record<string, string>
+  >(blockBootText)
+    .filter((r) => (r.rule_id ?? '').trim().length > 0)
+    .map((r) => ({
+      rule_id: r.rule_id.trim(),
+      source_texts: (r.source_texts ?? '').trim(),
+      verse_ref: (r.verse_ref ?? '').trim(),
+      condition: (r.condition ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      obs_diff_pct: Number(r.obs_diff_pct),
+      block_len_yrs: Number(r.block_len_yrs),
+      n_replications: Number(r.n_replications),
+      boot_ci_low_pct: Number(r.boot_ci_low_pct),
+      boot_ci_high_pct: Number(r.boot_ci_high_pct),
+      ci_includes_zero: (r.ci_includes_zero ?? '').trim(),
+      perm_p_value: Number(r.perm_p_value),
+      block_boot_p_value: Number(r.block_boot_p_value),
+      block_boot_fdr_q: Number(r.block_boot_fdr_q),
+    }));
+
   return {
     rainfall,
     wholeIndiaArchive,
@@ -546,5 +724,9 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     scores,
     ruleAudit,
     astroFeatures,
+    rollingCv,
+    holdout8020,
+    residualsAcf,
+    blockBootstrapRules,
   };
 }

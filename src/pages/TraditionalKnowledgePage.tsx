@@ -19,6 +19,7 @@ import {
 import {
   CORPORA,
   type AstroRuleAuditRow,
+  type BlockBootstrapRuleRow,
   type CorpusName,
   type EditorialNote,
   type TraditionalRule,
@@ -30,11 +31,13 @@ export function TraditionalKnowledgePage({
   rules,
   editorialNotes,
   ruleAudit,
+  blockBootstrapRules,
   lang,
 }: {
   rules: TraditionalRule[];
   editorialNotes: EditorialNote[];
   ruleAudit: AstroRuleAuditRow[];
+  blockBootstrapRules: BlockBootstrapRuleRow[];
   lang: Language;
 }) {
   const [selectedCorpus, setSelectedCorpus] = useState<'__ALL__' | CorpusName>(
@@ -155,6 +158,12 @@ export function TraditionalKnowledgePage({
     [ruleAudit],
   );
 
+  const blockBootByRule = useMemo(() => {
+    const map = new Map<string, BlockBootstrapRuleRow>();
+    for (const row of blockBootstrapRules) map.set(row.rule_id, row);
+    return map;
+  }, [blockBootstrapRules]);
+
   const handleResetFilters = () => {
     setSelectedCorpus('__ALL__');
     setSelectedSubcategory('__ALL__');
@@ -223,6 +232,10 @@ export function TraditionalKnowledgePage({
       'diff_mm',
       'p_value',
       'fdr_q_value',
+      'block_boot_ci_low_pct',
+      'block_boot_ci_high_pct',
+      'block_boot_p_value',
+      'block_boot_fdr_q',
       'holdout_diff_pct',
       'sign_match_full',
       'sign_match_holdout',
@@ -230,7 +243,16 @@ export function TraditionalKnowledgePage({
     ];
     const csv = toCsvString(
       headers,
-      ruleAudit.map((r) => ({ ...r })),
+      ruleAudit.map((r) => {
+        const bb = blockBootByRule.get(r.rule_id);
+        return {
+          ...r,
+          block_boot_ci_low_pct: bb?.boot_ci_low_pct ?? '',
+          block_boot_ci_high_pct: bb?.boot_ci_high_pct ?? '',
+          block_boot_p_value: bb?.block_boot_p_value ?? '',
+          block_boot_fdr_q: bb?.block_boot_fdr_q ?? '',
+        };
+      }),
     );
     downloadTextFile(
       csv,
@@ -642,7 +664,10 @@ export function TraditionalKnowledgePage({
                     1871–2016 Δ%
                   </th>
                   <th className="py-2.5 px-3 font-medium text-right">
-                    p-value
+                    Block-Boot 95% CI (L=5y)
+                  </th>
+                  <th className="py-2.5 px-3 font-medium text-right">
+                    Block-p / Perm-p
                   </th>
                   <th className="py-2.5 px-3 font-medium text-right">
                     BH-FDR q
@@ -654,60 +679,71 @@ export function TraditionalKnowledgePage({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)]">
-                {ruleAudit.map((row) => (
-                  <tr
-                    key={row.rule_id}
-                    className="hover:bg-[var(--bg-surface-hover)]"
-                  >
-                    <td className="py-2.5 px-3 align-top whitespace-nowrap">
-                      <div className="font-mono font-semibold text-[var(--ink-primary)]">
-                        {row.rule_id}
-                      </div>
-                      <div className="text-[11px] text-[var(--ink-muted)]">
-                        {row.verse_ref}
-                      </div>
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-[var(--ink-body)] max-w-[260px]">
-                      {row.condition}
-                    </td>
-                    <td className="py-2.5 px-3 align-top font-mono whitespace-nowrap">
-                      <span
-                        className={
-                          row.claimed_direction.includes('Wet')
-                            ? 'text-[var(--accent-blue)]'
-                            : 'text-[var(--accent-red)]'
-                        }
-                      >
-                        {row.claimed_direction}
-                      </span>
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums text-[var(--ink-secondary)] whitespace-nowrap">
-                      {row.n_active}/{row.n_inactive}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums whitespace-nowrap text-[var(--ink-primary)]">
-                      {row.diff_pct >= 0 ? '+' : ''}
-                      {row.diff_pct.toFixed(2)}%{' '}
-                      <span className="text-[var(--ink-muted)]">
-                        ({row.diff_mm >= 0 ? '+' : ''}
-                        {row.diff_mm.toFixed(0)} mm)
-                      </span>
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums text-[var(--ink-body)]">
-                      {row.p_value.toFixed(4)}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums font-semibold text-[var(--accent-amber)]">
-                      {row.fdr_q_value.toFixed(4)}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums text-[var(--ink-secondary)] whitespace-nowrap">
-                      {row.sign_match_holdout === 'Insufficient n'
-                        ? '—'
-                        : `${row.holdout_diff_pct >= 0 ? '+' : ''}${row.holdout_diff_pct.toFixed(2)}%`}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-[11.5px] text-[var(--ink-muted)]">
-                      {row.verdict}
-                    </td>
-                  </tr>
-                ))}
+                {ruleAudit.map((row) => {
+                  const bb = blockBootByRule.get(row.rule_id);
+                  return (
+                    <tr
+                      key={row.rule_id}
+                      className="hover:bg-[var(--bg-surface-hover)]"
+                    >
+                      <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                        <div className="font-mono font-semibold text-[var(--ink-primary)]">
+                          {row.rule_id}
+                        </div>
+                        <div className="text-[11px] text-[var(--ink-muted)]">
+                          {row.verse_ref}
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-[var(--ink-body)] max-w-[240px]">
+                        {row.condition}
+                      </td>
+                      <td className="py-2.5 px-3 align-top font-mono whitespace-nowrap">
+                        <span
+                          className={
+                            row.claimed_direction.includes('Wet')
+                              ? 'text-[var(--accent-blue)]'
+                              : 'text-[var(--accent-red)]'
+                          }
+                        >
+                          {row.claimed_direction}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums text-[var(--ink-secondary)] whitespace-nowrap">
+                        {row.n_active}/{row.n_inactive}
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums whitespace-nowrap text-[var(--ink-primary)]">
+                        {row.diff_pct >= 0 ? '+' : ''}
+                        {row.diff_pct.toFixed(2)}%{' '}
+                        <span className="text-[var(--ink-muted)]">
+                          ({row.diff_mm >= 0 ? '+' : ''}
+                          {row.diff_mm.toFixed(0)} mm)
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums text-[var(--ink-secondary)] whitespace-nowrap">
+                        {bb
+                          ? `[${bb.boot_ci_low_pct >= 0 ? '+' : ''}${bb.boot_ci_low_pct.toFixed(1)}%, ${bb.boot_ci_high_pct >= 0 ? '+' : ''}${bb.boot_ci_high_pct.toFixed(1)}%]`
+                          : '—'}
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums text-[var(--ink-body)] whitespace-nowrap">
+                        {bb ? bb.block_boot_p_value.toFixed(3) : '—'}{' '}
+                        <span className="text-[var(--ink-muted)]">
+                          / {row.p_value.toFixed(3)}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums font-semibold text-[var(--accent-amber)]">
+                        {row.fdr_q_value.toFixed(4)}
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-right font-mono tabular-nums text-[var(--ink-secondary)] whitespace-nowrap">
+                        {row.sign_match_holdout === 'Insufficient n'
+                          ? '—'
+                          : `${row.holdout_diff_pct >= 0 ? '+' : ''}${row.holdout_diff_pct.toFixed(2)}%`}
+                      </td>
+                      <td className="py-2.5 px-3 align-top text-[11.5px] text-[var(--ink-muted)]">
+                        {row.verdict}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -719,9 +755,10 @@ export function TraditionalKnowledgePage({
           </span>{' '}
           Across 146 historical All-India monsoon seasons (1871–2016), none of
           the 16 operationalized pre-31-May astronomical rules reaches even
-          nominal significance (minimum p = 0.1815, minimum Benjamini–Hochberg
-          FDR q = 0.6763). Observed mean differences are small (±0.3% to ±4.1%)
-          and consistent with random interannual variability.
+          nominal significance under either 10,000-shuffle permutation tests
+          (min p = 0.1815, min FDR q = 0.6763) or 5,000-replication circular
+          block bootstrapping with L = 5 yr contiguous blocks (min block-p =
+          0.1924, min block-FDR q = 0.6606; all 16 95% CIs span 0%).
         </NoticeBox>
       </section>
 
