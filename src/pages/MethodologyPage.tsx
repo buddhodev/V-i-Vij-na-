@@ -10,9 +10,11 @@ import { t, type Language } from '../data/translations';
 export function MethodologyPage({
   lang,
   archiveCount,
+  ruleCount,
 }: {
   lang: Language;
   archiveCount: number;
+  ruleCount: number;
 }) {
   const steps = [
     {
@@ -66,14 +68,19 @@ export function MethodologyPage({
     {
       step: 5,
       name: t(lang, 'methods_hybrid'),
-      status: t(lang, 'planned'),
-      evaluated: false,
+      status:
+        lang === 'hi'
+          ? 'खगोलीय एब्लेशन पूर्ण · ENSO/IOD लंबित'
+          : lang === 'sa'
+            ? 'खगोलपरीक्षणं पूर्णम् · ENSO/IOD शेषम्'
+            : 'Astronomical Ablation Evaluated · ENSO/IOD Pending',
+      evaluated: true,
       description:
         lang === 'hi'
-          ? 'ENSO/IOD तथा तिथि-सम्बद्ध खगोलीय संकेतकों के लिए स्वतंत्र डेटा और विशेषज्ञ-सत्यापित पंचांग रूपांतरण चाहिए।'
+          ? 'पाँच शास्त्रीय ग्रंथों (574 खगोलीय नियम) से 16 प्री-31-मई निरयण खगोलीय संकेतक (लाहिरी अयनांश) निकाले गए और 1996–2016 अलग वर्षों पर हाइब्रिड मॉडल तथा 30-सीड रैंडम कंट्रोल से तुलना की गई। ENSO/IOD जलवायु सूचकांक अभी उपलब्ध नहीं हैं।'
           : lang === 'sa'
-            ? 'ENSO/IOD तथा तिथि-सम्बद्ध-खगोलसंकेतकेभ्यः स्वतन्त्र-दत्तांशः विशेषज्ञ-प्रमाणित-पञ्चाङ्ग-रूपांतरणं च आवश्यकम्।'
-            : 'ENSO/IOD and dated astronomical indicators require independent datasets and expert-checked calendar transformations.',
+            ? 'पञ्चभ्यः शास्त्रीयग्रन्थेभ्यः (574 खगोलनियमाः) १६ पूर्व-३१-मई निरयण-संकेतकाः (लाहिरी-अयनांशः) गणिताः तथा १९९६–२०१६ अस्पृष्टवर्षेषु सङ्करप्रतिरूपैः ३०-बीज-यादृच्छिकनियन्त्रणेन च तुलिताः। ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।'
+            : '16 strictly pre-31-May sidereal astronomical indicators (Lahiri ayanamsha) from all 5 classical Sanskrit texts (574 rules) have been evaluated in Astro-Only, Ridge+Astro, and RF+Astro hybrids against a 30-seed matched random-feature control on untouched 1996–2016 holdout years, plus 16 rule-level 10,000-shuffle permutation tests (BH-FDR). Independent ENSO/IOD climate indices are still pending.',
     },
   ];
 
@@ -99,14 +106,14 @@ export function MethodologyPage({
       'ऐतिहासिक-सन्दर्भः 1871–1995 मध्ये स्थिरः तथा ±10% श्रेण्यः केवलं प्रदर्शनार्थं सन्ति।',
     ],
     [
-      'These ML models currently use rainfall history, not ENSO/IOD climate drivers or validated astronomical features.',
-      'अभी मॉडल में सिर्फ पिछली वर्षा है; ENSO/IOD या सत्यापित खगोलीय संकेतक नहीं हैं।',
-      'वर्तमाने एते यन्त्राधिगम-प्रतिरूपाः केवलं वृष्टि-इतिहासम् उपयुञ्जते, न तु ENSO/IOD अथवा प्रमाणित-खगोललक्षणानि।',
+      'Astronomical ablation models now test 16 pre-31-May sidereal features alongside a 30-seed random control, showing no generalizable gain over Climatology; ENSO/IOD climate-driver datasets have not yet been supplied.',
+      'खगोलीय एब्लेशन मॉडल अब 16 प्री-31-मई निरयण संकेतकों और 30-सीड रैंडम कंट्रोल का परीक्षण करते हैं, जिसमें जलवायु औसत पर कोई सामान्य सुधार नहीं मिला; ENSO/IOD डेटा अभी उपलब्ध नहीं है।',
+      'खगोल-एब्लेशन-प्रतिरूपाः अधुना १६ पूर्व-३१-मई निरयणलक्षणानि ३०-बीज-यादृच्छिकनियन्त्रणेन सह परीक्षन्ते, यत्र जलवायुमाध्यात् सामान्यलाभः न दृष्टः; ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।',
     ],
     [
-      'Traditional rules and original attributions are sourced from the provided CSV and are unverified.',
-      'पारंपरिक नियम और स्रोत-उल्लेख दी गई CSV के अनुसार हैं; उनकी स्वतंत्र पुष्टि नहीं हुई है।',
-      'पारम्परिक-नियमाः मूलस्रोत-उल्लेखाः च प्रदत्त-CSV तः गृहीताः तथा स्वतन्त्रतया अपुष्टाः सन्ति।',
+      'The 574 astronomical rules are sourced from the five supplied classical text catalogues (Kṛṣi Parāśara astronomical subset, Bṛhat Saṃhitā, Nāradīya Mayūracitra, Narapati Jayacaryā, Gārgī Saṃhitā); 0 of 16 statistically audited pre-31-May rules passed BH-FDR significance.',
+      '574 खगोलीय नियम प्रदत्त पाँच शास्त्रीय ग्रंथ सूचियों (कृषि पराशर खगोलीय भाग, बृहत् संहिता, नारदीय मयूरचित्र, नरपति जयचर्या, गार्गी संहिता) से लिए गए हैं; सांख्यिकीय रूप से जाँचे गए 16 में से 0 नियम BH-FDR सार्थकता में उत्तीर्ण हुए।',
+      '574 खगोलनियमाः पञ्चभ्यः प्रदत्त-शास्त्रीयसूचीभ्यः (कृषिपराशरः, बृहत्संहिता, नारदीयमयूरचित्रम्, नरपतिजयचर्या, गार्गीसंहिता) गृहीताः; परीक्षितेषु १६ नियमेषु ० BH-FDR सार्थकतां प्राप्तवान्।',
     ],
     [
       'Map marker positions are schematic; the India map uses a complete schematic reference outline (including Jammu & Kashmir and Ladakh).',
@@ -171,10 +178,10 @@ export function MethodologyPage({
         </div>
       </section>
 
-      {/* Data Provenance + Stored Examination Archive */}
+      {/* Data Provenance + Stored Examination Archive + Classical Astronomical Corpus */}
       <section className="mb-6">
         <SectionHeading title={t(lang, 'project_data')} />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2">
             <div className="font-semibold text-[var(--ink-primary)] text-[15px]">
               Homogeneous Indian Monthly Rainfall Data Sets (1871–2016)
@@ -199,6 +206,23 @@ export function MethodologyPage({
             </div>
             <p className="text-sm text-[var(--ink-body)] leading-relaxed">
               {t(lang, 'archive_notice')}
+            </p>
+          </div>
+
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-[var(--ink-primary)] text-[15px]">
+                Classical Astronomical Rule Corpus
+              </span>
+              <span className="font-mono text-xs text-[var(--accent-teal)] tabular-nums">
+                {ruleCount} rules
+              </span>
+            </div>
+            <p className="text-sm text-[var(--ink-body)] leading-relaxed">
+              Purely astronomical monsoon & crop rules across 5 Sanskrit texts:
+              Kṛṣi Parāśara (18), Bṛhat Saṃhitā (200), Nāradīya Mayūracitra
+              (205), Narapati Jayacaryā Svarodaya (56), and Gārgī Saṃhitā (95).
+              Non-astronomical omens, pure wind signs, and rituals excluded.
             </p>
           </div>
         </div>

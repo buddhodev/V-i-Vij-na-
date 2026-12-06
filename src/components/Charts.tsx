@@ -52,6 +52,10 @@ export function getModelSeriesColors(): Record<ModelName, string> {
     Persistence: p.amber,
     'Ridge ML': p.teal,
     'Random Forest ML': p.blue,
+    'Astro-Only Ridge': '#7C3AED',
+    'Ridge + Astro Hybrid': '#4F46E5',
+    'RF + Astro Hybrid': '#0891B2',
+    'Ridge + Random Control': '#DC2626',
   };
 }
 
@@ -601,15 +605,23 @@ export function ModelMaeChart({
     [scores],
   );
   const bestMae = sorted[0]?.mae_mm ?? Infinity;
+  const chartHeight = Math.max(260, sorted.length * 36 + 34);
+
+  const barFill = (model: ModelName, mae: number) => {
+    if (mae === bestMae) return p.teal;
+    if (model === 'Ridge + Random Control') return '#DC2626';
+    if (model.includes('Astro')) return '#4F46E5';
+    return p.neutralBar;
+  };
 
   return (
     <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
-      <div className="h-[250px] w-full">
+      <div style={{ height: `${chartHeight}px` }} className="w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={sorted}
             layout="vertical"
-            margin={{ top: 6, right: 26, left: 8, bottom: 6 }}
+            margin={{ top: 6, right: 24, left: 6, bottom: 6 }}
           >
             <CartesianGrid
               stroke={p.grid}
@@ -626,8 +638,8 @@ export function ModelMaeChart({
             <YAxis
               type="category"
               dataKey="model"
-              width={126}
-              tick={{ fill: p.ink, fontSize: 11.5 }}
+              width={158}
+              tick={{ fill: p.ink, fontSize: 11 }}
               axisLine={{ stroke: p.axisLine }}
               tickLine={false}
             />
@@ -636,16 +648,43 @@ export function ModelMaeChart({
               contentStyle={tooltipStyle()}
               formatter={(v) => [`${Number(v).toFixed(2)} mm`, 'MAE']}
             />
-            <Bar dataKey="mae_mm" radius={[0, 3, 3, 0]} barSize={24}>
+            <Bar dataKey="mae_mm" radius={[0, 3, 3, 0]} barSize={20}>
               {sorted.map((s) => (
-                <Cell
-                  key={s.model}
-                  fill={s.mae_mm === bestMae ? p.teal : p.neutralBar}
-                />
+                <Cell key={s.model} fill={barFill(s.model, s.mae_mm)} />
               ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
+      </div>
+      <div className="mt-2.5 flex flex-wrap items-center gap-4 text-[11px] font-mono text-[var(--ink-muted)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: p.teal }}
+          />
+          Lowest MAE
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: '#4F46E5' }}
+          />
+          Astronomical / Hybrid
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: '#DC2626' }}
+          />
+          Random Control (30 seeds)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-[2px]"
+            style={{ backgroundColor: p.neutralBar }}
+          />
+          Rainfall Baseline
+        </span>
       </div>
     </div>
   );
@@ -729,8 +768,14 @@ export function HindcastChart({
                 name={model}
                 stroke={seriesColors[model]}
                 strokeWidth={model === 'Climatology' ? 1.8 : 2}
-                strokeDasharray={model === 'Climatology' ? '5 4' : undefined}
-                dot={{ r: 2.5 }}
+                strokeDasharray={
+                  model === 'Climatology'
+                    ? '5 4'
+                    : model === 'Ridge + Random Control'
+                      ? '3 3'
+                      : undefined
+                }
+                dot={{ r: 2.3 }}
               />
             ))}
           </LineChart>

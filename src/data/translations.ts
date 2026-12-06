@@ -16,7 +16,11 @@ export type ModelName =
   | 'Climatology'
   | 'Persistence'
   | 'Ridge ML'
-  | 'Random Forest ML';
+  | 'Random Forest ML'
+  | 'Astro-Only Ridge'
+  | 'Ridge + Astro Hybrid'
+  | 'RF + Astro Hybrid'
+  | 'Ridge + Random Control';
 
 export const REGIONS: readonly RegionName[] = [
   'All India',
@@ -40,6 +44,10 @@ export const MODELS: readonly ModelName[] = [
   'Persistence',
   'Ridge ML',
   'Random Forest ML',
+  'Astro-Only Ridge',
+  'Ridge + Astro Hybrid',
+  'RF + Astro Hybrid',
+  'Ridge + Random Control',
 ] as const;
 
 export const MONTHS = [
@@ -130,27 +138,37 @@ export const TEXT: Record<Language, Record<string, string>> = {
     ridge_coeff: 'Standardized Ridge coefficients',
     ridge_note: 'These coefficients show model associations, not causal effects.',
     missing_climate:
-      'Not yet evaluated: climate-driver model (ENSO/IOD), astronomy-enhanced hybrid, and matched random-feature control. Numeric predictor datasets have not been supplied.',
+      'Evaluated: rainfall baselines, 16 pre-31-May sidereal astronomical features (from all 5 classical texts), astronomical hybrids, and a 30-seed matched random-feature control. Still not evaluated: climate-driver models (ENSO/IOD), because numeric climate-index datasets have not been supplied.',
     rules_intro:
-      'Browse 49 source-derived research hypotheses. Documented does NOT mean validated.',
+      'Browse 574 purely astronomical monsoon & crop rules across 5 classical Sanskrit texts (Kṛṣi Parāśara, Bṛhat Saṃhitā, Nāradīya Mayūracitra, Narapati Jayacaryā, and Gārgī Saṃhitā). Documented does NOT mean validated.',
     all_categories: 'All categories',
     all_subcategories: 'All subcategories',
+    all_corpora: 'All 5 classical texts',
+    corpus_filter: 'Classical text (corpus)',
     category_filter: 'Rule category',
-    subcategory_filter: 'Subcategory',
-    search_rule: 'Search criteria, result, or source',
-    rule_selector: 'Choose a traditional rule',
-    original_source: 'Original source passage (as supplied)',
+    subcategory_filter: 'Method type / subcategory',
+    search_rule: 'Search criteria, verse, translation, or source',
+    rule_selector: 'Choose an astronomical rule',
+    original_source: 'Sanskrit verse (as printed)',
+    english_translation: 'English translation',
     claimed: 'Traditional claim',
     criteria: 'Rule condition',
     source: 'Attributed source',
     status: 'Validation status',
     not_validated: 'Not scientifically validated',
-    test_plan: 'How this could be tested',
+    test_plan: 'How this is tested scientifically',
     tek_plan:
-      'Define an unambiguous, date-aligned numerical feature; audit the calendar convention; compare climate-only, climate+feature and random-feature controls on untouched years.',
+      'Operationalize strictly pre-31-May sidereal calendar & planetary indicators; test individual rules with 10,000-shuffle permutation tests + Benjamini–Hochberg FDR correction; benchmark hybrids against rainfall-only baselines and a 30-seed matched random-feature control on untouched 1996–2016 years.',
     no_matches: 'No matching records.',
     reference_warning:
-      'Text is from the supplied rule catalogue; attributions and interpretations have not been independently authenticated.',
+      'Text is from the supplied astronomical catalogues; 16 pre-31-May operationalized rules have been statistically audited below (0 of 16 significant after FDR correction).',
+    editorial_notes_title: 'Corpus Scope & Editorial Notes',
+    rule_audit_title: 'Statistical Rule-Level Audit (1871–2016 All-India JJAS)',
+    rule_audit_desc:
+      '16 computable pre-31-May astronomical rules tested via two-sided 10,000-shuffle permutation tests with Benjamini–Hochberg FDR correction across 146 historical monsoons.',
+    ablation_summary_title: 'Astronomical Hybrid vs. Baseline & Random Control',
+    ablation_summary_desc:
+      'Pre-31-May sidereal features from Kṛṣi Parāśara, Bṛhat Saṃhitā, Nāradīya Mayūracitra, Narapati Jayacaryā, and Gārgī Saṃhitā evaluated on untouched 1996–2016 holdout years alongside a 30-seed matched random-feature control.',
     report_title: 'Historical insight & export centre',
     report_desc:
       'Generate a transparent, trilingual historical rainfall summary using your selected region and year.',
@@ -297,27 +315,37 @@ export const TEXT: Record<Language, Record<string, string>> = {
     ridge_coeff: 'मानकीकृत Ridge गुणांक',
     ridge_note: 'ये मॉडल में संबंध दिखाते हैं, कारण-परिणाम नहीं।',
     missing_climate:
-      'अभी परीक्षण नहीं हुए: ENSO/IOD जलवायु मॉडल, खगोलीय संकेतकों वाला हाइब्रिड मॉडल और यादृच्छिक फ़ीचर कंट्रोल। आवश्यक संख्यात्मक डेटा उपलब्ध नहीं है।',
+      'परीक्षण पूरा: वर्षा बेसलाइन, 5 शास्त्रीय ग्रंथों से 16 प्री-31-मई खगोलीय संकेतक, खगोल-हाइब्रिड मॉडल और 30-सीड यादृच्छिक फ़ीचर कंट्रोल। अभी अपरीक्षित: ENSO/IOD जलवायु-चालक मॉडल (आवश्यक संख्यात्मक डेटा उपलब्ध नहीं है)।',
     rules_intro:
-      'स्रोतों से लिए गए 49 शोध-परिकल्पना नियम देखें। दस्तावेज़ में दर्ज होना वैज्ञानिक प्रमाण नहीं है।',
+      '5 शास्त्रीय संस्कृत ग्रंथों (कृषि पराशर, बृहत् संहिता, नारदीय मयूरचित्र, नरपति जयचर्या और गार्गी संहिता) से 574 शुद्ध खगोलीय वर्षा-नियम देखें। दस्तावेज़ में दर्ज होना वैज्ञानिक प्रमाण नहीं है।',
     all_categories: 'सभी श्रेणियाँ',
     all_subcategories: 'सभी उपश्रेणियाँ',
+    all_corpora: 'सभी 5 शास्त्रीय ग्रंथ',
+    corpus_filter: 'शास्त्रीय ग्रंथ (संग्रह)',
     category_filter: 'नियम श्रेणी',
-    subcategory_filter: 'उपश्रेणी',
-    search_rule: 'शर्त, परिणाम या स्रोत खोजें',
-    rule_selector: 'पारंपरिक नियम चुनें',
-    original_source: 'मूल स्रोत का पाठ (जैसा दिया गया)',
+    subcategory_filter: 'विधि प्रकार / उपश्रेणी',
+    search_rule: 'शर्त, श्लोक, अनुवाद या स्रोत खोजें',
+    rule_selector: 'खगोलीय नियम चुनें',
+    original_source: 'संस्कृत श्लोक (मुद्रित पाठ)',
+    english_translation: 'अंग्रेज़ी अनुवाद',
     claimed: 'पारंपरिक दावा',
     criteria: 'नियम की शर्त',
     source: 'बताया गया स्रोत',
     status: 'जाँच की स्थिति',
     not_validated: 'वैज्ञानिक पुष्टि नहीं हुई',
-    test_plan: 'इसका वैज्ञानिक परीक्षण कैसे होगा',
+    test_plan: 'इसका वैज्ञानिक परीक्षण कैसे किया गया',
     tek_plan:
-      'स्पष्ट, तिथि-संगत संख्यात्मक फ़ीचर तैयार करें; पंचांग की गणना जाँचें; और जलवायु, हाइब्रिड एवं रैंडम कंट्रोल का भविष्य-रहित परीक्षण करें।',
+      '31 मई से पूर्व गणनीय निरयण पंचांग व ग्रह-स्थितियाँ निकालें; 10,000-क्रमचय परीक्षण व Benjamini–Hochberg FDR सुधार से व्यक्तिगत नियम जाँचें; तथा 1996–2016 अलग वर्षों पर वर्षा-बेसलाइन व 30-सीड रैंडम कंट्रोल से हाइब्रिड मॉडल की तुलना करें।',
     no_matches: 'कोई मिलान नहीं मिला।',
     reference_warning:
-      'नियमों का पाठ दी गई CSV से लिया गया है; स्रोतों और व्याख्याओं की स्वतंत्र पुष्टि नहीं हुई है।',
+      'पाठ प्रदत्त खगोलीय नियम-सूचियों से लिया गया है; नीचे 16 प्री-31-मई नियमों का सांख्यिकीय ऑडिट दिया गया है (FDR सुधार के बाद 16 में से 0 सार्थक)।',
+    editorial_notes_title: 'संग्रह का दायरा और संपादकीय टिप्पणियाँ',
+    rule_audit_title: 'सांख्यिकीय नियम-स्तरीय ऑडिट (1871–2016 अखिल भारत JJAS)',
+    rule_audit_desc:
+      '146 ऐतिहासिक मानसूनों पर दो-तरफ़ा 10,000-क्रमचय परीक्षण और Benjamini–Hochberg FDR सुधार के साथ जाँचे गए 16 प्री-31-मई खगोलीय नियम।',
+    ablation_summary_title: 'खगोलीय हाइब्रिड बनाम बेसलाइन और रैंडम कंट्रोल',
+    ablation_summary_desc:
+      'पाँचों शास्त्रीय ग्रंथों से 31 मई से पूर्व गणनीय निरयण संकेतक, जिनका 1996–2016 अलग वर्षों पर वर्षा-बेसलाइन और 30-सीड रैंडम फ़ीचर कंट्रोल के साथ परीक्षण किया गया।',
     report_title: 'ऐतिहासिक निष्कर्ष और रिपोर्ट',
     report_desc:
       'चुने हुए वर्ष और क्षेत्र की पारदर्शी, त्रिभाषी ऐतिहासिक वर्षा रिपोर्ट तैयार करें।',
@@ -464,16 +492,19 @@ export const TEXT: Record<Language, Record<string, string>> = {
     ridge_coeff: 'मानकीकृताः Ridge-गुणांकाः',
     ridge_note: 'एते गुणांकाः प्रतिरूप-सम्बन्धं दर्शयन्ति, न तु कारण-कार्यभावम्।',
     missing_climate:
-      'अद्यापि अपरीक्षितानि: ENSO/IOD जलवायु-प्रतिरूपम्, खगोल-सङ्कर-प्रतिरूपम्, तथा यादृच्छिक-नियन्त्रणम्। आवश्यकः संख्यात्मक-दत्तांशः न प्रदत्तः।',
+      'परीक्षितम्: वृष्टि-आधारप्रतिरूपाः, ५ शास्त्रीयग्रन्थेभ्यः १६ पूर्व-३१-मई खगोलसंकेतकाः, खगोल-सङ्करप्रतिरूपाः, तथा ३०-बीज यादृच्छिक-नियन्त्रणम्। अद्यापि अपरीक्षितम्: ENSO/IOD जलवायु-प्रतिरूपम् (संख्यात्मक-दत्तांशः न प्रदत्तः)।',
     rules_intro:
-      'स्रोतआधारिताः ४९ अनुसन्धान-परिकल्पनाः अवलोकयत। अभिलेखनम् इत्यस्य अर्थः वैज्ञानिक-प्रमाणीकरणं न अस्ति।',
+      '५ शास्त्रीय-संस्कृतग्रन्थेभ्यः (कृषिपराशरः, बृहत्संहिता, नारदीयमयूरचित्रम्, नरपतिजयचर्या, गार्गीसंहिता) ५७४ शुद्ध-खगोलवृष्टिनियमान् अवलोकयत। अभिलेखनम् वैज्ञानिक-प्रमाणीकरणं न अस्ति।',
     all_categories: 'सर्वाः श्रेण्यः',
     all_subcategories: 'सर्वाः उपश्रेण्यः',
+    all_corpora: 'सर्वे ५ शास्त्रीयग्रन्थाः',
+    corpus_filter: 'शास्त्रीयग्रन्थः (संग्रहः)',
     category_filter: 'नियम-श्रेणी',
-    subcategory_filter: 'उपश्रेणी',
-    search_rule: 'शर्तः, परिणामः अथवा स्रोतः अन्विष्यताम्',
-    rule_selector: 'पारम्परिक-नियमं चिनुत',
-    original_source: 'मूलस्रोत-पाठः (यथाप्रदत्तः)',
+    subcategory_filter: 'विधिप्रकारः / उपश्रेणी',
+    search_rule: 'शर्तः, श्लोकः, अनुवादः अथवा स्रोतः अन्विष्यताम्',
+    rule_selector: 'खगोल-नियमं चिनुत',
+    original_source: 'संस्कृत-श्लोकः (यथामुद्रितम्)',
+    english_translation: 'आङ्ग्ल-अनुवादः',
     claimed: 'पारम्परिक-वचनम्',
     criteria: 'नियम-शर्तः',
     source: 'निर्दिष्टः स्रोतः',
@@ -481,10 +512,17 @@ export const TEXT: Record<Language, Record<string, string>> = {
     not_validated: 'वैज्ञानिकरूपेण अपुष्टम्',
     test_plan: 'वैज्ञानिक-परीक्षणविधिः',
     tek_plan:
-      'सुस्पष्टं तिथि-संगतं संख्यात्मक-लक्षणं निर्धारयन्तु; पञ्चाङ्ग-गणनां परीक्षन्तु; तथा जलवायु-मात्रम्, सङ्करम्, यादृच्छिक-नियन्त्रणं च अस्पृष्टवर्षेषु तुलयन्तु।',
+      '३१ मई दिनाङ्कात् पूर्वं गणनीय-निरयण-खगोललक्षणानि निर्धार्य १०,०००-क्रमचयपरीक्षणेन तथा BH-FDR संशोधनेन नियमान् परीक्ष्य १९९६–२०१६ अस्पृष्टवर्षेषु वृष्टि-आधारैः ३०-बीज-यादृच्छिकनियन्त्रणेन च तुलयन्तु।',
     no_matches: 'कोऽपि अभिलेखः न लब्धः।',
     reference_warning:
-      'पाठः प्रदत्त-नियमसूच्याः गृहीतः; स्रोतांसि व्याख्याः च स्वतन्त्रतया न प्रमाणिताः।',
+      'पाठः प्रदत्त-खगोलनियमसूचीभ्यः गृहीतः; अधः १६ पूर्व-३१-मई नियमानां सांख्यिकीय-परीक्षणं दत्तम् (FDR संशोधनानन्तरं १६ मध्ये ० सार्थकः)।',
+    editorial_notes_title: 'संग्रह-सीमा तथा सम्पादकीय-टिप्पण्यः',
+    rule_audit_title: 'सांख्यिकीय-नियमपरीक्षणम् (1871–2016 अखिलभारत JJAS)',
+    rule_audit_desc:
+      '१४६ ऐतिहासिक-प्रावृत्सु १०,०००-क्रमचयपरीक्षणेन BH-FDR संशोधनेन च परीक्षिताः १६ पूर्व-३१-मई खगोलनियमाः।',
+    ablation_summary_title: 'खगोल-सङ्करः बनाम आधारः यादृच्छिकनियन्त्रणं च',
+    ablation_summary_desc:
+      'पञ्चभ्यः शास्त्रीयग्रन्थेभ्यः पूर्व-३१-मई निरयण-लक्षणानि, १९९६–२०१६ अस्पृष्टवर्षेषु वृष्टि-आधारैः ३०-बीज-यादृच्छिकनियन्त्रणेन च सह परीक्षितानि।',
     report_title: 'ऐतिहासिक-निष्कर्ष-निर्यातकेन्द्रम्',
     report_desc:
       'चयनित-क्षेत्रस्य वर्षस्य च पारदर्शकं त्रिभाषिकम् ऐतिहासिक-वृष्टि-प्रतिवेदनं रचयत।',

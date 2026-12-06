@@ -1,0 +1,49 @@
+region,model,n_test_years,mae_mm,rmse_mm,balanced_accuracy,macro_f1
+All India,Climatology,21,63.06,82.751,0.3333,0.2667
+All India,Persistence,21,86.681,110.579,0.281,0.281
+All India,Ridge ML,21,66.336,86.775,0.3333,0.2667
+All India,Random Forest ML,21,70.008,87.767,0.3333,0.2667
+Northwest India,Climatology,21,87.385,111.534,0.3333,0.1667
+Northwest India,Persistence,21,121.305,148.796,0.2282,0.2282
+Northwest India,Ridge ML,21,95.999,121.909,0.2857,0.16
+Northwest India,Random Forest ML,21,96.56,116.507,0.3274,0.2205
+West Central India,Climatology,21,92.906,114.728,0.3333,0.2549
+West Central India,Persistence,21,128.529,162.318,0.2607,0.2564
+West Central India,Ridge ML,21,94.056,115.678,0.3333,0.2549
+West Central India,Random Forest ML,21,96.585,117.594,0.3333,0.2549
+Northeast India,Climatology,21,125.055,147.198,0.3333,0.2292
+Northeast India,Persistence,21,138.224,163.643,0.3603,0.3598
+Northeast India,Ridge ML,21,141.676,168.783,0.3333,0.2292
+Northeast India,Random Forest ML,21,137.09,160.387,0.3333,0.2292
+Central Northeast India,Climatology,21,111.935,137.228,0.3333,0.2424
+Central Northeast India,Persistence,21,141.467,173.385,0.3194,0.3194
+Central Northeast India,Ridge ML,21,110.908,138.916,0.3333,0.2424
+Central Northeast India,Random Forest ML,21,115.704,140.108,0.3333,0.2424
+Peninsular India,Climatology,21,84.8,104.778,0.3333,0.2
+Peninsular India,Persistence,21,119.024,135.324,0.1693,0.1727
+Peninsular India,Ridge ML,21,99.23,117.106,0.2963,0.1905
+Peninsular India,Random Forest ML,21,93.826,112.598,0.381,0.2884
+All India,Astro-Only Ridge,21,75.614,91.916,0.3333,0.2667
+All India,Ridge + Astro Hybrid,21,86.209,100.025,0.2857,0.2424
+All India,RF + Astro Hybrid,21,73.704,86.655,0.3333,0.2667
+All India,Ridge + Random Control,21,72.557,91.815,0.3236,0.2676
+Northwest India,Astro-Only Ridge,21,100.527,119.368,0.2798,0.2056
+Northwest India,Ridge + Astro Hybrid,21,106.057,125.949,0.2321,0.1768
+Northwest India,RF + Astro Hybrid,21,104.874,125.16,0.2857,0.16
+Northwest India,Ridge + Random Control,21,106.03,130.892,0.302,0.258
+West Central India,Astro-Only Ridge,21,93.715,115.691,0.2821,0.2292
+West Central India,Ridge + Astro Hybrid,21,91.487,114.813,0.3077,0.2424
+West Central India,RF + Astro Hybrid,21,89.504,110.983,0.3333,0.2549
+West Central India,Ridge + Random Control,21,104.392,127.431,0.3432,0.2963
+Northeast India,Astro-Only Ridge,21,139.138,150.749,0.3333,0.2292
+Northeast India,Ridge + Astro Hybrid,21,152.808,169.645,0.3333,0.2292
+Northeast India,RF + Astro Hybrid,21,137.453,157.771,0.3333,0.2292
+Northeast India,Ridge + Random Control,21,143.617,170.117,0.3325,0.2312
+Central Northeast India,Astro-Only Ridge,21,123.207,158.695,0.3333,0.25
+Central Northeast India,Ridge + Astro Hybrid,21,121.49,161.836,0.3333,0.25
+Central Northeast India,RF + Astro Hybrid,21,112.77,137.441,0.3333,0.2424
+Central Northeast India,Ridge + Random Control,21,114.532,142.639,0.3315,0.2508
+Peninsular India,Astro-Only Ridge,21,87.302,111.669,0.363,0.2928
+Peninsular India,Ridge + Astro Hybrid,21,103.449,122.693,0.2995,0.2904
+Peninsular India,RF + Astro Hybrid,21,91.804,111.24,0.3333,0.2
+Peninsular India,Ridge + Random Control,21,101.05,120.722,0.3027,0.2336

@@ -15,6 +15,7 @@ import {
   SectionHeading,
 } from '../components/UiPrimitives';
 import type {
+  AstroFeatureRecord,
   HoldoutPrediction,
   RainfallRecord,
   RegionModelScore,
@@ -26,6 +27,7 @@ import {
 import { downloadTextFile, toCsvString } from '../data/reports';
 import {
   MODELS,
+  REGIONS,
   regionName,
   t,
   type Language,
@@ -37,22 +39,27 @@ export function AiModelLabPage({
   rainfall,
   scores,
   predictions,
+  astroFeatures,
   region,
   lang,
 }: {
   rainfall: RainfallRecord[];
   scores: RegionModelScore[];
   predictions: HoldoutPrediction[];
+  astroFeatures: AstroFeatureRecord[];
   region: RegionName;
   lang: Language;
 }) {
   const [selectedModels, setSelectedModels] = useState<ModelName[]>([
     'Climatology',
     'Ridge ML',
-    'Random Forest ML',
+    'Ridge + Astro Hybrid',
+    'Ridge + Random Control',
   ]);
   const [inspectYear, setInspectYear] = useState<number>(2002);
-  const [inspectMethod, setInspectMethod] = useState<ModelName>('Ridge ML');
+  const [inspectMethod, setInspectMethod] = useState<ModelName>(
+    'Ridge + Astro Hybrid',
+  );
 
   const modelColors = getModelSeriesColors();
 
@@ -70,6 +77,48 @@ export function AiModelLabPage({
   );
 
   const bestScore = regionScores[0];
+  const baselineRidgeScore = regionScores.find((s) => s.model === 'Ridge ML');
+  const ridgeAstroScore = regionScores.find(
+    (s) => s.model === 'Ridge + Astro Hybrid',
+  );
+  const randCtrlScore = regionScores.find(
+    (s) => s.model === 'Ridge + Random Control',
+  );
+
+  const allRegionsMatrix = useMemo(() => {
+    const pick = (reg: RegionName, m: ModelName) =>
+      scores.find((s) => s.region === reg && s.model === m)?.mae_mm ?? null;
+
+    const rows = REGIONS.map((reg) => ({
+      region: reg,
+      clim: pick(reg, 'Climatology'),
+      ridge: pick(reg, 'Ridge ML'),
+      astroOnly: pick(reg, 'Astro-Only Ridge'),
+      ridgeAstro: pick(reg, 'Ridge + Astro Hybrid'),
+      rf: pick(reg, 'Random Forest ML'),
+      rfAstro: pick(reg, 'RF + Astro Hybrid'),
+      randCtrl: pick(reg, 'Ridge + Random Control'),
+    }));
+
+    const meanOf = (vals: (number | null)[]) => {
+      const valid = vals.filter((v): v is number => v !== null);
+      return valid.length > 0
+        ? valid.reduce((a, b) => a + b, 0) / valid.length
+        : null;
+    };
+
+    const pooled = {
+      clim: meanOf(rows.map((r) => r.clim)),
+      ridge: meanOf(rows.map((r) => r.ridge)),
+      astroOnly: meanOf(rows.map((r) => r.astroOnly)),
+      ridgeAstro: meanOf(rows.map((r) => r.ridgeAstro)),
+      rf: meanOf(rows.map((r) => r.rf)),
+      rfAstro: meanOf(rows.map((r) => r.rfAstro)),
+      randCtrl: meanOf(rows.map((r) => r.randCtrl)),
+    };
+
+    return { rows, pooled };
+  }, [scores]);
 
   const inspectedRow = useMemo(
     () =>
@@ -77,6 +126,11 @@ export function AiModelLabPage({
         (p) => p.year === inspectYear && p.model === inspectMethod,
       ),
     [regionPreds, inspectYear, inspectMethod],
+  );
+
+  const inspectedAstro = useMemo(
+    () => astroFeatures.find((a) => a.year === inspectYear),
+    [astroFeatures, inspectYear],
   );
 
   const ridgeCoefficients = useMemo(
@@ -117,22 +171,68 @@ export function AiModelLabPage({
     const slug = region.toLowerCase().replace(/\s+/g, '_');
     downloadTextFile(
       csv,
-      `model_holdout_${slug}.csv`,
+      `model_holdout_ablation_${slug}.csv`,
       'text/csv;charset=utf-8',
       true,
     );
   };
+
+  const handleDownloadScoresCsv = () => {
+    const headers = [
+      'region',
+      'model',
+      'n_test_years',
+      'mae_mm',
+      'rmse_mm',
+      'balanced_accuracy',
+      'macro_f1',
+    ];
+    const csv = toCsvString(
+      headers,
+      scores.map((s) => ({ ...s })),
+    );
+    downloadTextFile(
+      csv,
+      'astronomical_ablation_scores_all_regions.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const handleDownloadAstroFeaturesCsv = () => {
+    if (astroFeatures.length === 0) return;
+    const headers = Object.keys(astroFeatures[0]);
+    const csv = toCsvString(
+      headers,
+      astroFeatures.map((a) => ({ ...a })),
+    );
+    downloadTextFile(
+      csv,
+      'pre_31_may_astronomical_features_1871_2016.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const deltaVsRidge =
+    ridgeAstroScore && baselineRidgeScore
+      ? ridgeAstroScore.mae_mm - baselineRidgeScore.mae_mm
+      : null;
 
   return (
     <div>
       <PageHeader
         title={t(lang, 'models')}
         description={t(lang, 'model_desc')}
-        metaItems={[regionName(lang, region), t(lang, 'holdout')]}
+        metaItems={[
+          regionName(lang, region),
+          t(lang, 'holdout'),
+          '16 pre-31-May astronomical features · 30-seed random control',
+        ]}
       />
 
-      {/* Top 3 KPIs */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-6">
+      {/* Top 4 KPIs */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-6">
         <KpiCard
           label={t(lang, 'best_model')}
           value={bestScore ? bestScore.mae_mm.toFixed(2) : '—'}
@@ -140,11 +240,28 @@ export function AiModelLabPage({
           footnote={bestScore?.model ?? '—'}
           tone="teal"
         />
-        <KpiCard label={t(lang, 'test_years')} value="21" footnote="1996–2016" />
+        <KpiCard
+          label="Ridge + Astro Hybrid MAE"
+          value={ridgeAstroScore ? ridgeAstroScore.mae_mm.toFixed(2) : '—'}
+          unit="mm"
+          footnote={
+            deltaVsRidge !== null
+              ? `${deltaVsRidge >= 0 ? '+' : ''}${deltaVsRidge.toFixed(2)} mm vs Ridge ML`
+              : '—'
+          }
+          tone={deltaVsRidge !== null && deltaVsRidge < 0 ? 'teal' : 'amber'}
+        />
+        <KpiCard
+          label="Matched Random Control"
+          value={randCtrlScore ? randCtrlScore.mae_mm.toFixed(2) : '—'}
+          unit="mm"
+          footnote="30-seed mean (+16 noise features)"
+          tone="red"
+        />
         <KpiCard
           label={t(lang, 'forecast_cutoff')}
           value={t(lang, 'cutoff_value')}
-          footnote={t(lang, 'historical')}
+          footnote={`21 holdout yrs · 1996–2016`}
         />
       </div>
 
@@ -159,60 +276,82 @@ export function AiModelLabPage({
           <div>
             <SectionHeading
               title={`${t(lang, 'model_comparison')} · MAE / RMSE / F1`}
+              subtitle={regionName(lang, region)}
             />
             <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
+                <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
                   <thead>
-                    <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[11px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
-                      <th className="py-2.5 px-3.5 font-medium">Model</th>
-                      <th className="py-2.5 px-3.5 font-medium text-right">
+                    <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                      <th className="py-2.5 px-3 font-medium">Model</th>
+                      <th className="py-2.5 px-3 font-medium text-right">
                         MAE (mm)
                       </th>
-                      <th className="py-2.5 px-3.5 font-medium text-right">
+                      <th className="py-2.5 px-3 font-medium text-right">
+                        Δ vs Ridge
+                      </th>
+                      <th className="py-2.5 px-3 font-medium text-right">
                         RMSE (mm)
                       </th>
-                      <th className="py-2.5 px-3.5 font-medium text-right">
-                        Balanced accuracy
+                      <th className="py-2.5 px-3 font-medium text-right">
+                        Bal. Acc
                       </th>
-                      <th className="py-2.5 px-3.5 font-medium text-right">
+                      <th className="py-2.5 px-3 font-medium text-right">
                         Macro-F1
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border-subtle)]">
-                    {regionScores.map((s, idx) => (
-                      <tr
-                        key={s.model}
-                        className={
-                          idx === 0
-                            ? 'bg-[var(--bg-surface-active)]'
-                            : 'hover:bg-[var(--bg-surface-hover)]'
-                        }
-                      >
-                        <td className="py-2.5 px-3.5 font-medium text-[var(--ink-primary)]">
-                          {s.model}
-                        </td>
-                        <td
-                          className={`py-2.5 px-3.5 text-right font-mono tabular-nums ${
+                    {regionScores.map((s, idx) => {
+                      const delta = baselineRidgeScore
+                        ? s.mae_mm - baselineRidgeScore.mae_mm
+                        : 0;
+                      return (
+                        <tr
+                          key={s.model}
+                          className={
                             idx === 0
-                              ? 'text-[var(--accent-teal)] font-semibold'
-                              : 'text-[var(--ink-body)]'
-                          }`}
+                              ? 'bg-[var(--bg-surface-active)]'
+                              : 'hover:bg-[var(--bg-surface-hover)]'
+                          }
                         >
-                          {s.mae_mm.toFixed(3)}
-                        </td>
-                        <td className="py-2.5 px-3.5 text-right font-mono tabular-nums text-[var(--ink-body)]">
-                          {s.rmse_mm.toFixed(3)}
-                        </td>
-                        <td className="py-2.5 px-3.5 text-right font-mono tabular-nums text-[var(--ink-body)]">
-                          {s.balanced_accuracy.toFixed(4)}
-                        </td>
-                        <td className="py-2.5 px-3.5 text-right font-mono tabular-nums text-[var(--ink-body)]">
-                          {s.macro_f1.toFixed(4)}
-                        </td>
-                      </tr>
-                    ))}
+                          <td className="py-2.5 px-3 font-medium text-[var(--ink-primary)] whitespace-nowrap">
+                            {s.model}
+                          </td>
+                          <td
+                            className={`py-2.5 px-3 text-right font-mono tabular-nums ${
+                              idx === 0
+                                ? 'text-[var(--accent-teal)] font-semibold'
+                                : 'text-[var(--ink-body)]'
+                            }`}
+                          >
+                            {s.mae_mm.toFixed(3)}
+                          </td>
+                          <td
+                            className={`py-2.5 px-3 text-right font-mono tabular-nums ${
+                              s.model === 'Ridge ML'
+                                ? 'text-[var(--ink-muted)]'
+                                : delta < 0
+                                  ? 'text-[var(--accent-teal)]'
+                                  : 'text-[var(--accent-red)]'
+                            }`}
+                          >
+                            {s.model === 'Ridge ML'
+                              ? '0.00'
+                              : `${delta >= 0 ? '+' : ''}${delta.toFixed(2)}`}
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-body)]">
+                            {s.rmse_mm.toFixed(3)}
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-body)]">
+                            {s.balanced_accuracy.toFixed(4)}
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-body)]">
+                            {s.macro_f1.toFixed(4)}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -222,6 +361,181 @@ export function AiModelLabPage({
           <NoticeBox variant="info">{t(lang, 'baseline_note')}</NoticeBox>
         </section>
       </div>
+
+      {/* All-Regions Astronomical Hybrid Ablation Matrix */}
+      <section className="mb-6">
+        <SectionHeading
+          title={t(lang, 'ablation_summary_title')}
+          subtitle={t(lang, 'ablation_summary_desc')}
+          action={
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadScoresCsv}
+                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                <span>Ablation Scores (CSV)</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadAstroFeaturesCsv}
+                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5 text-[var(--accent-blue)]" />
+                <span>1871–2016 Ephemeris (CSV)</span>
+              </button>
+            </div>
+          }
+        />
+
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden mb-3">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
+              <thead>
+                <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                  <th className="py-2.5 px-3 font-medium">
+                    Region (1996–2016 MAE, mm)
+                  </th>
+                  <th className="py-2.5 px-3 font-medium text-right">
+                    Climatology
+                  </th>
+                  <th className="py-2.5 px-3 font-medium text-right">
+                    Ridge ML
+                  </th>
+                  <th className="py-2.5 px-3 font-medium text-right">
+                    Astro-Only
+                  </th>
+                  <th className="py-2.5 px-3 font-medium text-right">
+                    Ridge + Astro
+                  </th>
+                  <th className="py-2.5 px-3 font-medium text-right">RF ML</th>
+                  <th className="py-2.5 px-3 font-medium text-right">
+                    RF + Astro
+                  </th>
+                  <th className="py-2.5 px-3 font-medium text-right">
+                    Random Ctrl
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {allRegionsMatrix.rows.map((row) => {
+                  const vals = [
+                    row.clim,
+                    row.ridge,
+                    row.astroOnly,
+                    row.ridgeAstro,
+                    row.rf,
+                    row.rfAstro,
+                    row.randCtrl,
+                  ].filter((v): v is number => v !== null);
+                  const rowBest = Math.min(...vals);
+                  const cellCls = (v: number | null) =>
+                    v !== null && v === rowBest
+                      ? 'text-[var(--accent-teal)] font-semibold'
+                      : 'text-[var(--ink-body)]';
+
+                  return (
+                    <tr
+                      key={row.region}
+                      className={
+                        row.region === region
+                          ? 'bg-[var(--bg-surface-active)]'
+                          : 'hover:bg-[var(--bg-surface-hover)]'
+                      }
+                    >
+                      <td className="py-2.5 px-3 font-medium text-[var(--ink-primary)] whitespace-nowrap">
+                        {regionName(lang, row.region)}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums ${cellCls(row.clim)}`}
+                      >
+                        {row.clim?.toFixed(2) ?? '—'}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums ${cellCls(row.ridge)}`}
+                      >
+                        {row.ridge?.toFixed(2) ?? '—'}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums ${cellCls(row.astroOnly)}`}
+                      >
+                        {row.astroOnly?.toFixed(2) ?? '—'}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums ${cellCls(row.ridgeAstro)}`}
+                      >
+                        {row.ridgeAstro?.toFixed(2) ?? '—'}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums ${cellCls(row.rf)}`}
+                      >
+                        {row.rf?.toFixed(2) ?? '—'}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums ${cellCls(row.rfAstro)}`}
+                      >
+                        {row.rfAstro?.toFixed(2) ?? '—'}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums ${cellCls(row.randCtrl)}`}
+                      >
+                        {row.randCtrl?.toFixed(2) ?? '—'}
+                      </td>
+                    </tr>
+                  );
+                })}
+                <tr className="bg-[var(--bg-surface-alt)] border-t-2 border-[var(--border-card)] font-semibold">
+                  <td className="py-2.5 px-3 text-[var(--ink-primary)]">
+                    6-Region Mean MAE (mm)
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--accent-teal)]">
+                    {allRegionsMatrix.pooled.clim?.toFixed(2) ?? '—'}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-primary)]">
+                    {allRegionsMatrix.pooled.ridge?.toFixed(2) ?? '—'}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-primary)]">
+                    {allRegionsMatrix.pooled.astroOnly?.toFixed(2) ?? '—'}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--accent-red)]">
+                    {allRegionsMatrix.pooled.ridgeAstro?.toFixed(2) ?? '—'}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-primary)]">
+                    {allRegionsMatrix.pooled.rf?.toFixed(2) ?? '—'}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-primary)]">
+                    {allRegionsMatrix.pooled.rfAstro?.toFixed(2) ?? '—'}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink-secondary)]">
+                    {allRegionsMatrix.pooled.randCtrl?.toFixed(2) ?? '—'}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <NoticeBox variant="info">
+          <span className="font-semibold text-[var(--ink-primary)]">
+            Scientific ablation finding:
+          </span>{' '}
+          Across the 6 regions on untouched 1996–2016 holdout years, historical{' '}
+          <span className="font-semibold">Climatology</span> achieves the lowest
+          mean MAE ({allRegionsMatrix.pooled.clim?.toFixed(2)} mm). Adding the
+          16 pre-31-May astronomical features to Ridge ML increases 6-region
+          mean MAE from {allRegionsMatrix.pooled.ridge?.toFixed(2)} mm to{' '}
+          {allRegionsMatrix.pooled.ridgeAstro?.toFixed(2)} mm — slightly worse
+          than adding 16 pure-noise random features (30-seed control:{' '}
+          {allRegionsMatrix.pooled.randCtrl?.toFixed(2)} mm).{' '}
+          <span className="font-semibold">RF + Astro Hybrid</span> (
+          {allRegionsMatrix.pooled.rfAstro?.toFixed(2)} mm) essentially matches
+          rainfall-only RF ({allRegionsMatrix.pooled.rf?.toFixed(2)} mm), with a
+          localized improvement in West Central India (89.50 vs 92.91 mm
+          Climatology) that does not generalize across regions or survive
+          multiple-testing correction.
+        </NoticeBox>
+      </section>
 
       {/* Observed vs Historical Hindcast Plot */}
       <section className="mb-6">
@@ -357,6 +671,40 @@ export function AiModelLabPage({
             </div>
           )}
 
+          {inspectedAstro && (
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-3.5 text-xs font-mono space-y-1 text-[var(--ink-secondary)]">
+              <div className="uppercase tracking-[0.08em] text-[10.5px] text-[var(--ink-muted)] mb-1">
+                Pre-31-May Astronomical Snapshot ({inspectYear})
+              </div>
+              <div className="flex justify-between">
+                <span>Meṣa Saṅkrānti (IST):</span>
+                <span className="text-[var(--ink-primary)]">
+                  {inspectedAstro.mesa_date_ist}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>Caitra Śukla Pratipadā:</span>
+                <span className="text-[var(--ink-primary)]">
+                  {inspectedAstro.caitra_date_ist} (score{' '}
+                  {inspectedAstro.caitra_benefic_score >= 0 ? '+' : ''}
+                  {inspectedAstro.caitra_benefic_score})
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>Saptanāḍī Balance (31 May):</span>
+                <span className="text-[var(--ink-primary)]">
+                  {inspectedAstro.saptanadi_water_balance.toFixed(2)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>Mars Ahead of Sun (KP 75–78):</span>
+                <span className="text-[var(--ink-primary)]">
+                  {inspectedAstro.mars_ahead_of_sun ? 'Yes (dry flag)' : 'No'}
+                </span>
+              </div>
+            </div>
+          )}
+
           {errorBandMm !== null && (
             <p className="text-xs text-[var(--ink-muted)] leading-relaxed font-mono">
               {lang === 'hi'
@@ -371,19 +719,16 @@ export function AiModelLabPage({
         <section className="xl:col-span-7">
           <SectionHeading
             title={t(lang, 'ridge_coeff')}
-            subtitle={`1874–1995 · ${t(lang, 'coef_unit')}`}
+            subtitle={`1874–1995 Rainfall Baseline · ${t(lang, 'coef_unit')}`}
           />
-          <CoefficientBars
-            coefficients={ridgeCoefficients}
-            lang={lang}
-          />
+          <CoefficientBars coefficients={ridgeCoefficients} lang={lang} />
           <p className="mt-2.5 text-xs text-[var(--ink-muted)] leading-relaxed">
             {t(lang, 'ridge_note')}
           </p>
         </section>
       </div>
 
-      {/* Missing Climate Drivers Warning */}
+      {/* Climate Drivers Still Missing Warning */}
       <div className="mb-5">
         <NoticeBox variant="warning">{t(lang, 'missing_climate')}</NoticeBox>
       </div>

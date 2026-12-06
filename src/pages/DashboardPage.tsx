@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { Download } from 'lucide-react';
 import { RainfallTrendChart, RegionalAnomalyBars } from '../components/Charts';
 import {
   anomalyTextClass,
@@ -9,7 +10,13 @@ import {
   RiskIndicator,
   SectionHeading,
 } from '../components/UiPrimitives';
-import type { RainfallRecord, TraditionalRule } from '../data/loaders';
+import type {
+  AstroRuleAuditRow,
+  RainfallRecord,
+  RegionModelScore,
+  TraditionalRule,
+} from '../data/loaders';
+import { downloadTextFile, toCsvString } from '../data/reports';
 import {
   regionName,
   t,
@@ -20,6 +27,8 @@ import {
 export function DashboardPage({
   rainfall,
   rules,
+  scores,
+  ruleAudit,
   year,
   region,
   lang,
@@ -27,6 +36,8 @@ export function DashboardPage({
 }: {
   rainfall: RainfallRecord[];
   rules: TraditionalRule[];
+  scores: RegionModelScore[];
+  ruleAudit: AstroRuleAuditRow[];
   year: number;
   region: RegionName;
   lang: Language;
@@ -61,6 +72,80 @@ export function DashboardPage({
     [rainfall, year],
   );
 
+  const regionAblation = useMemo(() => {
+    const rScores = scores.filter((s) => s.region === region);
+    const byName = new Map(rScores.map((s) => [s.model, s]));
+    return {
+      clim: byName.get('Climatology'),
+      ridge: byName.get('Ridge ML'),
+      ridgeAstro: byName.get('Ridge + Astro Hybrid'),
+      rfAstro: byName.get('RF + Astro Hybrid'),
+      randCtrl: byName.get('Ridge + Random Control'),
+    };
+  }, [scores, region]);
+
+  const fdrSigCount = useMemo(
+    () => ruleAudit.filter((r) => r.fdr_q_value < 0.05).length,
+    [ruleAudit],
+  );
+
+  const handleDownloadDashboardCsv = () => {
+    const headers = [
+      'region',
+      'year',
+      'JAN',
+      'FEB',
+      'MAR',
+      'APR',
+      'MAY',
+      'JUN',
+      'JUL',
+      'AUG',
+      'SEP',
+      'OCT',
+      'NOV',
+      'DEC',
+      'JJAS',
+      'ANN',
+      'reference_mm',
+      'anomaly_pct',
+      'rainfall_class',
+    ];
+    const rowsToExport = rainfall
+      .filter((r) => r.year === year)
+      .sort((a, b) => a.region.localeCompare(b.region));
+    const csv = toCsvString(
+      headers,
+      rowsToExport.map((r) => ({
+        region: r.region,
+        year: r.year,
+        JAN: r.JAN.toFixed(1),
+        FEB: r.FEB.toFixed(1),
+        MAR: r.MAR.toFixed(1),
+        APR: r.APR.toFixed(1),
+        MAY: r.MAY.toFixed(1),
+        JUN: r.JUN.toFixed(1),
+        JUL: r.JUL.toFixed(1),
+        AUG: r.AUG.toFixed(1),
+        SEP: r.SEP.toFixed(1),
+        OCT: r.OCT.toFixed(1),
+        NOV: r.NOV.toFixed(1),
+        DEC: r.DEC.toFixed(1),
+        JJAS: r.JJAS.toFixed(1),
+        ANN: r.ANN.toFixed(1),
+        reference_mm: r.reference_mm.toFixed(2),
+        anomaly_pct: r.anomaly_pct.toFixed(2),
+        rainfall_class: r.rainfall_class,
+      })),
+    );
+    downloadTextFile(
+      csv,
+      `vrsti_dashboard_snapshot_${year}.csv`,
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
   const anomTone = !observation
     ? 'default'
     : observation.anomaly_pct < -10
@@ -93,7 +178,7 @@ export function DashboardPage({
         <KpiCard
           label={t(lang, 'rules')}
           value={String(rules.length)}
-          footnote={t(lang, 'not_validated')}
+          footnote="5 texts · Astronomical only"
           tone="amber"
         />
         <KpiCard
@@ -107,6 +192,68 @@ export function DashboardPage({
           tone={anomTone}
         />
       </div>
+
+      {/* Astronomical Hybrid & Rule-Audit Re-Run Summary */}
+      {regionAblation.clim && regionAblation.ridgeAstro && (
+        <section className="mb-6 bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4 sm:p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <div>
+              <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+                {t(lang, 'ablation_summary_title')} · {regionName(lang, region)}
+              </h2>
+              <p className="text-xs text-[var(--ink-muted)] mt-0.5">
+                574 astronomical rules (KP 18 · BS 200 · NM 205 · NJ 56 · GS 95)
+                → 16 pre-31-May features evaluated on 1996–2016 holdout
+              </p>
+            </div>
+            <span className="text-xs font-mono text-[var(--accent-amber)]">
+              Rule audit: {fdrSigCount}/{ruleAudit.length} FDR-significant
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-mono tabular-nums">
+            <div className="p-2.5 rounded-md bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)]">
+              <div className="text-[10.5px] text-[var(--ink-muted)]">
+                Climatology
+              </div>
+              <div className="text-sm font-semibold text-[var(--accent-teal)] mt-0.5">
+                {regionAblation.clim.mae_mm.toFixed(2)} mm
+              </div>
+            </div>
+            <div className="p-2.5 rounded-md bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)]">
+              <div className="text-[10.5px] text-[var(--ink-muted)]">
+                Ridge ML
+              </div>
+              <div className="text-sm font-semibold text-[var(--ink-primary)] mt-0.5">
+                {regionAblation.ridge?.mae_mm.toFixed(2) ?? '—'} mm
+              </div>
+            </div>
+            <div className="p-2.5 rounded-md bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)]">
+              <div className="text-[10.5px] text-[var(--ink-muted)]">
+                Ridge + Astro
+              </div>
+              <div className="text-sm font-semibold text-[var(--ink-primary)] mt-0.5">
+                {regionAblation.ridgeAstro.mae_mm.toFixed(2)} mm
+              </div>
+            </div>
+            <div className="p-2.5 rounded-md bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)]">
+              <div className="text-[10.5px] text-[var(--ink-muted)]">
+                RF + Astro
+              </div>
+              <div className="text-sm font-semibold text-[var(--ink-primary)] mt-0.5">
+                {regionAblation.rfAstro?.mae_mm.toFixed(2) ?? '—'} mm
+              </div>
+            </div>
+            <div className="p-2.5 rounded-md bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)]">
+              <div className="text-[10.5px] text-[var(--ink-muted)]">
+                Random Ctrl (30x)
+              </div>
+              <div className="text-sm font-semibold text-[var(--accent-red)] mt-0.5">
+                {regionAblation.randCtrl?.mae_mm.toFixed(2) ?? '—'} mm
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Primary Two-Column Analytical Charts */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 mb-6">
@@ -168,6 +315,16 @@ export function DashboardPage({
         <SectionHeading
           title={t(lang, 'compare_regions')}
           subtitle={`${t(lang, 'last_year')}: ${year} · ${t(lang, 'rain_2002_tip')}`}
+          action={
+            <button
+              type="button"
+              onClick={handleDownloadDashboardCsv}
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors whitespace-nowrap"
+            >
+              <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+              <span>Download CSV</span>
+            </button>
+          }
         />
         <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">

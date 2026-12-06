@@ -130,6 +130,8 @@ export default function App() {
                 <DashboardPage
                   rainfall={dataset.rainfall}
                   rules={dataset.rules}
+                  scores={dataset.scores}
+                  ruleAudit={dataset.ruleAudit}
                   year={year}
                   region={region}
                   lang={lang}
@@ -157,12 +159,18 @@ export default function App() {
                   rainfall={dataset.rainfall}
                   scores={dataset.scores}
                   predictions={dataset.predictions}
+                  astroFeatures={dataset.astroFeatures}
                   region={region}
                   lang={lang}
                 />
               )}
               {activePage === 'knowledge' && (
-                <TraditionalKnowledgePage rules={dataset.rules} lang={lang} />
+                <TraditionalKnowledgePage
+                  rules={dataset.rules}
+                  editorialNotes={dataset.editorialNotes}
+                  ruleAudit={dataset.ruleAudit}
+                  lang={lang}
+                />
               )}
               {activePage === 'insights' && (
                 <InsightsReportsPage
@@ -176,6 +184,7 @@ export default function App() {
                 <MethodologyPage
                   lang={lang}
                   archiveCount={dataset.wholeIndiaArchive.length}
+                  ruleCount={dataset.rules.length}
                 />
               )}
             </>

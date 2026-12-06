@@ -50,8 +50,24 @@ export interface WholeIndiaArchiveRecord {
   rainfall_class: RainfallClass;
 }
 
+export type CorpusName =
+  | 'Kṛṣi Parāśara'
+  | 'Bṛhat Saṃhitā'
+  | 'Nāradīya Mayūracitra'
+  | 'Narapati Jayacaryā'
+  | 'Gārgī Saṃhitā';
+
+export const CORPORA: readonly CorpusName[] = [
+  'Kṛṣi Parāśara',
+  'Bṛhat Saṃhitā',
+  'Nāradīya Mayūracitra',
+  'Narapati Jayacaryā',
+  'Gārgī Saṃhitā',
+] as const;
+
 export interface TraditionalRule {
   ruleId: string;
+  corpus: CorpusName;
   methodCategory: string;
   methodSubCategory: string;
   criteria: string;
@@ -59,9 +75,17 @@ export interface TraditionalRule {
   resultSubCategory: string;
   result: string;
   sourceText: string;
+  chapterSection: string;
   verse: string;
   verseNumber: string;
+  englishTranslation: string;
+  pdfPage: string;
   extraNote: string;
+}
+
+export interface EditorialNote {
+  item: string;
+  note: string;
 }
 
 export interface HoldoutPrediction {
@@ -87,12 +111,60 @@ export interface RegionModelScore {
   macro_f1: number;
 }
 
+export interface AstroRuleAuditRow {
+  rule_id: string;
+  source_texts: string;
+  verse_ref: string;
+  condition: string;
+  claimed_direction: string;
+  n_active: number;
+  n_inactive: number;
+  mean_anom_active_pct: number;
+  mean_anom_inactive_pct: number;
+  diff_pct: number;
+  diff_mm: number;
+  p_value: number;
+  fdr_q_value: number;
+  holdout_diff_pct: number;
+  sign_match_full: string;
+  sign_match_holdout: string;
+  verdict: string;
+}
+
+export interface AstroFeatureRecord {
+  year: number;
+  caitra_weekday: number;
+  caitra_benefic_score: number;
+  mesa_time_score: number;
+  mesa_weekday_benefic: number;
+  samudra_cakra_score: number;
+  makara_weekday_benefic: number;
+  saptanadi_water_balance: number;
+  mars_ahead_of_sun: number;
+  jupiter_sidereal_sin: number;
+  jupiter_sidereal_cos: number;
+  saturn_mars_dry_naks: number;
+  venus_jupiter_sep_cos: number;
+  phalguna_rohini_yoga: number;
+  gs_karttika_purnima_score: number;
+  gs_venus_combust_phalguna: number;
+  gs_five_sundays_caitra: number;
+  gs_jyestha_pratipada_score: number;
+  mesa_date_ist: string;
+  caitra_date_ist: string;
+  jupiter_naks_idx: number;
+  mars_in_leo_or_dry: number;
+}
+
 export interface AppDataset {
   rainfall: RainfallRecord[];
   wholeIndiaArchive: WholeIndiaArchiveRecord[];
   rules: TraditionalRule[];
+  editorialNotes: EditorialNote[];
   predictions: HoldoutPrediction[];
   scores: RegionModelScore[];
+  ruleAudit: AstroRuleAuditRow[];
+  astroFeatures: AstroFeatureRecord[];
 }
 
 export function riskLabel(anomalyPct: number, threshold = 10.0): RainfallClass {
@@ -117,17 +189,87 @@ function parseCsvRows<T extends Record<string, string>>(text: string): T[] {
   return parsed.data;
 }
 
+function normalizeClassicalRuleRows(
+  rows: Record<string, string>[],
+  prefix: string,
+  corpus: CorpusName,
+): TraditionalRule[] {
+  return rows
+    .filter(
+      (r) =>
+        (r['Indicator / Condition'] ?? '').trim().length > 0 ||
+        (r['Predicted Outcome'] ?? '').trim().length > 0,
+    )
+    .map((r, idx) => {
+      const seqNum = (r['#'] ?? '').trim() || String(idx + 1);
+      const chapter = (r['Chapter / Section'] ?? '').trim();
+      const pdfPage = (r['PDF Page'] ?? '').trim();
+      const translation = (r['English Translation'] ?? '').trim();
+      return {
+        ruleId: `${prefix}-${String(seqNum).padStart(3, '0')}`,
+        corpus,
+        methodCategory: (r['Domain'] ?? 'Astronomical').trim(),
+        methodSubCategory: (r['Method Type'] ?? '').trim(),
+        criteria: (r['Indicator / Condition'] ?? '').trim(),
+        resultCategory: (r['Parameter'] ?? '').trim(),
+        resultSubCategory: (r['Prediction Type'] ?? '').trim(),
+        result: (r['Predicted Outcome'] ?? '').trim(),
+        sourceText: (r['Source Text'] ?? corpus).trim(),
+        chapterSection: chapter,
+        verse: (r['Sanskrit Verse (as printed)'] ?? '')
+          .replace(/\r\n/g, '\n')
+          .trim(),
+        verseNumber: (r['Verse No.'] ?? '').trim(),
+        englishTranslation: translation,
+        pdfPage,
+        extraNote: [
+          chapter ? `Section: ${chapter}` : '',
+          pdfPage ? `PDF p. ${pdfPage}` : '',
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      };
+    });
+}
+
 export async function loadAllDatasets(): Promise<AppDataset> {
-  const [rainText, archiveText, rulesText, predsText, scoresText] =
-    await Promise.all([
-      fetchCsvText('/assets/aistudio/rainfall_clean_mm_6b4ab5ac.csv'),
-      fetchCsvText(
-        '/assets/aistudio/All_India_Monthly_and_Seasonal_Rainfall__mm__Series___Whole_India.xlsx_-_Whole_India_e695533b.csv',
-      ),
-      fetchCsvText('/assets/aistudio/traditional_rules_833fc647.csv'),
-      fetchCsvText('/assets/aistudio/holdout_predictions_c8a65e77.csv'),
-      fetchCsvText('/assets/aistudio/evaluation_by_region_0f8f9738.csv'),
-    ]);
+  const [
+    rainText,
+    archiveText,
+    kpRulesText,
+    bsRulesText,
+    nmRulesText,
+    njRulesText,
+    gsRulesText,
+    notesText,
+    predsText,
+    scoresText,
+    auditText,
+    astroFeatText,
+  ] = await Promise.all([
+    fetchCsvText('/assets/aistudio/rainfall_clean_mm_6b4ab5ac.csv'),
+    fetchCsvText(
+      '/assets/aistudio/All_India_Monthly_and_Seasonal_Rainfall__mm__Series___Whole_India.xlsx_-_Whole_India_e695533b.csv',
+    ),
+    fetchCsvText('/assets/aistudio/traditional_rules_833fc647.csv'),
+    fetchCsvText(
+      '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Brihat_Samhita_28e06446.csv',
+    ),
+    fetchCsvText(
+      '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Narada_Mayuracitra_e18189c7.csv',
+    ),
+    fetchCsvText(
+      '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Narapati_Jayacarya_3f2a5334.csv',
+    ),
+    fetchCsvText('/assets/aistudio/Astronomical_Rain_Rules_Gargi_Samhita.csv'),
+    fetchCsvText(
+      '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Notes_8094c7d7.csv',
+    ),
+    fetchCsvText('/assets/aistudio/astro_ablation_predictions.csv'),
+    fetchCsvText('/assets/aistudio/astro_ablation_scores.csv'),
+    fetchCsvText('/assets/aistudio/astro_rule_audit.csv'),
+    fetchCsvText('/assets/aistudio/astro_features_1871_2016.csv'),
+  ]);
 
   const rawRain = parseCsvRows<Record<string, string>>(rainText);
   const numericRain = rawRain
@@ -232,26 +374,88 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     },
   );
 
-  const rawRules = parseCsvRows<Record<string, string>>(rulesText);
-  const rules: TraditionalRule[] = rawRules
+  // 1. Kṛṣi Parāśara (18 astronomical-only rules)
+  const kpRules: TraditionalRule[] = parseCsvRows<Record<string, string>>(
+    kpRulesText,
+  )
     .filter(
       (r) =>
         (r['Method Category'] ?? '').trim().length > 0 ||
         (r['Criteria'] ?? '').trim().length > 0,
     )
     .map((r, idx) => ({
-      ruleId: `TEK-${String(idx + 1).padStart(2, '0')}`,
-      methodCategory: (r['Method Category'] ?? '').trim(),
+      ruleId: `KP-${String(idx + 1).padStart(2, '0')}`,
+      corpus: 'Kṛṣi Parāśara',
+      methodCategory: (r['Method Category'] ?? 'Astronomical').trim(),
       methodSubCategory: (r['Method Sub-Category'] ?? '').trim(),
       criteria: (r['Criteria'] ?? '').trim(),
       resultCategory: (r['Result Category'] ?? '').trim(),
       resultSubCategory: (r['Result Sub Category'] ?? '').trim(),
       result: (r['Result'] ?? '').trim(),
-      sourceText: (r['Source Text'] ?? '').trim(),
+      sourceText: (r['Source Text'] ?? 'Kr̥ṣiparāśara').trim(),
+      chapterSection: 'Kr̥ṣiparāśara (Astronomical Rain Rules)',
       verse: (r['Verse'] ?? '').replace(/\r\n/g, '\n').trim(),
       verseNumber: (r['Verse Number'] ?? '').trim(),
+      englishTranslation: '',
+      pdfPage: '',
       extraNote: (r['Extra Note'] ?? '').trim(),
     }));
+
+  // 2–5. Classical astronomical corpora: Bṛhat Saṃhitā (200), Nāradīya Mayūracitra (205), Narapati Jayacaryā (56), Gārgī Saṃhitā (95)
+  const bsRules = normalizeClassicalRuleRows(
+    parseCsvRows<Record<string, string>>(bsRulesText),
+    'BS',
+    'Bṛhat Saṃhitā',
+  );
+  const nmRules = normalizeClassicalRuleRows(
+    parseCsvRows<Record<string, string>>(nmRulesText),
+    'NM',
+    'Nāradīya Mayūracitra',
+  );
+  const njRules = normalizeClassicalRuleRows(
+    parseCsvRows<Record<string, string>>(njRulesText),
+    'NJ',
+    'Narapati Jayacaryā',
+  );
+  const gsRules = normalizeClassicalRuleRows(
+    parseCsvRows<Record<string, string>>(gsRulesText),
+    'GS',
+    'Gārgī Saṃhitā',
+  );
+
+  const rules: TraditionalRule[] = [
+    ...kpRules,
+    ...bsRules,
+    ...nmRules,
+    ...njRules,
+    ...gsRules,
+  ];
+
+  const rawNotes = parseCsvRows<Record<string, string>>(notesText);
+  const editorialNotes: EditorialNote[] = rawNotes
+    .filter((r) => (r['Item'] ?? '').trim().length > 0)
+    .map((r) => ({
+      item: (r['Item'] ?? '').trim(),
+      note: (r['Note'] ?? '').trim(),
+    }))
+    .map((n) =>
+      n.item === 'Row counts'
+        ? {
+            item: 'Row counts (complete astronomical corpus)',
+            note: `Kṛṣi Parāśara (astronomical only): ${kpRules.length}; Bṛhat Saṃhitā: ${bsRules.length}; Nāradīya Mayūracitra: ${nmRules.length}; Narapati Jayacaryā: ${njRules.length}; Gārgī Saṃhitā (Pariśiṣṭa): ${gsRules.length}; Total: ${rules.length} purely astronomical rules.`,
+          }
+        : n,
+    );
+
+  // Append explicit Kṛṣi Parāśara & Gārgī Saṃhitā provenance note if not already present
+  editorialNotes.splice(2, 0, {
+    item: 'Kṛṣi Parāśara',
+    note: 'Filtered strictly to the 18 astronomical rain/crop prediction rules (Nakṣatra-based, Day-based, Solar Position, Planet-based). All non-astronomical rules (almanac multipliers, wind/sky/animal observations, rituals) were removed.',
+  });
+  editorialNotes.splice(6, 0, {
+    item: 'Gārgī Saṃhitā (Pariśiṣṭa)',
+    note: '95 astronomical rain/crop rules extracted from the Pariśiṣṭa appendix to Nāradīya Mayūracitra (ed. S. K. Jugnu & A. Chauhan, Parimal Sanskrit Series 133, PDF pp. 163–181).',
+  });
 
   const rawPreds = parseCsvRows<Record<string, string>>(predsText);
   const predictions: HoldoutPrediction[] = rawPreds
@@ -282,5 +486,65 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       macro_f1: Number(r.macro_f1),
     }));
 
-  return { rainfall, wholeIndiaArchive, rules, predictions, scores };
+  const rawAudit = parseCsvRows<Record<string, string>>(auditText);
+  const ruleAudit: AstroRuleAuditRow[] = rawAudit
+    .filter((r) => (r.rule_id ?? '').trim().length > 0)
+    .map((r) => ({
+      rule_id: r.rule_id.trim(),
+      source_texts: (r.source_texts ?? '').trim(),
+      verse_ref: (r.verse_ref ?? '').trim(),
+      condition: (r.condition ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      n_active: Number(r.n_active),
+      n_inactive: Number(r.n_inactive),
+      mean_anom_active_pct: Number(r.mean_anom_active_pct),
+      mean_anom_inactive_pct: Number(r.mean_anom_inactive_pct),
+      diff_pct: Number(r.diff_pct),
+      diff_mm: Number(r.diff_mm),
+      p_value: Number(r.p_value),
+      fdr_q_value: Number(r.fdr_q_value),
+      holdout_diff_pct: Number(r.holdout_diff_pct),
+      sign_match_full: (r.sign_match_full ?? '').trim(),
+      sign_match_holdout: (r.sign_match_holdout ?? '').trim(),
+      verdict: (r.verdict ?? '').trim(),
+    }));
+
+  const rawAstroFeat = parseCsvRows<Record<string, string>>(astroFeatText);
+  const astroFeatures: AstroFeatureRecord[] = rawAstroFeat
+    .filter((r) => r.year)
+    .map((r) => ({
+      year: Number(r.year),
+      caitra_weekday: Number(r.caitra_weekday),
+      caitra_benefic_score: Number(r.caitra_benefic_score),
+      mesa_time_score: Number(r.mesa_time_score),
+      mesa_weekday_benefic: Number(r.mesa_weekday_benefic),
+      samudra_cakra_score: Number(r.samudra_cakra_score),
+      makara_weekday_benefic: Number(r.makara_weekday_benefic),
+      saptanadi_water_balance: Number(r.saptanadi_water_balance),
+      mars_ahead_of_sun: Number(r.mars_ahead_of_sun),
+      jupiter_sidereal_sin: Number(r.jupiter_sidereal_sin),
+      jupiter_sidereal_cos: Number(r.jupiter_sidereal_cos),
+      saturn_mars_dry_naks: Number(r.saturn_mars_dry_naks),
+      venus_jupiter_sep_cos: Number(r.venus_jupiter_sep_cos),
+      phalguna_rohini_yoga: Number(r.phalguna_rohini_yoga),
+      gs_karttika_purnima_score: Number(r.gs_karttika_purnima_score),
+      gs_venus_combust_phalguna: Number(r.gs_venus_combust_phalguna),
+      gs_five_sundays_caitra: Number(r.gs_five_sundays_caitra),
+      gs_jyestha_pratipada_score: Number(r.gs_jyestha_pratipada_score),
+      mesa_date_ist: (r.mesa_date_ist ?? '').trim(),
+      caitra_date_ist: (r.caitra_date_ist ?? '').trim(),
+      jupiter_naks_idx: Number(r.jupiter_naks_idx),
+      mars_in_leo_or_dry: Number(r.mars_in_leo_or_dry),
+    }));
+
+  return {
+    rainfall,
+    wholeIndiaArchive,
+    rules,
+    editorialNotes,
+    predictions,
+    scores,
+    ruleAudit,
+    astroFeatures,
+  };
 }
