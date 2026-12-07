@@ -14,6 +14,7 @@ import { HistoricalAnalysisPage } from './pages/HistoricalAnalysisPage';
 import { InsightsReportsPage } from './pages/InsightsReportsPage';
 import { MethodologyPage } from './pages/MethodologyPage';
 import { MonsoonAtlasPage } from './pages/MonsoonAtlasPage';
+import { ResultsPage } from './pages/ResultsPage';
 import { TraditionalKnowledgePage } from './pages/TraditionalKnowledgePage';
 
 export default function App() {
@@ -150,6 +151,11 @@ export default function App() {
                 <HistoricalAnalysisPage
                   rainfall={dataset.rainfall}
                   wholeIndiaArchive={dataset.wholeIndiaArchive}
+                  iitmExtended={dataset.iitmExtended}
+                  iitmStations={dataset.iitmStations}
+                  indoreStationAudit={dataset.indoreStationAudit}
+                  indoreAnnualSummary={dataset.indoreAnnualSummary}
+                  indoreDailyComposite={dataset.indoreDailyComposite}
                   region={region}
                   lang={lang}
                 />
@@ -164,6 +170,30 @@ export default function App() {
                   holdout8020={dataset.holdout8020}
                   residualsAcf={dataset.residualsAcf}
                   blockBootstrapRules={dataset.blockBootstrapRules}
+                  region={region}
+                  lang={lang}
+                />
+              )}
+              {activePage === 'results' && (
+                <ResultsPage
+                  rainfall={dataset.rainfall}
+                  modelClassification={dataset.modelClassification}
+                  ruleClassification={dataset.ruleClassification}
+                  statisticalAssociations={dataset.statisticalAssociations}
+                  laggedCorrelations={dataset.laggedCorrelations}
+                  jyotisaRuleReport={dataset.jyotisaRuleReport}
+                  jyotisaSensitivity={dataset.jyotisaSensitivity}
+                  jyotisaPrecession={dataset.jyotisaPrecession}
+                  jyotisaMulticatHss={dataset.jyotisaMulticatHss}
+                  jyotisaExtendedReport={dataset.jyotisaExtendedReport}
+                  jyotisaExtendedSensitivity={dataset.jyotisaExtendedSensitivity}
+                  iitmExtendedCount={dataset.iitmExtended.length}
+                  iitmStationCount={dataset.iitmStations.length}
+                  indoreStationAudit={dataset.indoreStationAudit}
+                  indoreAnnualSummary={dataset.indoreAnnualSummary}
+                  indoreDailyAstroTests={dataset.indoreDailyAstroTests}
+                  indoreSolarNaksatras={dataset.indoreSolarNaksatras}
+                  totalCatalogRules={dataset.rules.length}
                   region={region}
                   lang={lang}
                 />
@@ -190,6 +220,12 @@ export default function App() {
                   lang={lang}
                   archiveCount={dataset.wholeIndiaArchive.length}
                   ruleCount={dataset.rules.length}
+                  extendedCount={dataset.iitmExtended.length}
+                  stationCount={dataset.iitmStations.length}
+                  indoreCompositeDays={dataset.indoreDailyComposite.length}
+                  indoreActiveStations={
+                    dataset.indoreStationAudit.filter((s) => s.n_days > 0).length
+                  }
                 />
               )}
             </>

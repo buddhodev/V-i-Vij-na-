@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  BarChart3,
   BookOpen,
   Cpu,
   FileText,
@@ -24,6 +25,7 @@ export type PageId =
   | 'atlas'
   | 'history'
   | 'models'
+  | 'results'
   | 'knowledge'
   | 'insights'
   | 'method';
@@ -37,6 +39,7 @@ export const NAV_ITEMS: {
   { id: 'atlas', labelKey: 'atlas', icon: MapIcon },
   { id: 'history', labelKey: 'history', icon: LineChart },
   { id: 'models', labelKey: 'models', icon: Cpu },
+  { id: 'results', labelKey: 'results', icon: BarChart3 },
   { id: 'knowledge', labelKey: 'knowledge', icon: BookOpen },
   { id: 'insights', labelKey: 'insights', icon: FileText },
   { id: 'method', labelKey: 'method', icon: FlaskConical },

@@ -16,6 +16,8 @@ import {
 } from 'recharts';
 import type {
   HoldoutPrediction,
+  JyotisaPrecessionRow,
+  JyotisaSensitivityRow,
   RainfallRecord,
   RegionModelScore,
   WholeIndiaArchiveRecord,
@@ -1278,4 +1280,537 @@ export function ResidualTimelineChart({
     </div>
   );
 }
+
+/** 12. Horizontal bar chart comparing Pearson r and Spearman rho across 16 traditional indicators. */
+export function AssociationEffectChart({
+  rows,
+}: {
+  rows: {
+    rule_id: string;
+    indicator_label: string;
+    pearson_r: number;
+    spearman_rho: number;
+    cramers_v: number;
+  }[];
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 10.5,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  const chartData = useMemo(
+    () =>
+      [...rows]
+        .sort((a, b) => Math.abs(b.spearman_rho) - Math.abs(a.spearman_rho))
+        .map((r) => ({
+          label: r.rule_id,
+          fullLabel: r.indicator_label,
+          pearson: Number(r.pearson_r.toFixed(4)),
+          spearman: Number(r.spearman_rho.toFixed(4)),
+          cramersV: Number(r.cramers_v.toFixed(4)),
+        })),
+    [rows],
+  );
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[420px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={chartData}
+            layout="vertical"
+            margin={{ top: 6, right: 20, left: 6, bottom: 6 }}
+          >
+            <CartesianGrid
+              stroke={p.grid}
+              strokeDasharray="3 3"
+              horizontal={false}
+            />
+            <XAxis
+              type="number"
+              domain={[-0.35, 0.35]}
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              tickFormatter={(v) => Number(v).toFixed(2)}
+            />
+            <YAxis
+              type="category"
+              dataKey="label"
+              width={116}
+              tick={{ fill: p.ink, fontSize: 10.5, fontFamily: 'var(--font-mono)' }}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+            />
+            <ReferenceLine x={0} stroke={p.axisTick} strokeWidth={1.1} />
+            <ReferenceLine
+              x={0.162}
+              stroke={p.blue}
+              strokeDasharray="3 3"
+              strokeOpacity={0.55}
+            />
+            <ReferenceLine
+              x={-0.162}
+              stroke={p.blue}
+              strokeDasharray="3 3"
+              strokeOpacity={0.55}
+            />
+            <Tooltip
+              cursor={{ fill: p.cursorFill, fillOpacity: 0.4 }}
+              contentStyle={tooltipStyle()}
+              labelFormatter={(_lbl, payload) =>
+                payload?.[0]?.payload?.fullLabel ?? ''
+              }
+              formatter={(v, name) => [Number(v).toFixed(4), String(name)]}
+            />
+            <Legend
+              wrapperStyle={{ fontSize: '11.5px', paddingTop: '6px' }}
+              iconType="square"
+            />
+            <Bar
+              dataKey="pearson"
+              name="Pearson r (linear)"
+              fill={p.teal}
+              barSize={8}
+              radius={[0, 2, 2, 0]}
+            />
+            <Bar
+              dataKey="spearman"
+              name="Spearman ρ (monotonic)"
+              fill="#4F46E5"
+              barSize={8}
+              radius={[0, 2, 2, 0]}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="mt-2 text-[11px] font-mono text-[var(--ink-muted)]">
+        Dashed lines show nominal ±1.96/√146 (±0.162) two-sided 95% thresholds (unadjusted for multiple testing).
+      </div>
+    </div>
+  );
+}
+
+/** 13. Lagged cross-correlation chart (lags −2 to +2 yrs) for a selected traditional indicator vs JJAS rainfall. */
+export function LaggedCorrelationChart({
+  points,
+}: {
+  points: {
+    lag_years: number;
+    pearson_r: number;
+    spearman_rho: number;
+    ci_95_bound: number;
+  }[];
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  const chartData = useMemo(
+    () =>
+      [...points]
+        .sort((a, b) => a.lag_years - b.lag_years)
+        .map((pt) => ({
+          lagLabel:
+            pt.lag_years === 0
+              ? 'Lag 0 (Same yr)'
+              : pt.lag_years > 0
+                ? `Lag +${pt.lag_years} yr`
+                : `Lag ${pt.lag_years} yr`,
+          pearson: Number(pt.pearson_r.toFixed(4)),
+          spearman: Number(pt.spearman_rho.toFixed(4)),
+        })),
+    [points],
+  );
+
+  const bound = points[0]?.ci_95_bound ?? 0.163;
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[260px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={chartData}
+            margin={{ top: 12, right: 16, left: 4, bottom: 4 }}
+          >
+            <CartesianGrid
+              stroke={p.grid}
+              strokeDasharray="3 3"
+              vertical={false}
+            />
+            <XAxis
+              dataKey="lagLabel"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+            />
+            <YAxis
+              domain={[-0.35, 0.35]}
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={48}
+              tickFormatter={(v) => Number(v).toFixed(2)}
+            />
+            <ReferenceLine y={0} stroke={p.axisTick} strokeWidth={1.1} />
+            <ReferenceLine
+              y={bound}
+              stroke={p.blue}
+              strokeDasharray="4 4"
+              strokeWidth={1.3}
+              label={{
+                value: `+${bound.toFixed(2)}`,
+                position: 'insideTopRight',
+                fill: p.blue,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <ReferenceLine
+              y={-bound}
+              stroke={p.blue}
+              strokeDasharray="4 4"
+              strokeWidth={1.3}
+              label={{
+                value: `-${bound.toFixed(2)}`,
+                position: 'insideBottomRight',
+                fill: p.blue,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <Tooltip
+              cursor={{ fill: p.cursorFill, fillOpacity: 0.4 }}
+              contentStyle={tooltipStyle()}
+              formatter={(v, name) => [Number(v).toFixed(4), String(name)]}
+            />
+            <Legend
+              wrapperStyle={{ fontSize: '11.5px', paddingTop: '6px' }}
+              iconType="square"
+            />
+            <Bar
+              dataKey="pearson"
+              name="Pearson r"
+              fill={p.teal}
+              barSize={20}
+              radius={[2, 2, 0, 0]}
+            />
+            <Bar
+              dataKey="spearman"
+              name="Spearman ρ"
+              fill="#4F46E5"
+              barSize={20}
+              radius={[2, 2, 0, 0]}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="mt-2 text-[11px] font-mono text-[var(--ink-muted)]">
+        Lag k tests indicator(t) against observed JJAS rainfall(t + k). Dashed bounds = ±1.96/√n (±{bound.toFixed(3)}).
+      </div>
+    </div>
+  );
+}
+
+/** 13. Precessional Drift & Ayanāṁśa Offset vs. Year (Formula A: 500 BCE – 2026 CE). */
+export function PrecessionDriftChart({
+  rows,
+}: {
+  rows: JyotisaPrecessionRow[];
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[310px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={rows}
+            margin={{ top: 12, right: 20, left: 6, bottom: 8 }}
+          >
+            <CartesianGrid stroke={p.grid} strokeDasharray="3 3" />
+            <XAxis
+              dataKey="year"
+              type="number"
+              domain={[-500, 2026]}
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              tickFormatter={(v) => (v < 0 ? `${-v} BCE` : `${v} CE`)}
+            />
+            <YAxis
+              yAxisId="deg"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={52}
+              unit="°"
+            />
+            <YAxis
+              yAxisId="days"
+              orientation="right"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={54}
+              unit=" d"
+            />
+            <ReferenceLine
+              x={500}
+              yAxisId="deg"
+              stroke={p.amber}
+              strokeDasharray="3 3"
+              label={{
+                value: 'BS (~500 CE)',
+                position: 'insideTopRight',
+                fill: p.amber,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <ReferenceLine
+              x={1100}
+              yAxisId="deg"
+              stroke={p.axisTick}
+              strokeDasharray="3 3"
+              label={{
+                value: 'NJ (~1100 CE)',
+                position: 'insideTopRight',
+                fill: p.axisTick,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <ReferenceLine
+              x={1883}
+              yAxisId="deg"
+              stroke={p.blue}
+              strokeDasharray="3 3"
+              label={{
+                value: 'KD (1883)',
+                position: 'insideBottomLeft',
+                fill: p.blue,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <Tooltip
+              contentStyle={tooltipStyle()}
+              labelFormatter={(y) =>
+                Number(y) < 0 ? `${-Number(y)} BCE` : `${Number(y)} CE`
+              }
+              formatter={(v, name) => [
+                String(name).includes('days')
+                  ? `${Number(v).toFixed(1)} days`
+                  : `${Number(v).toFixed(2)}°`,
+                String(name),
+              ]}
+            />
+            <Legend
+              wrapperStyle={{ fontSize: '11.5px', paddingTop: '6px' }}
+              iconType="plainline"
+            />
+            <Line
+              yAxisId="deg"
+              type="monotone"
+              dataKey="ayanamsa_lahiri_deg"
+              name="Lahiri Ayanāṁśa (°)"
+              stroke={p.teal}
+              strokeWidth={2.2}
+              dot={false}
+            />
+            <Line
+              yAxisId="deg"
+              type="monotone"
+              dataKey="ayanamsa_raman_deg"
+              name="Raman Ayanāṁśa (°)"
+              stroke={p.blue}
+              strokeWidth={1.7}
+              strokeDasharray="5 3"
+              dot={false}
+            />
+            <Line
+              yAxisId="deg"
+              type="monotone"
+              dataKey="ayanamsa_kp_deg"
+              name="KP Ayanāṁśa (°)"
+              stroke="#64748B"
+              strokeWidth={1.5}
+              strokeDasharray="2 2"
+              dot={false}
+            />
+            <Line
+              yAxisId="days"
+              type="monotone"
+              dataKey="drift_500ce_to_year_days"
+              name="Seasonal Shift from 500 CE (days)"
+              stroke={p.amber}
+              strokeWidth={2}
+              dot={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="mt-2 text-[11px] font-mono text-[var(--ink-muted)]">
+        Formula A: IAU 2006 p = 50.28796&quot;/yr (1° per 71.59 yr). Drift from 500 CE to 2000 CE = +20.92° (+21.2 seasonal days).
+      </div>
+    </div>
+  );
+}
+
+/** 14. Skill (HSS) vs. Rolling Calibration Window across 4 Ayanāṁśa Conventions. */
+export function SkillVsWindowChart({
+  rows,
+  mode,
+}: {
+  rows: JyotisaSensitivityRow[];
+  mode: 'ho_hss' | 'cal_hss';
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  const chartData = useMemo(() => {
+    const byWin = new Map<number, Record<string, number | string>>();
+    for (const r of rows) {
+      if (r.epoch_point !== 'midpoint') continue;
+      const entry = byWin.get(r.window_yrs) ?? { window: `${r.window_yrs} yr` };
+      entry[r.ayanamsa] = Number(r[mode].toFixed(3));
+      byWin.set(r.window_yrs, entry);
+    }
+    return [30, 50, 70, 100]
+      .map((w) => byWin.get(w))
+      .filter((x): x is Record<string, number | string> => Boolean(x));
+  }, [rows, mode]);
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[290px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={chartData}
+            margin={{ top: 12, right: 16, left: 4, bottom: 6 }}
+          >
+            <CartesianGrid
+              stroke={p.grid}
+              strokeDasharray="3 3"
+              vertical={false}
+            />
+            <XAxis
+              dataKey="window"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+            />
+            <YAxis
+              domain={[-0.45, 0.55]}
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={48}
+              tickFormatter={(v) => Number(v).toFixed(2)}
+            />
+            <ReferenceLine y={0} stroke={p.axisTick} strokeWidth={1.2} />
+            <Tooltip
+              cursor={{ fill: p.cursorFill, fillOpacity: 0.45 }}
+              contentStyle={tooltipStyle()}
+              formatter={(v, name) => [Number(v).toFixed(3), String(name)]}
+            />
+            <Legend
+              wrapperStyle={{ fontSize: '11.5px', paddingTop: '6px' }}
+              iconType="square"
+            />
+            <Bar dataKey="Lahiri" fill={p.teal} barSize={16} radius={[2, 2, 0, 0]} />
+            <Bar dataKey="Raman" fill={p.blue} barSize={16} radius={[2, 2, 0, 0]} />
+            <Bar dataKey="Krishnamurti" fill="#475569" barSize={16} radius={[2, 2, 0, 0]} />
+            <Bar dataKey="Tropical" fill={p.amber} barSize={16} radius={[2, 2, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="mt-2 text-[11px] font-mono text-[var(--ink-muted)]">
+        {mode === 'cal_hss'
+          ? 'Calibration-period (1871–1960) HSS across rolling windows — peak selection here is locked before Held-Out evaluation.'
+          : 'Untouched Held-Out (1961–2016) HSS across the 4 Ayanāṁśas and 4 calibration window choices (0 = random chance).'}
+      </div>
+    </div>
+  );
+}
+
+/** 15. Live Paleoclimate Proxy Trend vs. Rule Epoch (activates when user uploads Paleo CSV). */
+export function PaleoProxyChart({
+  points,
+}: {
+  points: Array<{ year: number; value: number; z: number }>;
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[260px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={points}
+            margin={{ top: 10, right: 16, left: 6, bottom: 6 }}
+          >
+            <CartesianGrid stroke={p.grid} strokeDasharray="3 3" />
+            <XAxis
+              dataKey="year"
+              type="number"
+              domain={['dataMin', 'dataMax']}
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              tickFormatter={(v) => (v < 0 ? `${-v} BCE` : `${v} CE`)}
+            />
+            <YAxis
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={46}
+              tickFormatter={(v) => `${Number(v).toFixed(1)}σ`}
+            />
+            <ReferenceLine y={0} stroke={p.axisTick} strokeDasharray="3 3" />
+            <ReferenceLine x={500} stroke={p.amber} strokeDasharray="3 3" />
+            <ReferenceLine x={1100} stroke={p.blue} strokeDasharray="3 3" />
+            <Tooltip
+              contentStyle={tooltipStyle()}
+              labelFormatter={(y) =>
+                Number(y) < 0 ? `${-Number(y)} BCE` : `${Number(y)} CE`
+              }
+              formatter={(v) => [`${Number(v).toFixed(3)} σ`, 'Standardised z']}
+            />
+            <Line
+              type="monotone"
+              dataKey="z"
+              name="Proxy z-score"
+              stroke={p.teal}
+              strokeWidth={1.8}
+              dot={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}
+
+
 

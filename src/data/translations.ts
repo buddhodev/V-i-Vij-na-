@@ -251,6 +251,12 @@ export const TEXT: Record<Language, Record<string, string>> = {
     val_sec3_title: '03 · Circular Block Bootstrapping (5,000 Replications)',
     val_sec4_title: '04 · Benchmark Backtesting (RMSE, MAPE & Skill vs. Naïve)',
     val_sec5_title: '05 · Residual Diagnostics (Ljung-Box Test & ACF Correlogram)',
+    results: 'Results',
+    results_title: 'Empirical Results: Prediction & Statistical Association',
+    results_desc:
+      'Complete classification evaluation (Accuracy, Precision, Recall, F1, Balanced Accuracy, 3×3 Confusion Matrix) and statistical association audit (Pearson r, Spearman ρ, Chi-Square, Cramér’s V, and Lagged Correlations).',
+    part_a_title: 'Part A · Prediction Performance & Confusion Matrices',
+    part_b_title: 'Part B · Statistical Association (Linear, Monotonic, Categorical & Lagged)',
   },
   hi: {
     app: 'वृष्टि-विज्ञान',
@@ -437,6 +443,12 @@ export const TEXT: Record<Language, Record<string, string>> = {
     val_sec3_title: '03 · सर्कुलर ब्लॉक बूटस्ट्रैपिंग (5,000 पुनरावृत्तियाँ)',
     val_sec4_title: '04 · बेंचमार्क बैकटेस्टिंग (RMSE, MAPE और नाइव कौशल स्कोर)',
     val_sec5_title: '05 · अवशिष्ट निदान (ल्जुंग-बॉक्स परीक्षण और ACF चार्ट)',
+    results: 'परिणाम',
+    results_title: 'अनुभवजन्य परिणाम: पूर्वानुमान प्रदर्शन और सांख्यिकीय संबंध',
+    results_desc:
+      'पूर्ण वर्गीकरण मूल्यांकन (सटीकता, प्रिसिज़न, रिकॉल, F1, संतुलित सटीकता, 3×3 कन्फ्यूज़न मैट्रिक्स) और सांख्यिकीय संबंध परीक्षण (पियर्सन r, स्पीयरमैन ρ, काई-स्क्वायर, क्रैमर V, और लैग्ड सहसंबंध)।',
+    part_a_title: 'भाग A · पूर्वानुमान प्रदर्शन और कन्फ्यूज़न मैट्रिक्स',
+    part_b_title: 'भाग B · सांख्यिकीय संबंध (रैखिक, एकदिष्ट, श्रेणीबद्ध और लैग्ड)',
   },
   sa: {
     app: 'वृष्टि-विज्ञानम्',
@@ -623,6 +635,12 @@ export const TEXT: Record<Language, Record<string, string>> = {
     val_sec3_title: '03 · वर्तुल-ब्लॉक-बूट्स्ट्रैपिङ्ग् (5,000 आवृत्तयः)',
     val_sec4_title: '04 · आधार-प्रतिरूप-तुलना (RMSE, MAPE, नाइव्-कौशलम्)',
     val_sec5_title: '05 · अवशिष्ट-निदानम् (ल्जुङ्ग्-बॉक्स् परीक्षणं तथा ACF)',
+    results: 'परिणामाः',
+    results_title: 'आनुभविक-परिणामाः: पूर्वानुमान-दक्षता सांख्यिकीय-सम्बन्धश्च',
+    results_desc:
+      'सम्पूर्ण-वर्गीकरणमूल्याङ्कनम् (यथार्थता, प्रिसिज़न्, रिकॉल्, F1, सन्तुलित-यथार्थता, 3×3 संभ्रम-सारणी) तथा सांख्यिकीय-सम्बन्धपरीक्षणम् (पियर्सन् r, स्पीयरमैन् ρ, काई-वर्गः, क्रैमर् V, कालविलम्ब-सहसम्बन्धश्च)।',
+    part_a_title: 'भागः A · पूर्वानुमान-दक्षता तथा संभ्रम-सारणी',
+    part_b_title: 'भागः B · सांख्यिकीय-सम्बन्धः (रैखिकः, एकदिष्टः, वर्गीयः, कालविलम्बश्च)',
   },
 };
 

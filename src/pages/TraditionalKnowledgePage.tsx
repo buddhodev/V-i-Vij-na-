@@ -43,6 +43,9 @@ export function TraditionalKnowledgePage({
   const [selectedCorpus, setSelectedCorpus] = useState<'__ALL__' | CorpusName>(
     '__ALL__',
   );
+  const [selectedScope, setSelectedScope] = useState<
+    '__ALL__' | 'Pure Astronomical' | 'Mixed (Non-Astro Dropped)'
+  >('__ALL__');
   const [selectedSubcategory, setSelectedSubcategory] =
     useState<string>('__ALL__');
   const [selectedPredType, setSelectedPredType] = useState<string>('__ALL__');
@@ -105,8 +108,16 @@ export function TraditionalKnowledgePage({
     }
   }, [predTypes, selectedPredType]);
 
+  const pureAstroCount = useMemo(
+    () => rules.filter((r) => r.astroScope === 'Pure Astronomical').length,
+    [rules],
+  );
+
   const filtered = useMemo(() => {
     let list = corpusFiltered;
+    if (selectedScope !== '__ALL__') {
+      list = list.filter((r) => r.astroScope === selectedScope);
+    }
     if (selectedSubcategory !== '__ALL__') {
       list = list.filter((r) => r.methodSubCategory === selectedSubcategory);
     }
@@ -139,7 +150,13 @@ export function TraditionalKnowledgePage({
       );
     }
     return list;
-  }, [corpusFiltered, selectedSubcategory, selectedPredType, searchQuery]);
+  }, [
+    corpusFiltered,
+    selectedScope,
+    selectedSubcategory,
+    selectedPredType,
+    searchQuery,
+  ]);
 
   useEffect(() => {
     if (
@@ -166,6 +183,7 @@ export function TraditionalKnowledgePage({
 
   const handleResetFilters = () => {
     setSelectedCorpus('__ALL__');
+    setSelectedScope('__ALL__');
     setSelectedSubcategory('__ALL__');
     setSelectedPredType('__ALL__');
     setSearchQuery('');
@@ -175,6 +193,8 @@ export function TraditionalKnowledgePage({
     const headers = [
       'Rule ID',
       'Corpus',
+      'Astro Scope',
+      'Dropped Non-Astro Signals',
       'Domain',
       'Method Type',
       'Indicator / Condition',
@@ -194,6 +214,8 @@ export function TraditionalKnowledgePage({
       filtered.map((r) => ({
         'Rule ID': r.ruleId,
         Corpus: r.corpus,
+        'Astro Scope': r.astroScope,
+        'Dropped Non-Astro Signals': r.droppedNonAstro,
         Domain: r.methodCategory,
         'Method Type': r.methodSubCategory,
         'Indicator / Condition': r.criteria,
@@ -275,9 +297,9 @@ export function TraditionalKnowledgePage({
         title={t(lang, 'knowledge')}
         description={t(lang, 'rules_intro')}
         metaItems={[
-          `${rules.length} ${t(lang, 'rules')}`,
-          '5 classical Sanskrit texts · Astronomical only',
-          `${fdrSigCount} / ${ruleAudit.length} audited rules FDR-significant`,
+          `${rules.length.toLocaleString()} ${t(lang, 'rules')}`,
+          `${CORPORA.length} classical & folk astronomical texts`,
+          `${pureAstroCount.toLocaleString()} pure astro · ${(rules.length - pureAstroCount).toLocaleString()} mixed (non-astro dropped)`,
         ]}
       />
 
@@ -321,7 +343,42 @@ export function TraditionalKnowledgePage({
 
       {/* Filter Bar */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 mb-5">
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
+          <label
+            htmlFor="tek-scope"
+            className="block text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--ink-muted)] mb-1.5"
+          >
+            Astronomical Scope Filter
+          </label>
+          <select
+            id="tek-scope"
+            value={selectedScope}
+            onChange={(e) =>
+              setSelectedScope(
+                e.target.value as
+                  | '__ALL__'
+                  | 'Pure Astronomical'
+                  | 'Mixed (Non-Astro Dropped)',
+              )
+            }
+            className="w-full rounded-md bg-[var(--bg-surface)] border border-[var(--border-card)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-teal)]"
+          >
+            <option value="__ALL__" className="bg-[var(--bg-surface)]">
+              All Scope ({corpusFiltered.length})
+            </option>
+            <option value="Pure Astronomical" className="bg-[var(--bg-surface)]">
+              Pure Astronomical Only
+            </option>
+            <option
+              value="Mixed (Non-Astro Dropped)"
+              className="bg-[var(--bg-surface)]"
+            >
+              Mixed (Non-Astro Logged/Dropped)
+            </option>
+          </select>
+        </div>
+
+        <div className="md:col-span-3">
           <label
             htmlFor="tek-subcategory"
             className="block text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--ink-muted)] mb-1.5"
@@ -345,7 +402,7 @@ export function TraditionalKnowledgePage({
           </select>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-2">
           <label
             htmlFor="tek-predtype"
             className="block text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--ink-muted)] mb-1.5"
@@ -359,7 +416,7 @@ export function TraditionalKnowledgePage({
             className="w-full rounded-md bg-[var(--bg-surface)] border border-[var(--border-card)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-teal)]"
           >
             <option value="__ALL__" className="bg-[var(--bg-surface)]">
-              All types ({predTypes.length})
+              All ({predTypes.length})
             </option>
             {predTypes.map((pt) => (
               <option key={pt} value={pt} className="bg-[var(--bg-surface)]">
@@ -369,7 +426,7 @@ export function TraditionalKnowledgePage({
           </select>
         </div>
 
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <label
             htmlFor="tek-search"
             className="block text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--ink-muted)] mb-1.5"
@@ -383,7 +440,7 @@ export function TraditionalKnowledgePage({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="nakṣatra / Rohiṇī / Saptanāḍī / Caitra / Venus / Garbha"
+              placeholder="Jupiter / Rohiṇī / Saṃvatsara / Akṣaya / Saturn"
               className="w-full rounded-md bg-[var(--bg-surface)] border border-[var(--border-card)] pl-9 pr-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus:outline-none focus:border-[var(--accent-teal)]"
             />
           </div>
@@ -394,12 +451,12 @@ export function TraditionalKnowledgePage({
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-6">
         <KpiCard
           label={t(lang, 'rules')}
-          value={String(rules.length)}
-          footnote="KP 18 · BS 200 · NM 205 · NJ 56 · GS 95"
+          value={rules.length.toLocaleString()}
+          footnote={`11 texts · ${pureAstroCount.toLocaleString()} pure astro`}
         />
         <KpiCard
           label={t(lang, 'available')}
-          value={String(filtered.length)}
+          value={filtered.length.toLocaleString()}
           footnote={
             selectedCorpus === '__ALL__'
               ? t(lang, 'all_corpora')
@@ -410,7 +467,7 @@ export function TraditionalKnowledgePage({
         <KpiCard
           label="Pre-31-May Audited"
           value={String(ruleAudit.length)}
-          footnote="10,000-shuffle permutation + BH-FDR"
+          footnote="See Results tab for 20-rule A–H report"
           tone="blue"
         />
         <KpiCard
@@ -502,6 +559,12 @@ export function TraditionalKnowledgePage({
                 <h2 className="mt-1.5 text-lg font-semibold text-[var(--ink-primary)] leading-snug">
                   {activeRule.criteria}
                 </h2>
+                {activeRule.droppedNonAstro && (
+                  <p className="mt-2 text-xs font-mono text-[var(--accent-amber)] bg-[var(--bg-warning)] border border-[var(--border-warning)] rounded px-2.5 py-1.5">
+                    Scope Log — Mixed rule: non-astronomical signal(s) dropped
+                    during astronomical testing: {activeRule.droppedNonAstro}.
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">

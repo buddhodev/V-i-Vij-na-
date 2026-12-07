@@ -55,7 +55,13 @@ export type CorpusName =
   | 'Bṛhat Saṃhitā'
   | 'Nāradīya Mayūracitra'
   | 'Narapati Jayacaryā'
-  | 'Gārgī Saṃhitā';
+  | 'Gārgī Saṃhitā'
+  | 'Meghamālā'
+  | 'Meghamahodaya'
+  | 'Kādambinī'
+  | 'Rājasthānī Proverbs'
+  | 'Śārdūlakarṇāvadāna'
+  | 'ICAR / CRIDA ITK';
 
 export const CORPORA: readonly CorpusName[] = [
   'Kṛṣi Parāśara',
@@ -63,11 +69,21 @@ export const CORPORA: readonly CorpusName[] = [
   'Nāradīya Mayūracitra',
   'Narapati Jayacaryā',
   'Gārgī Saṃhitā',
+  'Meghamālā',
+  'Meghamahodaya',
+  'Kādambinī',
+  'Rājasthānī Proverbs',
+  'Śārdūlakarṇāvadāna',
+  'ICAR / CRIDA ITK',
 ] as const;
+
+export type AstroScopeTag = 'Pure Astronomical' | 'Mixed (Non-Astro Dropped)';
 
 export interface TraditionalRule {
   ruleId: string;
   corpus: CorpusName;
+  astroScope: AstroScopeTag;
+  droppedNonAstro: string;
   methodCategory: string;
   methodSubCategory: string;
   criteria: string;
@@ -231,9 +247,342 @@ export interface BlockBootstrapRuleRow {
   block_boot_fdr_q: number;
 }
 
+export interface ModelClassificationRow {
+  region: RegionName;
+  eval_window: 'Holdout (1996–2016)' | 'Expanding CV (1966–2016)';
+  model: string;
+  n_samples: number;
+  accuracy: number;
+  balanced_accuracy: number;
+  macro_precision: number;
+  macro_recall: number;
+  macro_f1: number;
+  prec_below: number;
+  rec_below: number;
+  f1_below: number;
+  prec_near: number;
+  rec_near: number;
+  f1_near: number;
+  prec_above: number;
+  rec_above: number;
+  f1_above: number;
+  cm_b_b: number;
+  cm_b_n: number;
+  cm_b_a: number;
+  cm_n_b: number;
+  cm_n_n: number;
+  cm_n_a: number;
+  cm_a_b: number;
+  cm_a_n: number;
+  cm_a_a: number;
+}
+
+export interface RuleClassificationRow {
+  region: RegionName;
+  rule_id: string;
+  indicator: string;
+  source: string;
+  claimed_direction: string;
+  target_definition: string;
+  tp: number;
+  fp: number;
+  fn: number;
+  tn: number;
+  accuracy: number;
+  precision: number;
+  recall: number;
+  f1_score: number;
+  balanced_accuracy: number;
+}
+
+export interface StatisticalAssociationRow {
+  region: RegionName;
+  target_var: 'JJAS' | 'MAM' | 'ANN';
+  rule_id: string;
+  indicator_key: string;
+  indicator_label: string;
+  source: string;
+  n_years: number;
+  pearson_r: number;
+  pearson_p: number;
+  pearson_q: number;
+  spearman_rho: number;
+  spearman_p: number;
+  spearman_q: number;
+  chi2_stat: number;
+  chi2_df: number;
+  chi2_p: number;
+  chi2_q: number;
+  cramers_v: number;
+}
+
+export interface LaggedCorrelationRow {
+  region: RegionName;
+  rule_id: string;
+  indicator_key: string;
+  indicator_label: string;
+  lag_years: number;
+  n_pairs: number;
+  pearson_r: number;
+  pearson_p: number;
+  spearman_rho: number;
+  spearman_p: number;
+  ci_95_bound: number;
+}
+
+export interface JyotisaRuleReportRow {
+  rule_id: string;
+  source_text: string;
+  verse_ref: string;
+  epoch_range: string;
+  epoch_start: number;
+  epoch_mid: number;
+  epoch_end: number;
+  epoch_provenance: string;
+  formalised_condition: string;
+  predicted_outcome: string;
+  claimed_direction: string;
+  ambiguity_flag: string;
+  ambiguity_notes: string;
+  dropped_non_astro: string;
+  drift_deg_start: number;
+  drift_deg_mid: number;
+  drift_deg_end: number;
+  drift_days_mid: number;
+  best_ayanamsa_cal: string;
+  best_window_cal: number;
+  cal_n: number;
+  cal_a: number;
+  cal_b: number;
+  cal_c: number;
+  cal_d: number;
+  cal_hss: number;
+  cal_pss: number;
+  cal_ets: number;
+  cal_acc: number;
+  ho_n: number;
+  ho_a: number;
+  ho_b: number;
+  ho_c: number;
+  ho_d: number;
+  ho_H: number;
+  ho_FAR: number;
+  ho_F: number;
+  ho_acc: number;
+  ho_hss: number;
+  ho_pss: number;
+  ho_ets: number;
+  ho_brier: number;
+  ho_brier_clim: number;
+  ho_bss: number;
+  ho_roc_auc: number;
+  ho_pearson_r: number;
+  ho_spearman_rho: number;
+  ho_mae_pct: number;
+  ho_rmse_pct: number;
+  ho_msess: number;
+  skill_gap_hss: number;
+  block_L: number;
+  boot_hss_ci_low: number;
+  boot_hss_ci_high: number;
+  perm_p_hss: number;
+  lag1_r1: number;
+  n_eff: number;
+  fdr_m_total: number;
+  bh_fdr_q: number;
+  verdict: 'supported' | 'weak' | 'not supported' | 'untestable';
+}
+
+export interface JyotisaSensitivityRow {
+  rule_id: string;
+  ayanamsa: string;
+  window_yrs: number;
+  epoch_point: 'start' | 'midpoint' | 'end';
+  epoch_year: number;
+  cal_hss: number;
+  cal_pss: number;
+  ho_hss: number;
+  ho_pss: number;
+  ho_bss: number;
+  ho_roc_auc: number;
+  ho_pearson_r: number;
+  ho_spearman_rho: number;
+  ho_a: number;
+  ho_b: number;
+  ho_c: number;
+  ho_d: number;
+}
+
+export interface JyotisaPrecessionRow {
+  year: number;
+  label: string;
+  delta_lambda_from_j2000_deg: number;
+  seasonal_shift_days_from_j2000: number;
+  ayanamsa_lahiri_deg: number;
+  ayanamsa_raman_deg: number;
+  ayanamsa_kp_deg: number;
+  ayanamsa_tropical_deg: number;
+  drift_500ce_to_year_deg: number;
+  drift_500ce_to_year_days: number;
+}
+
+export interface JyotisaMulticatHssRow {
+  region: RegionName;
+  eval_period: string;
+  model: string;
+  n_years: number;
+  generalised_hss: number;
+  accuracy: number;
+  balanced_accuracy: number;
+  brier_drought: number;
+  bss_drought: number;
+  roc_auc_drought: number;
+  mae_mm: number;
+  rmse_mm: number;
+  msess: number;
+}
+
+export interface IitmExtendedRecord {
+  region_code: string;
+  region: string;
+  year: number;
+  JAN: number | null;
+  FEB: number | null;
+  MAR: number | null;
+  APR: number | null;
+  MAY: number | null;
+  JUN: number | null;
+  JUL: number | null;
+  AUG: number | null;
+  SEP: number | null;
+  OCT: number | null;
+  NOV: number | null;
+  DEC: number | null;
+  JF: number | null;
+  MAM: number | null;
+  JJAS: number;
+  OND: number | null;
+  ANN: number | null;
+  reference_mm: number;
+  anomaly_pct: number;
+  rainfall_class: RainfallClass;
+}
+
+export interface IitmStationRecord {
+  district: string;
+  subdivision: string;
+  wmo_no: string;
+  lat_deg: number;
+  lon_deg: number;
+  alt_m: number | null;
+}
+
+export interface JyotisaExtendedRuleReportRow extends JyotisaRuleReportRow {
+  region_code: string;
+  region_name: string;
+  span_label: string;
+  cal_mean_mm: number;
+  fdr_m_global: number;
+  bh_fdr_q_global: number;
+}
+
+export interface JyotisaExtendedSensitivityRow extends JyotisaSensitivityRow {
+  region_code: string;
+}
+
+export interface IndoreStationAuditRow {
+  station: string;
+  station_id: string;
+  lat_deg: number;
+  lon_deg: number;
+  status: string;
+  start_date: string;
+  end_date: string;
+  n_days: number;
+  full_jjas_years: number;
+  mean_jjas_mm: number | null;
+  rainy_days_ge2_5mm: number;
+  heavy_days_ge64_5mm: number;
+  peak_day_mm: number | null;
+  peak_day_date: string;
+}
+
+export interface IndoreAnnualSummaryRow {
+  year: number;
+  coverage: string;
+  active_stations_max: number;
+  mam_mm: number;
+  jjas_mm: number | null;
+  annual_mm: number | null;
+  jjas_rainy_days: number | null;
+  jjas_heavy_days: number | null;
+  local_indore_onset_date: string;
+  local_indore_onset_doy: number | null;
+  peak_jjas_day_mm: number | null;
+  peak_jjas_day_date: string;
+}
+
+export interface IndoreDailyCompositeRow {
+  date: string;
+  year: number;
+  month: number;
+  day: number;
+  doy: number;
+  n_stations: number;
+  district_mean_mm: number;
+  district_max_mm: number;
+  rainy_day: number;
+  sun_naks_idx: number;
+  sun_naks: string;
+  moon_naks_idx: number;
+  moon_naks: string;
+  tithi: number;
+  paksa: string;
+  weekday: number;
+}
+
+export interface IndoreDailyAstroTestRow {
+  test_id: string;
+  hypothesis: string;
+  source_basis: string;
+  claimed_direction: string;
+  n_days_total: number;
+  n_active_days: number;
+  n_inactive_days: number;
+  mean_active_mm: number;
+  mean_inactive_mm: number;
+  diff_mm: number;
+  rainy_rate_active_pct: number;
+  rainy_rate_inactive_pct: number;
+  block_L_days: number;
+  boot_ci_low_mm: number;
+  boot_ci_high_mm: number;
+  circular_shift_p: number;
+  bh_fdr_q: number;
+  verdict: 'supported' | 'weak' | 'not supported' | 'untestable';
+}
+
+export interface IndoreSolarNaksatraRow {
+  naks_idx: number;
+  solar_naksatra: string;
+  approx_calendar_span: string;
+  n_days: number;
+  mean_daily_mm: number;
+  mean_per_season_mm: number;
+  rainy_day_pct: number;
+  peak_day_mm: number;
+}
+
 export interface AppDataset {
   rainfall: RainfallRecord[];
   wholeIndiaArchive: WholeIndiaArchiveRecord[];
+  iitmExtended: IitmExtendedRecord[];
+  iitmStations: IitmStationRecord[];
+  indoreStationAudit: IndoreStationAuditRow[];
+  indoreAnnualSummary: IndoreAnnualSummaryRow[];
+  indoreDailyComposite: IndoreDailyCompositeRow[];
+  indoreDailyAstroTests: IndoreDailyAstroTestRow[];
+  indoreSolarNaksatras: IndoreSolarNaksatraRow[];
   rules: TraditionalRule[];
   editorialNotes: EditorialNote[];
   predictions: HoldoutPrediction[];
@@ -244,6 +593,16 @@ export interface AppDataset {
   holdout8020: Holdout8020Row[];
   residualsAcf: ResidualAcfRow[];
   blockBootstrapRules: BlockBootstrapRuleRow[];
+  modelClassification: ModelClassificationRow[];
+  ruleClassification: RuleClassificationRow[];
+  statisticalAssociations: StatisticalAssociationRow[];
+  laggedCorrelations: LaggedCorrelationRow[];
+  jyotisaRuleReport: JyotisaRuleReportRow[];
+  jyotisaSensitivity: JyotisaSensitivityRow[];
+  jyotisaPrecession: JyotisaPrecessionRow[];
+  jyotisaMulticatHss: JyotisaMulticatHssRow[];
+  jyotisaExtendedReport: JyotisaExtendedRuleReportRow[];
+  jyotisaExtendedSensitivity: JyotisaExtendedSensitivityRow[];
 }
 
 export function riskLabel(anomalyPct: number, threshold = 10.0): RainfallClass {
@@ -268,6 +627,115 @@ function parseCsvRows<T extends Record<string, string>>(text: string): T[] {
   return parsed.data;
 }
 
+const NON_ASTRO_TERMS: Array<[RegExp, string]> = [
+  [/\b(wind|winds|vāyu|vāta|breeze|storm|gale)\b/i, 'wind'],
+  [/\b(cloud|clouds|megha|abhra|overcast|sky colour|dark sky)\b/i, 'cloud/sky'],
+  [/\b(lightning|thunder|vidyut|rainbow|halo|pariveṣa|meteor|dust|fog|mist|dew|frost)\b/i, 'atmospheric/optical omen'],
+  [/\b(rain on|rains on|if it rains|first rain|shower on|drizzle)\b/i, 'observed pre-season/in-season rain'],
+  [/\b(bird|crow|ant|ants|frog|snake|cattle|cow|dog|jackal|peacock|animal|insect|termite)\b/i, 'animal behavior'],
+  [/\b(tree|plant|flower|blossom|leaf|leaves|grass|crop appearance|bamboo|neem|mango)\b/i, 'plant phenology'],
+  [/\b(opium|lamp|oil|pot|water jar|ritual|omens?)\b/i, 'folk omen/ritual'],
+];
+
+function classifyAstroScope(criteria: string, methodType: string): {
+  astroScope: AstroScopeTag;
+  droppedNonAstro: string;
+} {
+  const hay = `${methodType} ${criteria}`;
+  const found: string[] = [];
+  for (const [rx, label] of NON_ASTRO_TERMS) {
+    if (rx.test(hay)) found.push(label);
+  }
+  if (found.length === 0) {
+    return { astroScope: 'Pure Astronomical', droppedNonAstro: '' };
+  }
+  return {
+    astroScope: 'Mixed (Non-Astro Dropped)',
+    droppedNonAstro: found.join(', '),
+  };
+}
+
+function mapDjSourceToCorpus(sourceText: string): {
+  corpus: CorpusName;
+  prefix: string;
+} {
+  const s = sourceText.toLowerCase();
+  if (s.includes('meghamālā')) return { corpus: 'Meghamālā', prefix: 'MM' };
+  if (s.includes('meghamahodaya') || s.includes('varṣaprabodha')) {
+    return { corpus: 'Meghamahodaya', prefix: 'MH' };
+  }
+  if (s.includes('rājasthānī') || s.includes('kahāvato')) {
+    return { corpus: 'Rājasthānī Proverbs', prefix: 'RK' };
+  }
+  if (s.includes('kādambinī') || s.includes('madhusūdana')) {
+    return { corpus: 'Kādambinī', prefix: 'KD' };
+  }
+  if (s.includes('śārdūlakarṇāvadāna')) {
+    return { corpus: 'Śārdūlakarṇāvadāna', prefix: 'SK' };
+  }
+  return { corpus: 'ICAR / CRIDA ITK', prefix: 'ITK' };
+}
+
+function parseDjConcatenatedCsv(text: string): TraditionalRule[] {
+  const parsed = Papa.parse<string[]>(text, {
+    header: false,
+    skipEmptyLines: 'greedy',
+  });
+  const out: TraditionalRule[] = [];
+  const counters = new Map<string, number>();
+
+  for (const cols of parsed.data) {
+    if (!cols || cols.length < 8) continue;
+    const c0 = (cols[0] ?? '').trim();
+    const c1 = (cols[1] ?? '').trim();
+    if (c0 === '#' && c1 === 'Domain') continue;
+
+    const criteria = (cols[3] ?? '').trim();
+    const result = (cols[6] ?? '').trim();
+    if (!criteria && !result) continue;
+
+    const sourceText = (cols[7] ?? '').trim();
+    const { corpus, prefix } = mapDjSourceToCorpus(sourceText);
+    const nextIdx = (counters.get(prefix) ?? 0) + 1;
+    counters.set(prefix, nextIdx);
+
+    const methodSub = (cols[2] ?? '').trim();
+    const chapter = (cols[8] ?? '').trim();
+    const pdfPage = (cols[12] ?? '').trim();
+    const { astroScope, droppedNonAstro } = classifyAstroScope(
+      criteria,
+      methodSub,
+    );
+
+    out.push({
+      ruleId: `${prefix}-${String(nextIdx).padStart(3, '0')}`,
+      corpus,
+      astroScope,
+      droppedNonAstro,
+      methodCategory: c1 || 'Astronomical',
+      methodSubCategory: methodSub,
+      criteria,
+      resultCategory: (cols[4] ?? '').trim(),
+      resultSubCategory: (cols[5] ?? '').trim(),
+      result,
+      sourceText: sourceText || corpus,
+      chapterSection: chapter,
+      verse: (cols[9] ?? '').replace(/\r\n/g, '\n').trim(),
+      verseNumber: (cols[10] ?? '').trim(),
+      englishTranslation: (cols[11] ?? '').trim(),
+      pdfPage,
+      extraNote: [
+        chapter ? `Section: ${chapter}` : '',
+        pdfPage ? `PDF p. ${pdfPage}` : '',
+        droppedNonAstro ? `Non-astro dropped on testing: ${droppedNonAstro}` : '',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    });
+  }
+  return out;
+}
+
 function normalizeClassicalRuleRows(
   rows: Record<string, string>[],
   prefix: string,
@@ -284,12 +752,20 @@ function normalizeClassicalRuleRows(
       const chapter = (r['Chapter / Section'] ?? '').trim();
       const pdfPage = (r['PDF Page'] ?? '').trim();
       const translation = (r['English Translation'] ?? '').trim();
+      const criteria = (r['Indicator / Condition'] ?? '').trim();
+      const methodSub = (r['Method Type'] ?? '').trim();
+      const { astroScope, droppedNonAstro } = classifyAstroScope(
+        criteria,
+        methodSub,
+      );
       return {
         ruleId: `${prefix}-${String(seqNum).padStart(3, '0')}`,
         corpus,
+        astroScope,
+        droppedNonAstro,
         methodCategory: (r['Domain'] ?? 'Astronomical').trim(),
-        methodSubCategory: (r['Method Type'] ?? '').trim(),
-        criteria: (r['Indicator / Condition'] ?? '').trim(),
+        methodSubCategory: methodSub,
+        criteria,
         resultCategory: (r['Parameter'] ?? '').trim(),
         resultSubCategory: (r['Prediction Type'] ?? '').trim(),
         result: (r['Predicted Outcome'] ?? '').trim(),
@@ -304,6 +780,7 @@ function normalizeClassicalRuleRows(
         extraNote: [
           chapter ? `Section: ${chapter}` : '',
           pdfPage ? `PDF p. ${pdfPage}` : '',
+          droppedNonAstro ? `Non-astro dropped on testing: ${droppedNonAstro}` : '',
         ]
           .filter(Boolean)
           .join(' · '),
@@ -320,6 +797,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     nmRulesText,
     njRulesText,
     gsRulesText,
+    djRulesText,
     notesText,
     predsText,
     scoresText,
@@ -329,6 +807,23 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     holdout8020Text,
     residualsAcfText,
     blockBootText,
+    modelClassText,
+    ruleClassText,
+    statAssocText,
+    laggedCorrText,
+    jyotisaRuleText,
+    jyotisaSensText,
+    jyotisaPrecText,
+    jyotisaMultiText,
+    iitmExtText,
+    iitmStnText,
+    jyotisaExtRepText,
+    jyotisaExtSensText,
+    indoreAuditText,
+    indoreAnnualText,
+    indoreCompText,
+    indoreTestsText,
+    indoreSolarText,
   ] = await Promise.all([
     fetchCsvText('/assets/aistudio/rainfall_clean_mm_6b4ab5ac.csv'),
     fetchCsvText(
@@ -345,6 +840,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Narapati_Jayacarya_3f2a5334.csv',
     ),
     fetchCsvText('/assets/aistudio/Astronomical_Rain_Rules_Gargi_Samhita.csv'),
+    fetchCsvText('/assets/aistudio/dj_4c2532d5.csv'),
     fetchCsvText(
       '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Notes_8094c7d7.csv',
     ),
@@ -356,6 +852,23 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     fetchCsvText('/assets/aistudio/validation_holdout_80_20.csv'),
     fetchCsvText('/assets/aistudio/validation_residuals_acf.csv'),
     fetchCsvText('/assets/aistudio/validation_block_bootstrap_rules.csv'),
+    fetchCsvText('/assets/aistudio/classification_metrics_by_model.csv'),
+    fetchCsvText('/assets/aistudio/classification_metrics_traditional_rules.csv'),
+    fetchCsvText('/assets/aistudio/statistical_associations.csv'),
+    fetchCsvText('/assets/aistudio/lagged_correlations.csv'),
+    fetchCsvText('/assets/aistudio/jyotisa_rule_report.csv'),
+    fetchCsvText('/assets/aistudio/jyotisa_sensitivity_grid.csv'),
+    fetchCsvText('/assets/aistudio/jyotisa_precession_drift.csv'),
+    fetchCsvText('/assets/aistudio/jyotisa_multicat_hss.csv'),
+    fetchCsvText('/assets/aistudio/iitm_extended_1813_2006_mm.csv'),
+    fetchCsvText('/assets/aistudio/iitm_stations_306.csv'),
+    fetchCsvText('/assets/aistudio/jyotisa_extended_1813_2006_report.csv'),
+    fetchCsvText('/assets/aistudio/jyotisa_extended_1813_2006_sensitivity.csv'),
+    fetchCsvText('/assets/aistudio/imd_indore_station_audit.csv'),
+    fetchCsvText('/assets/aistudio/imd_indore_annual_summary.csv'),
+    fetchCsvText('/assets/aistudio/imd_indore_daily_composite.csv'),
+    fetchCsvText('/assets/aistudio/imd_indore_daily_astro_tests.csv'),
+    fetchCsvText('/assets/aistudio/imd_indore_solar_naksatra_rain.csv'),
   ]);
 
   const rawRain = parseCsvRows<Record<string, string>>(rainText);
@@ -470,23 +983,33 @@ export async function loadAllDatasets(): Promise<AppDataset> {
         (r['Method Category'] ?? '').trim().length > 0 ||
         (r['Criteria'] ?? '').trim().length > 0,
     )
-    .map((r, idx) => ({
-      ruleId: `KP-${String(idx + 1).padStart(2, '0')}`,
-      corpus: 'Kṛṣi Parāśara',
-      methodCategory: (r['Method Category'] ?? 'Astronomical').trim(),
-      methodSubCategory: (r['Method Sub-Category'] ?? '').trim(),
-      criteria: (r['Criteria'] ?? '').trim(),
-      resultCategory: (r['Result Category'] ?? '').trim(),
-      resultSubCategory: (r['Result Sub Category'] ?? '').trim(),
-      result: (r['Result'] ?? '').trim(),
-      sourceText: (r['Source Text'] ?? 'Kr̥ṣiparāśara').trim(),
-      chapterSection: 'Kr̥ṣiparāśara (Astronomical Rain Rules)',
-      verse: (r['Verse'] ?? '').replace(/\r\n/g, '\n').trim(),
-      verseNumber: (r['Verse Number'] ?? '').trim(),
-      englishTranslation: '',
-      pdfPage: '',
-      extraNote: (r['Extra Note'] ?? '').trim(),
-    }));
+    .map((r, idx) => {
+      const criteria = (r['Criteria'] ?? '').trim();
+      const methodSub = (r['Method Sub-Category'] ?? '').trim();
+      const { astroScope, droppedNonAstro } = classifyAstroScope(
+        criteria,
+        methodSub,
+      );
+      return {
+        ruleId: `KP-${String(idx + 1).padStart(2, '0')}`,
+        corpus: 'Kṛṣi Parāśara',
+        astroScope,
+        droppedNonAstro,
+        methodCategory: (r['Method Category'] ?? 'Astronomical').trim(),
+        methodSubCategory: methodSub,
+        criteria,
+        resultCategory: (r['Result Category'] ?? '').trim(),
+        resultSubCategory: (r['Result Sub Category'] ?? '').trim(),
+        result: (r['Result'] ?? '').trim(),
+        sourceText: (r['Source Text'] ?? 'Kr̥ṣiparāśara').trim(),
+        chapterSection: 'Kr̥ṣiparāśara (Astronomical Rain Rules)',
+        verse: (r['Verse'] ?? '').replace(/\r\n/g, '\n').trim(),
+        verseNumber: (r['Verse Number'] ?? '').trim(),
+        englishTranslation: '',
+        pdfPage: '',
+        extraNote: (r['Extra Note'] ?? '').trim(),
+      };
+    });
 
   // 2–5. Classical astronomical corpora: Bṛhat Saṃhitā (200), Nāradīya Mayūracitra (205), Narapati Jayacaryā (56), Gārgī Saṃhitā (95)
   const bsRules = normalizeClassicalRuleRows(
@@ -510,13 +1033,22 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     'Gārgī Saṃhitā',
   );
 
+  // 6–11. Newly uploaded 6-text concatenated astronomical corpus (1,774 rules)
+  const djRules = parseDjConcatenatedCsv(djRulesText);
+
   const rules: TraditionalRule[] = [
     ...kpRules,
     ...bsRules,
     ...nmRules,
     ...njRules,
     ...gsRules,
+    ...djRules,
   ];
+
+  const pureAstroCount = rules.filter(
+    (r) => r.astroScope === 'Pure Astronomical',
+  ).length;
+  const mixedCount = rules.length - pureAstroCount;
 
   const rawNotes = parseCsvRows<Record<string, string>>(notesText);
   const editorialNotes: EditorialNote[] = rawNotes
@@ -528,13 +1060,12 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     .map((n) =>
       n.item === 'Row counts'
         ? {
-            item: 'Row counts (complete astronomical corpus)',
-            note: `Kṛṣi Parāśara (astronomical only): ${kpRules.length}; Bṛhat Saṃhitā: ${bsRules.length}; Nāradīya Mayūracitra: ${nmRules.length}; Narapati Jayacaryā: ${njRules.length}; Gārgī Saṃhitā (Pariśiṣṭa): ${gsRules.length}; Total: ${rules.length} purely astronomical rules.`,
+            item: 'Row counts (11-text astronomical corpus)',
+            note: `Total: ${rules.length} rules across 11 texts (${pureAstroCount} pure astronomical; ${mixedCount} mixed astronomical + atmospheric/omen whose non-astronomical terms are logged & dropped during falsification testing). Breakdown: KP ${kpRules.length}, BS ${bsRules.length}, NM ${nmRules.length}, NJ ${njRules.length}, GS ${gsRules.length}, Meghamālā / Meghamahodaya / Kādambinī / Rājasthānī Proverbs / Śārdūlakarṇāvadāna / ICAR-CRIDA ITK: ${djRules.length}.`,
           }
         : n,
     );
 
-  // Append explicit Kṛṣi Parāśara & Gārgī Saṃhitā provenance note if not already present
   editorialNotes.splice(2, 0, {
     item: 'Kṛṣi Parāśara',
     note: 'Filtered strictly to the 18 astronomical rain/crop prediction rules (Nakṣatra-based, Day-based, Solar Position, Planet-based). All non-astronomical rules (almanac multipliers, wind/sky/animal observations, rituals) were removed.',
@@ -542,6 +1073,10 @@ export async function loadAllDatasets(): Promise<AppDataset> {
   editorialNotes.splice(6, 0, {
     item: 'Gārgī Saṃhitā (Pariśiṣṭa)',
     note: '95 astronomical rain/crop rules extracted from the Pariśiṣṭa appendix to Nāradīya Mayūracitra (ed. S. K. Jugnu & A. Chauhan, Parimal Sanskrit Series 133, PDF pp. 163–181).',
+  });
+  editorialNotes.push({
+    item: '6-Text Expansion (dj.csv)',
+    note: '1,774 additional rules from Meghamālā (387), Meghamahodaya / Varṣaprabodha (517), Rājasthānī Kahāvatoṃ meṃ Varṣā (73), Kādambinī of Madhusūdana Ojhā (735), Śārdūlakarṇāvadāna (35), and ICAR/CRIDA ITK (27). Records combining astronomical triggers with cloud, wind, lightning, halo, or animal/plant omens are tagged "Mixed (Non-Astro Dropped)" so only the pure astronomical component enters quantitative testing.',
   });
 
   const rawPreds = parseCsvRows<Record<string, string>>(predsText);
@@ -715,9 +1250,519 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       block_boot_fdr_q: Number(r.block_boot_fdr_q),
     }));
 
+  const modelClassification: ModelClassificationRow[] = parseCsvRows<
+    Record<string, string>
+  >(modelClassText)
+    .filter((r) => r.region && r.model)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      eval_window: r.eval_window.trim() as ModelClassificationRow['eval_window'],
+      model: r.model.trim(),
+      n_samples: Number(r.n_samples),
+      accuracy: Number(r.accuracy),
+      balanced_accuracy: Number(r.balanced_accuracy),
+      macro_precision: Number(r.macro_precision),
+      macro_recall: Number(r.macro_recall),
+      macro_f1: Number(r.macro_f1),
+      prec_below: Number(r.prec_below),
+      rec_below: Number(r.rec_below),
+      f1_below: Number(r.f1_below),
+      prec_near: Number(r.prec_near),
+      rec_near: Number(r.rec_near),
+      f1_near: Number(r.f1_near),
+      prec_above: Number(r.prec_above),
+      rec_above: Number(r.rec_above),
+      f1_above: Number(r.f1_above),
+      cm_b_b: Number(r.cm_b_b),
+      cm_b_n: Number(r.cm_b_n),
+      cm_b_a: Number(r.cm_b_a),
+      cm_n_b: Number(r.cm_n_b),
+      cm_n_n: Number(r.cm_n_n),
+      cm_n_a: Number(r.cm_n_a),
+      cm_a_b: Number(r.cm_a_b),
+      cm_a_n: Number(r.cm_a_n),
+      cm_a_a: Number(r.cm_a_a),
+    }));
+
+  const ruleClassification: RuleClassificationRow[] = parseCsvRows<
+    Record<string, string>
+  >(ruleClassText)
+    .filter((r) => r.region && r.rule_id)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      rule_id: r.rule_id.trim(),
+      indicator: (r.indicator ?? '').trim(),
+      source: (r.source ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      target_definition: (r.target_definition ?? '').trim(),
+      tp: Number(r.tp),
+      fp: Number(r.fp),
+      fn: Number(r.fn),
+      tn: Number(r.tn),
+      accuracy: Number(r.accuracy),
+      precision: Number(r.precision),
+      recall: Number(r.recall),
+      f1_score: Number(r.f1_score),
+      balanced_accuracy: Number(r.balanced_accuracy),
+    }));
+
+  const statisticalAssociations: StatisticalAssociationRow[] = parseCsvRows<
+    Record<string, string>
+  >(statAssocText)
+    .filter((r) => r.region && r.indicator_key)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      target_var: r.target_var.trim() as StatisticalAssociationRow['target_var'],
+      rule_id: (r.rule_id ?? '').trim(),
+      indicator_key: r.indicator_key.trim(),
+      indicator_label: (r.indicator_label ?? '').trim(),
+      source: (r.source ?? '').trim(),
+      n_years: Number(r.n_years),
+      pearson_r: Number(r.pearson_r),
+      pearson_p: Number(r.pearson_p),
+      pearson_q: Number(r.pearson_q),
+      spearman_rho: Number(r.spearman_rho),
+      spearman_p: Number(r.spearman_p),
+      spearman_q: Number(r.spearman_q),
+      chi2_stat: Number(r.chi2_stat),
+      chi2_df: Number(r.chi2_df),
+      chi2_p: Number(r.chi2_p),
+      chi2_q: Number(r.chi2_q),
+      cramers_v: Number(r.cramers_v),
+    }));
+
+  const laggedCorrelations: LaggedCorrelationRow[] = parseCsvRows<
+    Record<string, string>
+  >(laggedCorrText)
+    .filter((r) => r.region && r.indicator_key)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      rule_id: (r.rule_id ?? '').trim(),
+      indicator_key: r.indicator_key.trim(),
+      indicator_label: (r.indicator_label ?? '').trim(),
+      lag_years: Number(r.lag_years),
+      n_pairs: Number(r.n_pairs),
+      pearson_r: Number(r.pearson_r),
+      pearson_p: Number(r.pearson_p),
+      spearman_rho: Number(r.spearman_rho),
+      spearman_p: Number(r.spearman_p),
+      ci_95_bound: Number(r.ci_95_bound),
+    }));
+
+  const jyotisaRuleReport: JyotisaRuleReportRow[] = parseCsvRows<
+    Record<string, string>
+  >(jyotisaRuleText)
+    .filter((r) => (r.rule_id ?? '').trim().length > 0)
+    .map((r) => ({
+      rule_id: r.rule_id.trim(),
+      source_text: (r.source_text ?? '').trim(),
+      verse_ref: (r.verse_ref ?? '').trim(),
+      epoch_range: (r.epoch_range ?? '').trim(),
+      epoch_start: Number(r.epoch_start),
+      epoch_mid: Number(r.epoch_mid),
+      epoch_end: Number(r.epoch_end),
+      epoch_provenance: (r.epoch_provenance ?? '').trim(),
+      formalised_condition: (r.formalised_condition ?? '').trim(),
+      predicted_outcome: (r.predicted_outcome ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      ambiguity_flag: (r.ambiguity_flag ?? '').trim(),
+      ambiguity_notes: (r.ambiguity_notes ?? '').trim(),
+      dropped_non_astro: (r.dropped_non_astro ?? '').trim(),
+      drift_deg_start: Number(r.drift_deg_start),
+      drift_deg_mid: Number(r.drift_deg_mid),
+      drift_deg_end: Number(r.drift_deg_end),
+      drift_days_mid: Number(r.drift_days_mid),
+      best_ayanamsa_cal: (r.best_ayanamsa_cal ?? '').trim(),
+      best_window_cal: Number(r.best_window_cal),
+      cal_n: Number(r.cal_n),
+      cal_a: Number(r.cal_a),
+      cal_b: Number(r.cal_b),
+      cal_c: Number(r.cal_c),
+      cal_d: Number(r.cal_d),
+      cal_hss: Number(r.cal_hss),
+      cal_pss: Number(r.cal_pss),
+      cal_ets: Number(r.cal_ets),
+      cal_acc: Number(r.cal_acc),
+      ho_n: Number(r.ho_n),
+      ho_a: Number(r.ho_a),
+      ho_b: Number(r.ho_b),
+      ho_c: Number(r.ho_c),
+      ho_d: Number(r.ho_d),
+      ho_H: Number(r.ho_H),
+      ho_FAR: Number(r.ho_FAR),
+      ho_F: Number(r.ho_F),
+      ho_acc: Number(r.ho_acc),
+      ho_hss: Number(r.ho_hss),
+      ho_pss: Number(r.ho_pss),
+      ho_ets: Number(r.ho_ets),
+      ho_brier: Number(r.ho_brier),
+      ho_brier_clim: Number(r.ho_brier_clim),
+      ho_bss: Number(r.ho_bss),
+      ho_roc_auc: Number(r.ho_roc_auc),
+      ho_pearson_r: Number(r.ho_pearson_r),
+      ho_spearman_rho: Number(r.ho_spearman_rho),
+      ho_mae_pct: Number(r.ho_mae_pct),
+      ho_rmse_pct: Number(r.ho_rmse_pct),
+      ho_msess: Number(r.ho_msess),
+      skill_gap_hss: Number(r.skill_gap_hss),
+      block_L: Number(r.block_L),
+      boot_hss_ci_low: Number(r.boot_hss_ci_low),
+      boot_hss_ci_high: Number(r.boot_hss_ci_high),
+      perm_p_hss: Number(r.perm_p_hss),
+      lag1_r1: Number(r.lag1_r1),
+      n_eff: Number(r.n_eff),
+      fdr_m_total: Number(r.fdr_m_total),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      verdict: (r.verdict ?? 'not supported').trim() as JyotisaRuleReportRow['verdict'],
+    }));
+
+  const jyotisaSensitivity: JyotisaSensitivityRow[] = parseCsvRows<
+    Record<string, string>
+  >(jyotisaSensText)
+    .filter((r) => (r.rule_id ?? '').trim().length > 0)
+    .map((r) => ({
+      rule_id: r.rule_id.trim(),
+      ayanamsa: (r.ayanamsa ?? '').trim(),
+      window_yrs: Number(r.window_yrs),
+      epoch_point: (r.epoch_point ?? 'midpoint').trim() as JyotisaSensitivityRow['epoch_point'],
+      epoch_year: Number(r.epoch_year),
+      cal_hss: Number(r.cal_hss),
+      cal_pss: Number(r.cal_pss),
+      ho_hss: Number(r.ho_hss),
+      ho_pss: Number(r.ho_pss),
+      ho_bss: Number(r.ho_bss),
+      ho_roc_auc: Number(r.ho_roc_auc),
+      ho_pearson_r: Number(r.ho_pearson_r),
+      ho_spearman_rho: Number(r.ho_spearman_rho),
+      ho_a: Number(r.ho_a),
+      ho_b: Number(r.ho_b),
+      ho_c: Number(r.ho_c),
+      ho_d: Number(r.ho_d),
+    }));
+
+  const jyotisaPrecession: JyotisaPrecessionRow[] = parseCsvRows<
+    Record<string, string>
+  >(jyotisaPrecText)
+    .filter((r) => r.year)
+    .map((r) => ({
+      year: Number(r.year),
+      label: (r.label ?? '').trim(),
+      delta_lambda_from_j2000_deg: Number(r.delta_lambda_from_j2000_deg),
+      seasonal_shift_days_from_j2000: Number(r.seasonal_shift_days_from_j2000),
+      ayanamsa_lahiri_deg: Number(r.ayanamsa_lahiri_deg),
+      ayanamsa_raman_deg: Number(r.ayanamsa_raman_deg),
+      ayanamsa_kp_deg: Number(r.ayanamsa_kp_deg),
+      ayanamsa_tropical_deg: Number(r.ayanamsa_tropical_deg),
+      drift_500ce_to_year_deg: Number(r.drift_500ce_to_year_deg),
+      drift_500ce_to_year_days: Number(r.drift_500ce_to_year_days),
+    }));
+
+  const jyotisaMulticatHss: JyotisaMulticatHssRow[] = parseCsvRows<
+    Record<string, string>
+  >(jyotisaMultiText)
+    .filter((r) => r.region && r.model)
+    .map((r) => ({
+      region: r.region.trim() as RegionName,
+      eval_period: (r.eval_period ?? '').trim(),
+      model: r.model.trim(),
+      n_years: Number(r.n_years),
+      generalised_hss: Number(r.generalised_hss),
+      accuracy: Number(r.accuracy),
+      balanced_accuracy: Number(r.balanced_accuracy),
+      brier_drought: Number(r.brier_drought),
+      bss_drought: Number(r.bss_drought),
+      roc_auc_drought: Number(r.roc_auc_drought),
+      mae_mm: Number(r.mae_mm),
+      rmse_mm: Number(r.rmse_mm),
+      msess: Number(r.msess),
+    }));
+
+  const optNum = (v?: string): number | null => {
+    const s = (v ?? '').trim();
+    if (!s) return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  };
+
+  // Parse IITM Extended 1813–2006 (8 regions) with calibration-era (<=1940) mean per region
+  const rawIitmExt = parseCsvRows<Record<string, string>>(iitmExtText).filter(
+    (r) => r.region_code && r.year && r.JJAS,
+  );
+  const extCalSums = new Map<string, { sum: number; count: number }>();
+  for (const r of rawIitmExt) {
+    const yr = Number(r.year);
+    const code = r.region_code.trim();
+    if (yr <= 1940) {
+      const cur = extCalSums.get(code) ?? { sum: 0, count: 0 };
+      cur.sum += Number(r.JJAS);
+      cur.count += 1;
+      extCalSums.set(code, cur);
+    }
+  }
+  const iitmExtended: IitmExtendedRecord[] = rawIitmExt
+    .map((r) => {
+      const code = r.region_code.trim();
+      const jjas = Number(r.JJAS);
+      const refEntry = extCalSums.get(code);
+      const reference_mm =
+        refEntry && refEntry.count > 0 ? refEntry.sum / refEntry.count : jjas;
+      const anomaly_pct =
+        reference_mm > 0 ? (jjas / reference_mm - 1) * 100 : 0;
+      return {
+        region_code: code,
+        region: (r.region ?? code).trim(),
+        year: Number(r.year),
+        JAN: optNum(r.JAN),
+        FEB: optNum(r.FEB),
+        MAR: optNum(r.MAR),
+        APR: optNum(r.APR),
+        MAY: optNum(r.MAY),
+        JUN: optNum(r.JUN),
+        JUL: optNum(r.JUL),
+        AUG: optNum(r.AUG),
+        SEP: optNum(r.SEP),
+        OCT: optNum(r.OCT),
+        NOV: optNum(r.NOV),
+        DEC: optNum(r.DEC),
+        JF: optNum(r.JF),
+        MAM: optNum(r.MAM),
+        JJAS: jjas,
+        OND: optNum(r.OND),
+        ANN: optNum(r.ANN),
+        reference_mm,
+        anomaly_pct,
+        rainfall_class: riskLabel(anomaly_pct),
+      };
+    })
+    .sort((a, b) =>
+      a.region_code === b.region_code
+        ? a.year - b.year
+        : a.region_code.localeCompare(b.region_code),
+    );
+
+  const iitmStations: IitmStationRecord[] = parseCsvRows<Record<string, string>>(
+    iitmStnText,
+  )
+    .filter((r) => (r.district ?? '').trim().length > 0)
+    .map((r) => ({
+      district: r.district.trim(),
+      subdivision: (r.subdivision ?? '').trim(),
+      wmo_no: (r.wmo_no ?? '').trim(),
+      lat_deg: Number(r.lat_deg),
+      lon_deg: Number(r.lon_deg),
+      alt_m: optNum(r.alt_m),
+    }));
+
+  const jyotisaExtendedReport: JyotisaExtendedRuleReportRow[] = parseCsvRows<
+    Record<string, string>
+  >(jyotisaExtRepText)
+    .filter((r) => (r.region_code ?? '').trim().length > 0 && r.rule_id)
+    .map((r) => ({
+      region_code: r.region_code.trim(),
+      region_name: (r.region_name ?? r.region_code).trim(),
+      span_label: (r.span_label ?? '').trim(),
+      cal_mean_mm: Number(r.cal_mean_mm),
+      rule_id: r.rule_id.trim(),
+      source_text: (r.source_text ?? '').trim(),
+      verse_ref: (r.verse_ref ?? '').trim(),
+      epoch_range: (r.epoch_range ?? '').trim(),
+      epoch_start: Number(r.epoch_start),
+      epoch_mid: Number(r.epoch_mid),
+      epoch_end: Number(r.epoch_end),
+      epoch_provenance: (r.epoch_provenance ?? '').trim(),
+      formalised_condition: (r.formalised_condition ?? '').trim(),
+      predicted_outcome: (r.predicted_outcome ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      ambiguity_flag: (r.ambiguity_flag ?? '').trim(),
+      ambiguity_notes: (r.ambiguity_notes ?? '').trim(),
+      dropped_non_astro: (r.dropped_non_astro ?? '').trim(),
+      drift_deg_start: Number(r.drift_deg_start),
+      drift_deg_mid: Number(r.drift_deg_mid),
+      drift_deg_end: Number(r.drift_deg_end),
+      drift_days_mid: Number(r.drift_days_mid),
+      best_ayanamsa_cal: (r.best_ayanamsa_cal ?? '').trim(),
+      best_window_cal: Number(r.best_window_cal),
+      cal_n: Number(r.cal_n),
+      cal_a: Number(r.cal_a),
+      cal_b: Number(r.cal_b),
+      cal_c: Number(r.cal_c),
+      cal_d: Number(r.cal_d),
+      cal_hss: Number(r.cal_hss),
+      cal_pss: Number(r.cal_pss),
+      cal_ets: Number(r.cal_ets),
+      cal_acc: Number(r.cal_acc),
+      ho_n: Number(r.ho_n),
+      ho_a: Number(r.ho_a),
+      ho_b: Number(r.ho_b),
+      ho_c: Number(r.ho_c),
+      ho_d: Number(r.ho_d),
+      ho_H: Number(r.ho_H),
+      ho_FAR: Number(r.ho_FAR),
+      ho_F: Number(r.ho_F),
+      ho_acc: Number(r.ho_acc),
+      ho_hss: Number(r.ho_hss),
+      ho_pss: Number(r.ho_pss),
+      ho_ets: Number(r.ho_ets),
+      ho_brier: Number(r.ho_brier),
+      ho_brier_clim: Number(r.ho_brier_clim),
+      ho_bss: Number(r.ho_bss),
+      ho_roc_auc: Number(r.ho_roc_auc),
+      ho_pearson_r: Number(r.ho_pearson_r),
+      ho_spearman_rho: Number(r.ho_spearman_rho),
+      ho_mae_pct: Number(r.ho_mae_pct),
+      ho_rmse_pct: Number(r.ho_rmse_pct),
+      ho_msess: Number(r.ho_msess),
+      skill_gap_hss: Number(r.skill_gap_hss),
+      block_L: Number(r.block_L),
+      boot_hss_ci_low: Number(r.boot_hss_ci_low),
+      boot_hss_ci_high: Number(r.boot_hss_ci_high),
+      perm_p_hss: Number(r.perm_p_hss),
+      lag1_r1: Number(r.lag1_r1),
+      n_eff: Number(r.n_eff),
+      fdr_m_total: Number(r.fdr_m_total),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      fdr_m_global: Number(r.fdr_m_global),
+      bh_fdr_q_global: Number(r.bh_fdr_q_global),
+      verdict: (r.verdict ?? 'not supported').trim() as JyotisaRuleReportRow['verdict'],
+    }));
+
+  const jyotisaExtendedSensitivity: JyotisaExtendedSensitivityRow[] =
+    parseCsvRows<Record<string, string>>(jyotisaExtSensText)
+      .filter((r) => (r.region_code ?? '').trim().length > 0 && r.rule_id)
+      .map((r) => ({
+        region_code: r.region_code.trim(),
+        rule_id: r.rule_id.trim(),
+        ayanamsa: (r.ayanamsa ?? '').trim(),
+        window_yrs: Number(r.window_yrs),
+        epoch_point: (r.epoch_point ?? 'midpoint').trim() as JyotisaSensitivityRow['epoch_point'],
+        epoch_year: Number(r.epoch_year),
+        cal_hss: Number(r.cal_hss),
+        cal_pss: Number(r.cal_pss),
+        ho_hss: Number(r.ho_hss),
+        ho_pss: Number(r.ho_pss),
+        ho_bss: Number(r.ho_bss),
+        ho_roc_auc: Number(r.ho_roc_auc),
+        ho_pearson_r: Number(r.ho_pearson_r),
+        ho_spearman_rho: Number(r.ho_spearman_rho),
+        ho_a: Number(r.ho_a),
+        ho_b: Number(r.ho_b),
+        ho_c: Number(r.ho_c),
+        ho_d: Number(r.ho_d),
+      }));
+
+  const indoreStationAudit: IndoreStationAuditRow[] = parseCsvRows<
+    Record<string, string>
+  >(indoreAuditText)
+    .filter((r) => (r.station ?? '').trim().length > 0)
+    .map((r) => ({
+      station: r.station.trim(),
+      station_id: (r.station_id ?? '').trim(),
+      lat_deg: Number(r.lat_deg),
+      lon_deg: Number(r.lon_deg),
+      status: (r.status ?? '').trim(),
+      start_date: (r.start_date ?? '—').trim(),
+      end_date: (r.end_date ?? '—').trim(),
+      n_days: Number(r.n_days),
+      full_jjas_years: Number(r.full_jjas_years),
+      mean_jjas_mm: optNum(r.mean_jjas_mm),
+      rainy_days_ge2_5mm: Number(r.rainy_days_ge2_5mm),
+      heavy_days_ge64_5mm: Number(r.heavy_days_ge64_5mm),
+      peak_day_mm: optNum(r.peak_day_mm),
+      peak_day_date: (r.peak_day_date ?? '—').trim(),
+    }));
+
+  const indoreAnnualSummary: IndoreAnnualSummaryRow[] = parseCsvRows<
+    Record<string, string>
+  >(indoreAnnualText)
+    .filter((r) => r.year)
+    .map((r) => ({
+      year: Number(r.year),
+      coverage: (r.coverage ?? '').trim(),
+      active_stations_max: Number(r.active_stations_max),
+      mam_mm: Number(r.mam_mm),
+      jjas_mm: optNum(r.jjas_mm),
+      annual_mm: optNum(r.annual_mm),
+      jjas_rainy_days: optNum(r.jjas_rainy_days),
+      jjas_heavy_days: optNum(r.jjas_heavy_days),
+      local_indore_onset_date: (r.local_indore_onset_date ?? '—').trim(),
+      local_indore_onset_doy: optNum(r.local_indore_onset_doy),
+      peak_jjas_day_mm: optNum(r.peak_jjas_day_mm),
+      peak_jjas_day_date: (r.peak_jjas_day_date ?? '—').trim(),
+    }));
+
+  const indoreDailyComposite: IndoreDailyCompositeRow[] = parseCsvRows<
+    Record<string, string>
+  >(indoreCompText)
+    .filter((r) => (r.date ?? '').trim().length > 0)
+    .map((r) => ({
+      date: r.date.trim(),
+      year: Number(r.year),
+      month: Number(r.month),
+      day: Number(r.day),
+      doy: Number(r.doy),
+      n_stations: Number(r.n_stations),
+      district_mean_mm: Number(r.district_mean_mm),
+      district_max_mm: Number(r.district_max_mm),
+      rainy_day: Number(r.rainy_day),
+      sun_naks_idx: Number(r.sun_naks_idx),
+      sun_naks: (r.sun_naks ?? '').trim(),
+      moon_naks_idx: Number(r.moon_naks_idx),
+      moon_naks: (r.moon_naks ?? '').trim(),
+      tithi: Number(r.tithi),
+      paksa: (r.paksa ?? '').trim(),
+      weekday: Number(r.weekday),
+    }));
+
+  const indoreDailyAstroTests: IndoreDailyAstroTestRow[] = parseCsvRows<
+    Record<string, string>
+  >(indoreTestsText)
+    .filter((r) => (r.test_id ?? '').trim().length > 0)
+    .map((r) => ({
+      test_id: r.test_id.trim(),
+      hypothesis: (r.hypothesis ?? '').trim(),
+      source_basis: (r.source_basis ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      n_days_total: Number(r.n_days_total),
+      n_active_days: Number(r.n_active_days),
+      n_inactive_days: Number(r.n_inactive_days),
+      mean_active_mm: Number(r.mean_active_mm),
+      mean_inactive_mm: Number(r.mean_inactive_mm),
+      diff_mm: Number(r.diff_mm),
+      rainy_rate_active_pct: Number(r.rainy_rate_active_pct),
+      rainy_rate_inactive_pct: Number(r.rainy_rate_inactive_pct),
+      block_L_days: Number(r.block_L_days),
+      boot_ci_low_mm: Number(r.boot_ci_low_mm),
+      boot_ci_high_mm: Number(r.boot_ci_high_mm),
+      circular_shift_p: Number(r.circular_shift_p),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      verdict: (r.verdict ?? 'not supported').trim() as IndoreDailyAstroTestRow['verdict'],
+    }));
+
+  const indoreSolarNaksatras: IndoreSolarNaksatraRow[] = parseCsvRows<
+    Record<string, string>
+  >(indoreSolarText)
+    .filter((r) => (r.solar_naksatra ?? '').trim().length > 0)
+    .map((r) => ({
+      naks_idx: Number(r.naks_idx),
+      solar_naksatra: r.solar_naksatra.trim(),
+      approx_calendar_span: (r.approx_calendar_span ?? '').trim(),
+      n_days: Number(r.n_days),
+      mean_daily_mm: Number(r.mean_daily_mm),
+      mean_per_season_mm: Number(r.mean_per_season_mm),
+      rainy_day_pct: Number(r.rainy_day_pct),
+      peak_day_mm: Number(r.peak_day_mm),
+    }));
+
   return {
     rainfall,
     wholeIndiaArchive,
+    iitmExtended,
+    iitmStations,
+    indoreStationAudit,
+    indoreAnnualSummary,
+    indoreDailyComposite,
+    indoreDailyAstroTests,
+    indoreSolarNaksatras,
     rules,
     editorialNotes,
     predictions,
@@ -728,5 +1773,15 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     holdout8020,
     residualsAcf,
     blockBootstrapRules,
+    modelClassification,
+    ruleClassification,
+    statisticalAssociations,
+    laggedCorrelations,
+    jyotisaRuleReport,
+    jyotisaSensitivity,
+    jyotisaPrecession,
+    jyotisaMulticatHss,
+    jyotisaExtendedReport,
+    jyotisaExtendedSensitivity,
   };
 }

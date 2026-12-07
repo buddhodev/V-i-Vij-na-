@@ -11,10 +11,18 @@ export function MethodologyPage({
   lang,
   archiveCount,
   ruleCount,
+  extendedCount = 1414,
+  stationCount = 306,
+  indoreCompositeDays = 1978,
+  indoreActiveStations = 7,
 }: {
   lang: Language;
   archiveCount: number;
   ruleCount: number;
+  extendedCount?: number;
+  stationCount?: number;
+  indoreCompositeDays?: number;
+  indoreActiveStations?: number;
 }) {
   const steps = [
     {
@@ -24,10 +32,10 @@ export function MethodologyPage({
       evaluated: true,
       description:
         lang === 'hi'
-          ? '1871–2016 की समरूप क्षेत्रीय मासिक वर्षा श्रृंखला; अखिल भारत सहित छह परस्पर समाहित श्रृंखलाएँ।'
+          ? `IITM की 1813–2006 (8 क्षेत्रीय दीर्घकालीन श्रृंखलाएँ, ${extendedCount.toLocaleString()} क्षेत्र-वर्ष), 1871–2016 की समरूप श्रृंखला (${stationCount} केंद्र), तथा IMD NDCQ-2026-08-096 इंदौर जिला दैनिक वर्षा श्रृंखला (${indoreActiveStations} सक्रिय केंद्र, ${indoreCompositeDays.toLocaleString()} दिन, 2020–2025)।`
           : lang === 'sa'
-            ? '1871–2016 समरूप-क्षेत्रीय-मासिक-वृष्टिश्रृङ्खला; अखिलभारतं सहित्य षट् परस्परव्याप्त-श्रृङ्खलाः।'
-            : 'Homogeneous regional monthly series, 1871–2016. Six aggregate series, including overlapping All India.',
+            ? `IITM 1813–2006 (${extendedCount.toLocaleString()} क्षेत्र-वर्षाणि), 1871–2016 समरूप-वृष्टिश्रृङ्खला (${stationCount} केन्द्राणि), तथा IMD NDCQ-2026-08-096 इन्दौर-दैनिकवृष्टिः (${indoreActiveStations} केन्द्राणि, ${indoreCompositeDays.toLocaleString()} दिनानि, 2020–2025)।`
+            : `IITM Longest Instrumental Series (1813–2006 across 8 macro-regions; ${extendedCount.toLocaleString()} valid region-years), 306-station IITM Homogeneous Monthly Series (1871–2016), and official IMD NDCQ-2026-08-096 Indore District Daily Station Rainfall (${indoreActiveStations}/8 active stations; 1 empty file MANPUR(TAPPA) logged; ${indoreCompositeDays.toLocaleString()} daily composite rows, 2020–2025).`,
     },
     {
       step: 2,
@@ -77,10 +85,61 @@ export function MethodologyPage({
       evaluated: true,
       description:
         lang === 'hi'
-          ? 'पाँच शास्त्रीय ग्रंथों (574 खगोलीय नियम) से 16 प्री-31-मई निरयण संकेतक निकाले गए और 5,000-पुनरावृत्ति सर्कुलर ब्लॉक बूटस्ट्रैपिंग (L=5 वर्ष), 10,000-क्रमचय परीक्षण (BH-FDR), तथा 30-सीड रैंडम कंट्रोल के साथ जाँचे गए। ENSO/IOD जलवायु सूचकांक अभी उपलब्ध नहीं हैं।'
+          ? '11 ग्रंथों (2,348 नियम; गैर-खगोलीय संकेत बाहर) से 20 प्री-31-मई शुद्ध खगोलीय नियम IITM 1813–2006 की 8 क्षेत्रीय श्रृंखलाओं (160 लॉक परीक्षण) व 1871–2016 पर जाँचे गए, तथा 7 दैनिक चंद्र/नक्षत्र/तिथि/वार नियम IMD इंदौर के 610 JJAS दिनों (2020–2024) पर 7-दिवसीय सर्कुलर ब्लॉक बूटस्ट्रैप व सर्कुलर-शिफ्ट (10,000 आवृत्तियाँ) से परीक्षित हुए।'
           : lang === 'sa'
-            ? 'पञ्चभ्यः शास्त्रीयग्रन्थेभ्यः (574 खगोलनियमाः) १६ पूर्व-३१-मई निरयण-संकेतकाः ५,०००-आवृत्ति वर्तुल-ब्लॉक-बूट्स्ट्रैपिङ्ग् (L=5 वर्ष), १०,०००-क्रमचयपरीक्षणं (BH-FDR), तथा ३०-बीज-यादृच्छिकनियन्त्रणेन सह परीक्षिताः। ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।'
-            : '16 strictly pre-31-May sidereal astronomical indicators (Lahiri ayanamsha) from all 5 classical Sanskrit texts (574 rules) evaluated in Astro-Only, Ridge+Astro, and RF+Astro hybrids against a matched random-feature control, plus 5,000-rep circular block bootstrapping (L = 5 yr contiguous blocks) and 10,000-shuffle permutation tests (BH-FDR). Independent ENSO/IOD climate indices are still pending.',
+            ? 'एकादशभ्यः ग्रन्थेभ्यः (2,348 नियमाः) २० पूर्व-३१-मई शुद्धखगोलनियमाः IITM 1813–2006 अष्टक्षेत्रेषु (160 परीक्षणानि) तथा ७ दैनिक-चन्द्रनक्षत्रतिथिवार-नियमाः IMD इन्दौर-६१० JJAS दिनेषु (2020–2024) सप्तदिवसीय-सर्कुलर्-ब्लॉक-बूट्स्ट्रैपिङ्ग् द्वारा परीक्षिताः।'
+            : '20 strictly pre-31-May pure astronomical rules across 11 corpora (2,348 catalogued rules; non-astro terms strictly excluded/logged) evaluated on all 8 IITM 1813–2006 regions (160 locked tests, m_global = 2,560) and Homogeneous All-India (1871–2016), plus 7 daily lunar nakṣatra, pakṣa, parvan, and weekday rules tested on 610 IMD Indore JJAS days (2020–2024) via 7-day circular block bootstrap (10,000 reps), 10,000 circular-shift null permutations, and BH-FDR.',
+    },
+    {
+      step: 6,
+      name:
+        lang === 'hi'
+          ? 'भाग A · वर्गीकरण प्रदर्शन और कन्फ्यूज़न मैट्रिक्स'
+          : lang === 'sa'
+            ? 'भागः A · वर्गीकरण-दक्षता संभ्रम-सारणी च'
+            : 'Part A · Classification Performance & Confusion Matrices',
+      status: t(lang, 'ready'),
+      evaluated: true,
+      description:
+        lang === 'hi'
+          ? 'प्रत्येक मॉडल (1996–2016 होल्डआउट व 1966–2016 विस्तारित CV) और 16 व्यक्तिगत पारंपरिक नियमों के लिए सटीकता, प्रिसिज़न, रिकॉल, F1-स्कोर, संतुलित सटीकता (असंतुलित श्रेणियों के लिए), तथा 3×3 कन्फ्यूज़न मैट्रिक्स की गणना। आधिकारिक IMD परिचालन पूर्वानुमान डेटा उपलब्ध होने पर उसी प्रारूप में तुलना संभव है।'
+          : lang === 'sa'
+            ? 'प्रत्येक-प्रतिरूपस्य (1996–2016 होल्डआउट् तथा 1966–2016 विस्तारित-CV) १६ व्यक्तिगत-नियमानां च कृते यथार्थता, प्रिसिज़न्, रिकॉल्, F1, सन्तुलित-यथार्थता, तथा 3×3 संभ्रम-सारणी गणिता। आधिकारिक-IMD पूर्वानुमानदत्तांशः प्राप्ते सति अस्मिन् एव प्रारूपे तुलना शक्या।'
+            : 'Overall Accuracy, Macro & Per-Class Precision, Recall, F1-score, Balanced Accuracy (accounting for ~60% Near-normal class imbalance), and full 3×3 Confusion Matrices across Below/Near/Above normal (±10%) for all models (Holdout & 51-yr Expanding CV) plus binary directional metrics (TP/FP/FN/TN) for all 16 traditional rules. Schema is ready for official IMD operational forecasts once supplied.',
+    },
+    {
+      step: 7,
+      name:
+        lang === 'hi'
+          ? 'भाग B · सांख्यिकीय संबंध (रैखिक, एकदिष्ट, श्रेणीबद्ध और लैग्ड)'
+          : lang === 'sa'
+            ? 'भागः B · सांख्यिकीय-सम्बन्धः (रैखिकः, एकदिष्टः, वर्गीयः, कालविलम्बश्च)'
+            : 'Part B · Statistical Association (Pearson, Spearman, Chi-Square & Lagged)',
+      status: t(lang, 'ready'),
+      evaluated: true,
+      description:
+        lang === 'hi'
+          ? '1871–2016 (n = 146 वर्ष) के लिए 16 खगोलीय संकेतकों और देखे गए JJAS/MAM/ANN वर्षा के बीच पियर्सन r (रैखिक), स्पीयरमैन ρ (एकदिष्ट), काई-स्क्वायर χ² व क्रैमर V (श्रेणीबद्ध), BH-FDR सुधार, तथा k = −2 से +2 वर्ष के लैग्ड सहसंबंध।'
+          : lang === 'sa'
+            ? '1871–2016 (n = 146 वर्षाणि) मध्ये १६ खगोलसंकेतकानां दृष्ट-JJAS/MAM/ANN वृष्ट्या सह पियर्सन् r, स्पीयरमैन् ρ, काई-वर्गः χ² तथा क्रैमर् V, BH-FDR संशोधनम्, तथा k = −2 तः +2 वर्षपर्यन्तं कालविलम्ब-सहसम्बन्धः।'
+            : 'Across 146 historical seasons (1871–2016) and all 6 regions against Monsoon (JJAS), Pre-Monsoon (MAM), and Annual (ANN) rainfall: Pearson r (linear, exact t-test p), Spearman ρ (monotonic rank correlation with tie correction), Chi-square χ² independence & Cramér’s V effect size against 3-class categories, Benjamini–Hochberg FDR q-values, and lagged cross-correlations at k = −2, −1, 0, +1, +2 years.',
+    },
+    {
+      step: 8,
+      name:
+        lang === 'hi'
+          ? 'भविष्य के पारंपरिक ज्ञान अपडेट के लिए स्वचालित पुन: विश्लेषण'
+          : lang === 'sa'
+            ? 'भविष्यत्-पारम्परिकज्ञान-संशोधनाय स्वचालित-पुनर्विश्लेषणम्'
+            : 'Automated Re-Analysis Protocol for Future TK Updates',
+      status: t(lang, 'ready'),
+      evaluated: true,
+      description:
+        lang === 'hi'
+          ? 'भविष्य में किसी भी नए या संशोधित पारंपरिक ज्ञान नियम/संकेतक को सीधे "परिणाम" टैब में CSV अपलोड करके उसी भाग A और भाग B परीक्षण से गुज़ारा जा सकता है, या संपूर्ण 5-विधि व एब्लेशन पाइपलाइन को पुनः चलाने के लिए `npm run analyze:tk` निष्पादित किया जा सकता है।'
+          : lang === 'sa'
+            ? 'भविष्यति कस्यचित् नवीनस्य पारम्परिकज्ञान-संकेतकस्य परीक्षणार्थं "परिणामाः" पटले CSV-सञ्चिकाम् आरोप्य सद्यः एव भाग-A-B परिणामाः अद्यतनीकर्तुं शक्यन्ते, अथवा सम्पूर्ण-पाइपलाइन्-पुनर्निष्पादनाय `npm run analyze:tk` प्रयोक्तव्यम्।'
+            : 'Every future Traditional Knowledge (TK) update is guaranteed to pass through the exact same statistical pipeline: either upload a `year` + indicator CSV directly in the Results tab for instant live Part A/Part B re-analysis, or run `npm run analyze:tk` to regenerate all ablation, 5-method time-series validation, confusion matrix, and association CSVs automatically.',
     },
   ];
 
@@ -111,9 +170,9 @@ export function MethodologyPage({
       'खगोल-एब्लेशन-प्रतिरूपाः अधुना १६ पूर्व-३१-मई निरयणलक्षणानि ३०-बीज-यादृच्छिकनियन्त्रणेन सह परीक्षन्ते, यत्र जलवायुमाध्यात् सामान्यलाभः न दृष्टः; ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।',
     ],
     [
-      'The 574 astronomical rules are sourced from the five supplied classical text catalogues (Kṛṣi Parāśara astronomical subset, Bṛhat Saṃhitā, Nāradīya Mayūracitra, Narapati Jayacaryā, Gārgī Saṃhitā); 0 of 16 statistically audited pre-31-May rules passed BH-FDR significance.',
-      '574 खगोलीय नियम प्रदत्त पाँच शास्त्रीय ग्रंथ सूचियों (कृषि पराशर खगोलीय भाग, बृहत् संहिता, नारदीय मयूरचित्र, नरपति जयचर्या, गार्गी संहिता) से लिए गए हैं; सांख्यिकीय रूप से जाँचे गए 16 में से 0 नियम BH-FDR सार्थकता में उत्तीर्ण हुए।',
-      '574 खगोलनियमाः पञ्चभ्यः प्रदत्त-शास्त्रीयसूचीभ्यः (कृषिपराशरः, बृहत्संहिता, नारदीयमयूरचित्रम्, नरपतिजयचर्या, गार्गीसंहिता) गृहीताः; परीक्षितेषु १६ नियमेषु ० BH-FDR सार्थकतां प्राप्तवान्।',
+      'The 2,348 astronomical rules span 11 uploaded corpora. Across 160 locked rule-region tests on all 8 IITM 1813–2006 regions (m_global = 2,560), 20 tests on Homogeneous All-India 1871–2016 (m = 320), and 7 daily lunar/nakṣatra/tithi/weekday tests on IMD Indore District (610 JJAS days, 2020–2024), 0 rules survive BH-FDR. Paleoclimate proxy series & official Kerala onset dates remain UNVERIFIED until uploaded (Indore gauge onset is a local Malwa proxy only; MANPUR(TAPPA) uploaded file contained 0 records).',
+      '2,348 खगोलीय नियम 11 ग्रंथों से हैं। 8 IITM 1813–2006 क्षेत्रों (160 परीक्षण), 1871–2016 अखिल-भारत (20 परीक्षण) और IMD इंदौर के 610 दैनिक JJAS दिनों (7 परीक्षण) में 0 नियम BH-FDR में उत्तीर्ण हुए। पुराजलवायु प्रॉक्सी और केरल मानसून आगमन तिथियाँ अभी UNVERIFIED हैं।',
+      '2,348 खगोलनियमाः एकादशभ्यः ग्रन्थेभ्यः गृहीताः। IITM 1813–2006 (160 परीक्षणानि), 1871–2016 तथा IMD इन्दौर-६१० JJAS दिनेषु (7 परीक्षणानि) ० नियमः BH-FDR प्राप्तवान्। पुराजलवायु-श्रृङ्खला केरल-आगमनतिथयश्च अद्यापि UNVERIFIED सन्ति।',
     ],
     [
       'Map marker positions are schematic; the India map uses a complete schematic reference outline (including Jammu & Kashmir and Ladakh).',
@@ -178,20 +237,112 @@ export function MethodologyPage({
         </div>
       </section>
 
+      {/* Statistical & Validation Formula Reference Matrix */}
+      <section className="mb-7">
+        <SectionHeading
+          title="Evaluation & Statistical Formula Reference"
+          subtitle="Exact mathematical definitions implemented in the Results and AI Model Lab suites"
+        />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4 space-y-2">
+            <div className="text-xs font-mono uppercase tracking-[0.08em] text-[var(--accent-teal)] font-semibold">
+              Part A · Classification Metrics
+            </div>
+            <ul className="space-y-1.5 text-xs text-[var(--ink-body)] leading-relaxed">
+              <li>
+                <strong className="text-[var(--ink-primary)]">Accuracy:</strong>{' '}
+                (TP + TN) / N across 3 classes (Below &lt; −10%, Near ±10%, Above &gt; +10%).
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">Balanced Accuracy:</strong>{' '}
+                Macro-averaged Recall = (1/K) Σ Recall_k; guards against majority-class inflation.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">Precision, Recall & F1:</strong>{' '}
+                Per-class TP/(TP+FP), TP/(TP+FN), and harmonic mean 2PR/(P+R) + full 3×3 Confusion Matrix.
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4 space-y-2">
+            <div className="text-xs font-mono uppercase tracking-[0.08em] text-[var(--accent-blue)] font-semibold">
+              Part B · Statistical Associations
+            </div>
+            <ul className="space-y-1.5 text-xs text-[var(--ink-body)] leading-relaxed">
+              <li>
+                <strong className="text-[var(--ink-primary)]">Pearson r & Spearman ρ:</strong>{' '}
+                Linear & mid-rank monotonic correlations with exact two-sided t-distribution p-values and BH-FDR q-values.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">Chi-Square & Cramér’s V:</strong>{' '}
+                χ² = Σ (O−E)²/E across contingency tables; V = √(χ² / (N · min(r−1, c−1))).
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">Lagged Correlation:</strong>{' '}
+                Cross-correlation of indicator(t) vs JJAS(t+k) across k ∈ {'{−2, −1, 0, +1, +2}'} yrs.
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4 space-y-2">
+            <div className="text-xs font-mono uppercase tracking-[0.08em] text-[var(--accent-amber)] font-semibold">
+              Formulas A–H · Falsifiable Jyotiṣa Verification
+            </div>
+            <ul className="space-y-1.5 text-xs text-[var(--ink-body)] leading-relaxed">
+              <li>
+                <strong className="text-[var(--ink-primary)]">A. Precession Drift:</strong>{' '}
+                Δλ(t) = p·(t−t₀) (IAU p = 50.28796″/yr), Δd = (Δλ/360°)·365.2422 d; Lahiri, Raman, KP &amp; Tropical.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">B–E. Verification Scores:</strong>{' '}
+                Binary H, FAR, F, HSS, PSS, ETS; Brier BS/BSS (cal base rate), ROC-AUC, MSESS &amp; Generalised 3-Class HSS.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">F–H. Uncertainty &amp; Lock:</strong>{' '}
+                L = round(n^(1/3)) 10k Block Bootstrap, 10k Perm p, N_eff = N(1−r₁)/(1+r₁), BH-FDR (m=320), Paleo Formula G (OLS/MK/Sen/1k MC), Calibration-locked Held-Out.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Data Provenance + Stored Examination Archive + Classical Astronomical Corpus */}
       <section className="mb-6">
         <SectionHeading title={t(lang, 'project_data')} />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2">
-            <div className="font-semibold text-[var(--ink-primary)] text-[15px]">
-              Homogeneous Indian Monthly Rainfall Data Sets (1871–2016)
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-[var(--ink-primary)] text-[15px]">
+                IITM Instrumental Rainfall Archives (1813–2016)
+              </span>
+              <span className="font-mono text-xs text-[var(--accent-teal)] tabular-nums">
+                {stationCount} stns
+              </span>
             </div>
             <p className="text-sm text-[var(--ink-body)] leading-relaxed">
               {lang === 'hi'
-                ? 'टीम द्वारा दिया गया प्राथमिक डेटा (876 पंक्तियाँ); मूल फ़ाइल के अनुसार 2015–2016 में संग्रहण का आधार अलग है।'
+                ? `IITM 1813–2006 (8 क्षेत्रीय दीर्घकालीन श्रृंखलाएँ, ${extendedCount.toLocaleString()} क्षेत्र-वर्ष) तथा 1871–2016 समरूप क्षेत्रीय डेटा (${stationCount} वर्षा-मापी केंद्र, 32 उप-विभाग)।`
                 : lang === 'sa'
-                  ? 'दलेन प्रदत्तः प्राथमिक-दत्तांशः (876 अभिलेखाः); मूलसञ्चिकायाः अनुसारं 2015–2016 मध्ये संग्रहण-आधारः भिन्नः अस्ति।'
-                  : 'Primary regional series supplied by the team (876 rows); 2015–2016 use a different underlying collection basis according to the text-file header.'}
+                  ? `IITM 1813–2006 (अष्ट क्षेत्राणि, ${extendedCount.toLocaleString()} क्षेत्र-वर्षाणि) तथा 1871–2016 समरूप-दत्तांशः (${stationCount} केन्द्राणि, 32 उपविभागाः)।`
+                  : `Uploaded IITM Longest Instrumental Series (1813–2006 across AI, SPI, WPI, NWI, NEI, NCI, NMI, EPI; ${extendedCount.toLocaleString()} valid region-years) paired with the 306-station Homogeneous Series (1871–2016, 876 rows) and ${stationCount}-station coordinates catalog across 32 subdivisions.`}
+            </p>
+          </div>
+
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-[var(--ink-primary)] text-[15px]">
+                IMD Daily Station Rainfall · Indore District (NDCQ-2026-08-096)
+              </span>
+              <span className="font-mono text-xs text-[var(--accent-teal)] tabular-nums">
+                {indoreActiveStations}/8 stns · {indoreCompositeDays.toLocaleString()}d
+              </span>
+            </div>
+            <p className="text-sm text-[var(--ink-body)] leading-relaxed">
+              8 official IMD daily station CSVs for Indore District, Madhya Pradesh
+              (2020-01-01 to 2025-05-31): Gautampura, Depalpur, Mhow, Sanwer, Indore
+              Obsy, Indore AWS, Hatod (Jul–Dec 2023 partial), and Manpur Tappa (empty
+              file, 0 rows logged). Powers 610-day JJAS daily-scale lunar/nakṣatra/tithi
+              verification via 7-day circular block bootstrap and circular-shift nulls.
             </p>
           </div>
 
@@ -212,17 +363,20 @@ export function MethodologyPage({
           <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-semibold text-[var(--ink-primary)] text-[15px]">
-                Classical Astronomical Rule Corpus
+                Classical Astronomical Rule Corpus (11 Texts)
               </span>
               <span className="font-mono text-xs text-[var(--accent-teal)] tabular-nums">
-                {ruleCount} rules
+                {ruleCount.toLocaleString()} rules
               </span>
             </div>
             <p className="text-sm text-[var(--ink-body)] leading-relaxed">
-              Purely astronomical monsoon & crop rules across 5 Sanskrit texts:
+              Astronomical monsoon &amp; crop rules across 11 uploaded texts:
               Kṛṣi Parāśara (18), Bṛhat Saṃhitā (200), Nāradīya Mayūracitra
-              (205), Narapati Jayacaryā Svarodaya (56), and Gārgī Saṃhitā (95).
-              Non-astronomical omens, pure wind signs, and rituals excluded.
+              (205), Narapati Jayacaryā (56), Gārgī Saṃhitā (95), Meghamālā
+              (387), Meghamahodaya (517), Kādambinī (735), Rājasthānī Proverbs
+              (73), Śārdūlakarṇāvadāna (35), and ICAR/CRIDA ITK (27). Mixed
+              rules have wind, cloud, lightning, halo, animal &amp; plant clauses
+              explicitly logged and excluded during hypothesis testing.
             </p>
           </div>
         </div>
