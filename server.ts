@@ -163,6 +163,51 @@ async function peekFileHead(
   };
 }
 
+function metaPathFor(safeFilename: string): string {
+  return path.resolve(GRIDDED_DIR, `${safeFilename}.upload-meta.json`);
+}
+
+async function saveSessionMeta(session: UploadSession): Promise<void> {
+  const mPath = metaPathFor(session.safeFilename);
+  if (!mPath.startsWith(GRIDDED_DIR + path.sep)) return;
+  await fsp.writeFile(mPath, JSON.stringify(session), 'utf8');
+}
+
+async function removeSessionMeta(safeFilename: string): Promise<void> {
+  try {
+    await fsp.unlink(metaPathFor(safeFilename));
+  } catch {
+    // ignore if absent
+  }
+}
+
+async function recoverSessionFromDisk(
+  safeFilename: string,
+  totalBytes: number,
+): Promise<UploadSession | null> {
+  try {
+    const raw = await fsp.readFile(metaPathFor(safeFilename), 'utf8');
+    const parsed = JSON.parse(raw) as UploadSession;
+    if (
+      parsed.safeFilename !== safeFilename ||
+      parsed.totalBytes !== totalBytes
+    ) {
+      return null;
+    }
+    const resolvedPart = path.resolve(GRIDDED_DIR, path.basename(parsed.partPath));
+    if (!resolvedPart.startsWith(GRIDDED_DIR + path.sep)) return null;
+    const st = await fsp.stat(resolvedPart);
+    parsed.partPath = resolvedPart;
+    parsed.finalPath = path.resolve(GRIDDED_DIR, safeFilename);
+    parsed.receivedBytes = st.size;
+    parsed.updatedAt = Date.now();
+    uploadSessions.set(parsed.uploadId, parsed);
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 async function startServer(): Promise<void> {
   await ensureGriddedDir();
   const app = express();
@@ -177,7 +222,11 @@ async function startServer(): Promise<void> {
 
       for (const entry of entries) {
         if (!entry.isFile()) continue;
-        if (entry.name === 'README.md' || entry.name.endsWith('.part')) {
+        if (
+          entry.name === 'README.md' ||
+          entry.name.endsWith('.part') ||
+          entry.name.endsWith('.upload-meta.json')
+        ) {
           continue;
         }
         const fullPath = path.resolve(GRIDDED_DIR, entry.name);
@@ -255,7 +304,6 @@ async function startServer(): Promise<void> {
     async (req: Request, res: Response) => {
       try {
         if (uploadSessions.size >= MAX_ACTIVE_SESSIONS) {
-          // Prune stale sessions older than 6 hours
           const cutoff = Date.now() - 6 * 60 * 60 * 1000;
           for (const [id, sess] of uploadSessions.entries()) {
             if (sess.updatedAt < cutoff) uploadSessions.delete(id);
@@ -282,7 +330,7 @@ async function startServer(): Promise<void> {
 
         await ensureGriddedDir();
 
-        // Check existing partial session for same filename + exact size to support resume
+        // Check in-memory or disk-persisted session for exact resume
         if (!overwrite) {
           for (const existing of uploadSessions.values()) {
             if (
@@ -305,6 +353,20 @@ async function startServer(): Promise<void> {
               }
             }
           }
+
+          const recovered = await recoverSessionFromDisk(
+            resolved.safeName,
+            totalBytes,
+          );
+          if (recovered) {
+            res.json({
+              uploadId: recovered.uploadId,
+              safeFilename: recovered.safeFilename,
+              receivedBytes: recovered.receivedBytes,
+              resumed: true,
+            });
+            return;
+          }
         }
 
         const uploadId = crypto.randomUUID();
@@ -317,7 +379,6 @@ async function startServer(): Promise<void> {
           return;
         }
 
-        // Create empty .part file on disk
         await fsp.writeFile(partPath, Buffer.alloc(0));
 
         const session: UploadSession = {
@@ -331,6 +392,7 @@ async function startServer(): Promise<void> {
           updatedAt: Date.now(),
         };
         uploadSessions.set(uploadId, session);
+        await saveSessionMeta(session);
 
         res.json({
           uploadId,
@@ -443,6 +505,7 @@ async function startServer(): Promise<void> {
 
         await fsp.rename(session.partPath, session.finalPath);
         uploadSessions.delete(uploadId);
+        await removeSessionMeta(session.safeFilename);
 
         res.json({
           ok: true,
@@ -470,6 +533,7 @@ async function startServer(): Promise<void> {
       const session = uploadSessions.get(uploadId);
       if (session) {
         uploadSessions.delete(uploadId);
+        await removeSessionMeta(session.safeFilename);
         try {
           await fsp.unlink(session.partPath);
         } catch {

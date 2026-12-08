@@ -7,3 +7,4 @@ coverage/
 .env*
 !.env.example
 data/gridded_imd/*.part
+data/gridded_imd/*.upload-meta.json
