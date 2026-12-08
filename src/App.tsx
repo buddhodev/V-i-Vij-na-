@@ -10,6 +10,7 @@ import {
 } from './data/translations';
 import { AiModelLabPage } from './pages/AiModelLabPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { GriddedDataFolderPage } from './pages/GriddedDataFolderPage';
 import { HistoricalAnalysisPage } from './pages/HistoricalAnalysisPage';
 import { InsightsReportsPage } from './pages/InsightsReportsPage';
 import { MethodologyPage } from './pages/MethodologyPage';
@@ -156,6 +157,14 @@ export default function App() {
                   indoreStationAudit={dataset.indoreStationAudit}
                   indoreAnnualSummary={dataset.indoreAnnualSummary}
                   indoreDailyComposite={dataset.indoreDailyComposite}
+                  paleoFileAudit={dataset.paleoFileAudit}
+                  paleoSahiyaSeries={dataset.paleoSahiyaSeries}
+                  paleoMawmluhSeries={dataset.paleoMawmluhSeries}
+                  paleoCalibration={dataset.paleoCalibration}
+                  paleoFormulaGEpochs={dataset.paleoFormulaGEpochs}
+                  imdKeralaOnset={dataset.imdKeralaOnset}
+                  imdLrfAnnual={dataset.imdLrfAnnual}
+                  imdLrfBenchmark={dataset.imdLrfBenchmark}
                   region={region}
                   lang={lang}
                 />
@@ -170,6 +179,10 @@ export default function App() {
                   holdout8020={dataset.holdout8020}
                   residualsAcf={dataset.residualsAcf}
                   blockBootstrapRules={dataset.blockBootstrapRules}
+                  imdLrfAnnual={dataset.imdLrfAnnual}
+                  imdLrfBenchmark={dataset.imdLrfBenchmark}
+                  imdOnsetVerification={dataset.imdOnsetVerification}
+                  imdResidualCorrection={dataset.imdResidualCorrection}
                   region={region}
                   lang={lang}
                 />
@@ -193,6 +206,17 @@ export default function App() {
                   indoreAnnualSummary={dataset.indoreAnnualSummary}
                   indoreDailyAstroTests={dataset.indoreDailyAstroTests}
                   indoreSolarNaksatras={dataset.indoreSolarNaksatras}
+                  paleoFileAudit={dataset.paleoFileAudit}
+                  paleoSahiyaSeries={dataset.paleoSahiyaSeries}
+                  paleoMawmluhSeries={dataset.paleoMawmluhSeries}
+                  paleoCalibration={dataset.paleoCalibration}
+                  paleoFormulaGEpochs={dataset.paleoFormulaGEpochs}
+                  paleoPreinstAstroTests={dataset.paleoPreinstAstroTests}
+                  imdKeralaOnset={dataset.imdKeralaOnset}
+                  imdLrfAnnual={dataset.imdLrfAnnual}
+                  imdLrfBenchmark={dataset.imdLrfBenchmark}
+                  imdOnsetVerification={dataset.imdOnsetVerification}
+                  imdResidualCorrection={dataset.imdResidualCorrection}
                   totalCatalogRules={dataset.rules.length}
                   region={region}
                   lang={lang}
@@ -226,7 +250,15 @@ export default function App() {
                   indoreActiveStations={
                     dataset.indoreStationAudit.filter((s) => s.n_days > 0).length
                   }
+                  paleoFileCount={dataset.paleoFileAudit.length}
+                  paleoSahiyaPoints={dataset.paleoSahiyaSeries.length}
+                  paleoMawmluhPoints={dataset.paleoMawmluhSeries.length}
+                  imdOnsetYears={dataset.imdKeralaOnset.length}
+                  imdLrfYears={dataset.imdLrfAnnual.length}
                 />
+              )}
+              {activePage === 'gridded' && (
+                <GriddedDataFolderPage lang={lang} />
               )}
             </>
           )}

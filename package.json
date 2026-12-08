@@ -4,12 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "analyze:tk": "npx tsx scripts/ingest_iitm_1813_2006.ts && npx tsx scripts/ingest_imd_indore_daily.ts && npx tsx scripts/run_astronomical_ablation.ts && npx tsx scripts/run_validation_suite.ts && npx tsx scripts/run_classification_and_association.ts && npx tsx scripts/run_jyotisa_falsification_report.ts"
+    "analyze:tk": "npx tsx scripts/ingest_iitm_1813_2006.ts && npx tsx scripts/ingest_imd_indore_daily.ts && npx tsx scripts/run_astronomical_ablation.ts && npx tsx scripts/run_validation_suite.ts && npx tsx scripts/run_classification_and_association.ts && npx tsx scripts/run_jyotisa_falsification_report.ts && npx tsx scripts/analyze_paleoclimate_speleothems.ts && npx tsx scripts/analyze_imd_onset_and_lrf.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

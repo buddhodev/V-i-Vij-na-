@@ -15,6 +15,11 @@ export function MethodologyPage({
   stationCount = 306,
   indoreCompositeDays = 1978,
   indoreActiveStations = 7,
+  paleoFileCount = 13,
+  paleoSahiyaPoints = 2592,
+  paleoMawmluhPoints = 826,
+  imdOnsetYears = 157,
+  imdLrfYears = 39,
 }: {
   lang: Language;
   archiveCount: number;
@@ -23,6 +28,11 @@ export function MethodologyPage({
   stationCount?: number;
   indoreCompositeDays?: number;
   indoreActiveStations?: number;
+  paleoFileCount?: number;
+  paleoSahiyaPoints?: number;
+  paleoMawmluhPoints?: number;
+  imdOnsetYears?: number;
+  imdLrfYears?: number;
 }) {
   const steps = [
     {
@@ -32,10 +42,10 @@ export function MethodologyPage({
       evaluated: true,
       description:
         lang === 'hi'
-          ? `IITM की 1813–2006 (8 क्षेत्रीय दीर्घकालीन श्रृंखलाएँ, ${extendedCount.toLocaleString()} क्षेत्र-वर्ष), 1871–2016 की समरूप श्रृंखला (${stationCount} केंद्र), तथा IMD NDCQ-2026-08-096 इंदौर जिला दैनिक वर्षा श्रृंखला (${indoreActiveStations} सक्रिय केंद्र, ${indoreCompositeDays.toLocaleString()} दिन, 2020–2025)।`
+          ? `IITM की 1813–2006 (8 क्षेत्रीय श्रृंखलाएँ, ${extendedCount.toLocaleString()} क्षेत्र-वर्ष), 1871–2016 समरूप श्रृंखला (${stationCount} केंद्र), IMD इंदौर दैनिक वर्षा (${indoreActiveStations} केंद्र, ${indoreCompositeDays.toLocaleString()} दिन), ${paleoFileCount} NOAA/SISALv3 स्पेलियोथेम δ¹⁸O अभिलेख, केरल मानसून आगमन (${imdOnsetYears} वर्ष, 1870–2026), तथा आधिकारिक IMD अखिल-भारत LRF पूर्वानुमान (${imdLrfYears} वर्ष, 1988–2026)।`
           : lang === 'sa'
-            ? `IITM 1813–2006 (${extendedCount.toLocaleString()} क्षेत्र-वर्षाणि), 1871–2016 समरूप-वृष्टिश्रृङ्खला (${stationCount} केन्द्राणि), तथा IMD NDCQ-2026-08-096 इन्दौर-दैनिकवृष्टिः (${indoreActiveStations} केन्द्राणि, ${indoreCompositeDays.toLocaleString()} दिनानि, 2020–2025)।`
-            : `IITM Longest Instrumental Series (1813–2006 across 8 macro-regions; ${extendedCount.toLocaleString()} valid region-years), 306-station IITM Homogeneous Monthly Series (1871–2016), and official IMD NDCQ-2026-08-096 Indore District Daily Station Rainfall (${indoreActiveStations}/8 active stations; 1 empty file MANPUR(TAPPA) logged; ${indoreCompositeDays.toLocaleString()} daily composite rows, 2020–2025).`,
+            ? `IITM 1813–2006 (${extendedCount.toLocaleString()} क्षेत्र-वर्षाणि), 1871–2016 (${stationCount} केन्द्राणि), IMD इन्दौर-दैनिकवृष्टिः (${indoreCompositeDays.toLocaleString()} दिनानि), ${paleoFileCount} NOAA/SISALv3 पुराजलवायु-अभिलेखाः, केरल-आगमनतिथयः (${imdOnsetYears} वर्षाणि, 1870–2026), तथा आधिकारिक-IMD LRF पूर्वानुमानानि (${imdLrfYears} वर्षाणि, 1988–2026)।`
+            : `IITM Longest Instrumental Series (1813–2006 across 8 macro-regions; ${extendedCount.toLocaleString()} region-years), 306-station IITM Homogeneous Series (1871–2016), official IMD NDCQ-2026-08-096 Indore District Daily Rainfall (${indoreActiveStations}/8 active stations; ${indoreCompositeDays.toLocaleString()} composite days, 2020–2025), ${paleoFileCount} NOAA WDS-Paleo / SISALv3 speleothem δ¹⁸O archives (Sahiya 3756 BCE–2006 CE & Mawmluh 1081–1906 CE), Kerala Monsoon Onset series (${imdOnsetYears} yrs: 1870–1900 reconstructed + 1901–2026 official IMD; 2005–2026 operational onset forecasts), and Official IMD All-India JJAS LRF quantitative forecasts vs. actuals (${imdLrfYears} yrs, 1988–2026).`,
     },
     {
       step: 2,
@@ -85,10 +95,10 @@ export function MethodologyPage({
       evaluated: true,
       description:
         lang === 'hi'
-          ? '11 ग्रंथों (2,348 नियम; गैर-खगोलीय संकेत बाहर) से 20 प्री-31-मई शुद्ध खगोलीय नियम IITM 1813–2006 की 8 क्षेत्रीय श्रृंखलाओं (160 लॉक परीक्षण) व 1871–2016 पर जाँचे गए, तथा 7 दैनिक चंद्र/नक्षत्र/तिथि/वार नियम IMD इंदौर के 610 JJAS दिनों (2020–2024) पर 7-दिवसीय सर्कुलर ब्लॉक बूटस्ट्रैप व सर्कुलर-शिफ्ट (10,000 आवृत्तियाँ) से परीक्षित हुए।'
+          ? '11 ग्रंथों (2,348 नियम; गैर-खगोलीय संकेत बाहर) से 20 शुद्ध खगोलीय नियम IITM 1813–2006 के 8 क्षेत्रों (160 परीक्षण), 1871–2016, IMD इंदौर के 610 दैनिक JJAS दिनों (7 परीक्षण), तथा मावलुह (1081–1906 CE) व सहिया (500–2006 CE) पुराजलवायु δ¹⁸O श्रृंखलाओं (14 पूर्व-वाद्य दीर्घकालीन परीक्षण, U/Th आयु-त्रुटि संवेदनशीलता सहित) पर जाँचे गए।'
           : lang === 'sa'
-            ? 'एकादशभ्यः ग्रन्थेभ्यः (2,348 नियमाः) २० पूर्व-३१-मई शुद्धखगोलनियमाः IITM 1813–2006 अष्टक्षेत्रेषु (160 परीक्षणानि) तथा ७ दैनिक-चन्द्रनक्षत्रतिथिवार-नियमाः IMD इन्दौर-६१० JJAS दिनेषु (2020–2024) सप्तदिवसीय-सर्कुलर्-ब्लॉक-बूट्स्ट्रैपिङ्ग् द्वारा परीक्षिताः।'
-            : '20 strictly pre-31-May pure astronomical rules across 11 corpora (2,348 catalogued rules; non-astro terms strictly excluded/logged) evaluated on all 8 IITM 1813–2006 regions (160 locked tests, m_global = 2,560) and Homogeneous All-India (1871–2016), plus 7 daily lunar nakṣatra, pakṣa, parvan, and weekday rules tested on 610 IMD Indore JJAS days (2020–2024) via 7-day circular block bootstrap (10,000 reps), 10,000 circular-shift null permutations, and BH-FDR.',
+            ? 'एकादशभ्यः ग्रन्थेभ्यः (2,348 नियमाः) २० शुद्धखगोलनियमाः IITM 1813–2006 अष्टक्षेत्रेषु (160 परीक्षणानि), IMD इन्दौर-६१० JJAS दिनेषु (7 परीक्षणानि), तथा मावलुह-सहिया-पुराजलवायु-श्रृङ्खलासु (14 दीर्घकालीन-परीक्षणानि) परीक्षिताः।'
+            : '20 strictly pre-31-May pure astronomical rules across 11 corpora (2,348 catalogued rules; non-astro terms strictly excluded/logged) evaluated on all 8 IITM 1813–2006 regions (160 locked tests, m_global = 2,560) and Homogeneous All-India (1871–2016), plus 7 daily rules on 610 IMD Indore JJAS days (2020–2024) and 14 long-horizon pre-instrumental tests on Mawmluh (1081–1906 CE) & Sahiya (500–2006 CE) speleothem δ¹⁸O records (with 1,000-rep circular shift, 10-yr block bootstrap, 200-rep U/Th age-jitter sensitivity, and BH-FDR).',
     },
     {
       step: 6,
@@ -102,10 +112,10 @@ export function MethodologyPage({
       evaluated: true,
       description:
         lang === 'hi'
-          ? 'प्रत्येक मॉडल (1996–2016 होल्डआउट व 1966–2016 विस्तारित CV) और 16 व्यक्तिगत पारंपरिक नियमों के लिए सटीकता, प्रिसिज़न, रिकॉल, F1-स्कोर, संतुलित सटीकता (असंतुलित श्रेणियों के लिए), तथा 3×3 कन्फ्यूज़न मैट्रिक्स की गणना। आधिकारिक IMD परिचालन पूर्वानुमान डेटा उपलब्ध होने पर उसी प्रारूप में तुलना संभव है।'
+          ? 'प्रत्येक मॉडल (1996–2016 होल्डआउट व 1966–2016 विस्तारित CV), आधिकारिक IMD LRF (1988–2026, ±4% एवं ±10% मानक), और 16 पारंपरिक नियमों के लिए सटीकता, संतुलित सटीकता, F1-स्कोर, सामान्यीकृत HSS, तथा 3×3 कन्फ्यूज़न मैट्रिक्स; साथ ही आधुनिक IMD अवशिष्टों (residuals) पर पारंपरिक सुधार परीक्षण।'
           : lang === 'sa'
-            ? 'प्रत्येक-प्रतिरूपस्य (1996–2016 होल्डआउट् तथा 1966–2016 विस्तारित-CV) १६ व्यक्तिगत-नियमानां च कृते यथार्थता, प्रिसिज़न्, रिकॉल्, F1, सन्तुलित-यथार्थता, तथा 3×3 संभ्रम-सारणी गणिता। आधिकारिक-IMD पूर्वानुमानदत्तांशः प्राप्ते सति अस्मिन् एव प्रारूपे तुलना शक्या।'
-            : 'Overall Accuracy, Macro & Per-Class Precision, Recall, F1-score, Balanced Accuracy (accounting for ~60% Near-normal class imbalance), and full 3×3 Confusion Matrices across Below/Near/Above normal (±10%) for all models (Holdout & 51-yr Expanding CV) plus binary directional metrics (TP/FP/FN/TN) for all 16 traditional rules. Schema is ready for official IMD operational forecasts once supplied.',
+            ? 'प्रत्येक-प्रतिरूपस्य, आधिकारिक-IMD LRF (1988–2026), १६ पारम्परिक-नियमानां च कृते यथार्थता, सन्तुलित-यथार्थता, F1, सामान्यीकृत-HSS, 3×3 संभ्रम-सारणी, तथा आधुनिक-IMD अवशिष्ट-संशोधनपरीक्षणं च गणितानि।'
+            : 'Overall Accuracy, Macro & Per-Class Precision, Recall, F1-score, Balanced Accuracy, Generalised 3-Class HSS, and full 3×3 Confusion Matrices across all traditional, ML, and official IMD Operational LRF models (1988–2026 across 4 historical eras under both IMD ±4% and App ±10% schemes), plus causal Expanding-Origin & LOO Residual-Correction tests evaluating whether classical rules can reduce modern IMD forecast residuals.',
     },
     {
       step: 7,
@@ -170,9 +180,9 @@ export function MethodologyPage({
       'खगोल-एब्लेशन-प्रतिरूपाः अधुना १६ पूर्व-३१-मई निरयणलक्षणानि ३०-बीज-यादृच्छिकनियन्त्रणेन सह परीक्षन्ते, यत्र जलवायुमाध्यात् सामान्यलाभः न दृष्टः; ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।',
     ],
     [
-      'The 2,348 astronomical rules span 11 uploaded corpora. Across 160 locked rule-region tests on all 8 IITM 1813–2006 regions (m_global = 2,560), 20 tests on Homogeneous All-India 1871–2016 (m = 320), and 7 daily lunar/nakṣatra/tithi/weekday tests on IMD Indore District (610 JJAS days, 2020–2024), 0 rules survive BH-FDR. Paleoclimate proxy series & official Kerala onset dates remain UNVERIFIED until uploaded (Indore gauge onset is a local Malwa proxy only; MANPUR(TAPPA) uploaded file contained 0 records).',
-      '2,348 खगोलीय नियम 11 ग्रंथों से हैं। 8 IITM 1813–2006 क्षेत्रों (160 परीक्षण), 1871–2016 अखिल-भारत (20 परीक्षण) और IMD इंदौर के 610 दैनिक JJAS दिनों (7 परीक्षण) में 0 नियम BH-FDR में उत्तीर्ण हुए। पुराजलवायु प्रॉक्सी और केरल मानसून आगमन तिथियाँ अभी UNVERIFIED हैं।',
-      '2,348 खगोलनियमाः एकादशभ्यः ग्रन्थेभ्यः गृहीताः। IITM 1813–2006 (160 परीक्षणानि), 1871–2016 तथा IMD इन्दौर-६१० JJAS दिनेषु (7 परीक्षणानि) ० नियमः BH-FDR प्राप्तवान्। पुराजलवायु-श्रृङ्खला केरल-आगमनतिथयश्च अद्यापि UNVERIFIED सन्ति।',
+      'The 2,348 astronomical rules span 11 uploaded corpora. Across 160 locked rule-region tests on all 8 IITM 1813–2006 regions (m_global = 2,560), 20 tests on Homogeneous All-India 1871–2016 (m = 320), 7 daily tests on IMD Indore District (610 JJAS days), 14 pre-instrumental speleothem tests, 8 Kerala onset timing tests (1870–2026), and 18 Traditional-to-Modern IMD residual-correction tests, 0 rules survive BH-FDR. Adding traditional indicators to modern IMD All-India LRF forecasts degrades OOS RMSE (8.05% → 8.85–9.50% LPA). Source audit: MANPUR(TAPPA) had 0 rows; SAH-A/SAH-B were chronology-only; pre-1901 Kerala onset (1870–1900) is reconstructed by Ananthakrishnan & Soman (1989).',
+      '2,348 खगोलीय नियम 11 ग्रंथों से हैं। IITM 1813–2006 (160), 1871–2016 (20), IMD इंदौर दैनिक (7), पुराजलवायु (14), केरल आगमन (8), और आधुनिक IMD अवशिष्ट-सुधार परीक्षणों (18) में 0 नियम BH-FDR में उत्तीर्ण हुए। आधुनिक IMD वर्षा पूर्वानुमान में पारंपरिक संकेतक जोड़ने से OOS RMSE बिगड़ता है (8.05% → 8.85–9.50%)।',
+      '2,348 खगोलनियमाः एकादशभ्यः ग्रन्थेभ्यः गृहीताः। IITM 1813–2006 (160), 1871–2016 (20), IMD इन्दौर (7), पुराजलवायु (14), केरल-आगमन (8), तथा आधुनिक-IMD अवशिष्ट-संशोधनपरीक्षणेषु (18) ० नियमः BH-FDR प्राप्तवान्।',
     ],
     [
       'Map marker positions are schematic; the India map uses a complete schematic reference outline (including Jammu & Kashmir and Ladakh).',
@@ -298,8 +308,8 @@ export function MethodologyPage({
                 Binary H, FAR, F, HSS, PSS, ETS; Brier BS/BSS (cal base rate), ROC-AUC, MSESS &amp; Generalised 3-Class HSS.
               </li>
               <li>
-                <strong className="text-[var(--ink-primary)]">F–H. Uncertainty &amp; Lock:</strong>{' '}
-                L = round(n^(1/3)) 10k Block Bootstrap, 10k Perm p, N_eff = N(1−r₁)/(1+r₁), BH-FDR (m=320), Paleo Formula G (OLS/MK/Sen/1k MC), Calibration-locked Held-Out.
+                <strong className="text-[var(--ink-primary)]">F–H. Uncertainty, Paleo G &amp; Lock:</strong>{' '}
+                L = round(n^(1/3)) 10k Block Bootstrap, 10k Perm p, N_eff = N(1−r₁)/(1+r₁), BH-FDR; Formula G speleothem Monsoon Moisture Index M_z = −z(δ¹⁸O) (+ = wetter, − = drier), OLS/Sen slopes, Mann–Kendall Z/p, 1,000-rep U/Th MC resampling; Calibration-locked Held-Out.
               </li>
             </ul>
           </div>
@@ -377,6 +387,46 @@ export function MethodologyPage({
               (73), Śārdūlakarṇāvadāna (35), and ICAR/CRIDA ITK (27). Mixed
               rules have wind, cloud, lightning, halo, animal &amp; plant clauses
               explicitly logged and excluded during hypothesis testing.
+            </p>
+          </div>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2 md:col-span-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-[var(--ink-primary)] text-[15px]">
+                Paleoclimate Speleothem δ¹⁸O Archives · NOAA WDS-Paleo / SISALv3 ({paleoFileCount} Files)
+              </span>
+              <span className="font-mono text-xs text-[var(--accent-teal)] tabular-nums">
+                3756 BCE–2006 CE · {(paleoSahiyaPoints + paleoMawmluhPoints).toLocaleString()} master pts
+              </span>
+            </div>
+            <p className="text-sm text-[var(--ink-body)] leading-relaxed">
+              Two multi-millennial Indian Summer Monsoon cave records parsed verbatim from official NOAA/SISALv3 headers:
+              <strong> Sahiya Cave, Uttarakhand</strong> (Sinha et al. 2015, <em>Nat. Commun.</em>, DOI{' '}
+              <span className="font-mono">10.1038/ncomms7309</span>, NOAA-40780: <span className="font-mono">SAH-AB_2023</span>{' '}
+              920 BCE–2006 CE; plus Kathayat et al. 2017, <em>Sci. Adv.</em>, DOI{' '}
+              <span className="font-mono">10.1126/sciadv.1701296</span>, NOAA-40715: <span className="font-mono">SAH-2</span>{' '}
+              Holocene extension to 3756 BCE) and <strong>Mawmluh Cave, Meghalaya</strong> (Kathayat et al. 2022,{' '}
+              <em>PNAS</em>, DOI <span className="font-mono">10.1073/pnas.2207487119</span>, NOAA-36774: detrended annual{' '}
+              <span className="font-mono">MAW-Comp-Z</span> 1081–1906 CE). Strict audit flags{' '}
+              <span className="font-mono">SAH-A/SAH-B</span> (chronology-only, 0 isotopes),{' '}
+              <span className="font-mono">SAH-AB</span> (superseded), and <span className="font-mono">SAH-6</span> (2 hiatuses).
+            </p>
+          </div>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2 md:col-span-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-[var(--ink-primary)] text-[15px]">
+                Official IMD Kerala Monsoon Onset (1870–2026) &amp; Operational All-India LRF Benchmarks (1988–2026)
+              </span>
+              <span className="font-mono text-xs text-[var(--accent-teal)] tabular-nums">
+                {imdOnsetYears} onset yrs · {imdLrfYears} LRF yrs
+              </span>
+            </div>
+            <p className="text-sm text-[var(--ink-body)] leading-relaxed">
+              Combines <strong>Pre-1901 Reconstructed Kerala Onset</strong> (1870–1900, Ananthakrishnan &amp; Soman, 1989)
+              with <strong>Official IMD Kerala Onset Dates</strong> (1901–2026, n = 126),{' '}
+              <strong>Official IMD Operational Onset Forecasts</strong> (2005–2026, n = 22; ±4-day hit rate 90.9%, MAE 2.77 d),
+              and <strong>Official IMD Quantitative All-India JJAS LRF Forecasts</strong> (1988–2026, n = 39 across Power Regression,
+              SEFS, and 2021–2026 Hybrid Dynamical MME eras; MME MAE 2.27% LPA, r = +0.987). Powers head-to-head Traditional vs. Modern
+              verification and causal Expanding-Origin / LOO residual-correction testing.
             </p>
           </div>
         </div>

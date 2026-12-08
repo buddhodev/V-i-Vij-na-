@@ -17,6 +17,11 @@ import {
   type CustomTkAnalysisOutput,
 } from '../data/liveTkAnalyzer';
 import type {
+  ImdKeralaOnsetRow,
+  ImdLrfAnnualRow,
+  ImdLrfBenchmarkRow,
+  ImdOnsetVerificationRow,
+  ImdResidualCorrectionRow,
   IndoreAnnualSummaryRow,
   IndoreDailyAstroTestRow,
   IndoreSolarNaksatraRow,
@@ -29,6 +34,11 @@ import type {
   JyotisaSensitivityRow,
   LaggedCorrelationRow,
   ModelClassificationRow,
+  PaleoCalibrationRow,
+  PaleoFileAuditRow,
+  PaleoFormulaGEpochRow,
+  PaleoPreinstAstroRow,
+  PaleoSeriesPointRow,
   RainfallRecord,
   RuleClassificationRow,
   StatisticalAssociationRow,
@@ -60,6 +70,17 @@ export function ResultsPage({
   indoreAnnualSummary,
   indoreDailyAstroTests,
   indoreSolarNaksatras,
+  paleoFileAudit = [],
+  paleoSahiyaSeries = [],
+  paleoMawmluhSeries = [],
+  paleoCalibration = [],
+  paleoFormulaGEpochs = [],
+  paleoPreinstAstroTests = [],
+  imdKeralaOnset = [],
+  imdLrfAnnual = [],
+  imdLrfBenchmark = [],
+  imdOnsetVerification = [],
+  imdResidualCorrection = [],
   totalCatalogRules,
   region,
   lang,
@@ -81,6 +102,17 @@ export function ResultsPage({
   indoreAnnualSummary: IndoreAnnualSummaryRow[];
   indoreDailyAstroTests: IndoreDailyAstroTestRow[];
   indoreSolarNaksatras: IndoreSolarNaksatraRow[];
+  paleoFileAudit?: PaleoFileAuditRow[];
+  paleoSahiyaSeries?: PaleoSeriesPointRow[];
+  paleoMawmluhSeries?: PaleoSeriesPointRow[];
+  paleoCalibration?: PaleoCalibrationRow[];
+  paleoFormulaGEpochs?: PaleoFormulaGEpochRow[];
+  paleoPreinstAstroTests?: PaleoPreinstAstroRow[];
+  imdKeralaOnset?: ImdKeralaOnsetRow[];
+  imdLrfAnnual?: ImdLrfAnnualRow[];
+  imdLrfBenchmark?: ImdLrfBenchmarkRow[];
+  imdOnsetVerification?: ImdOnsetVerificationRow[];
+  imdResidualCorrection?: ImdResidualCorrectionRow[];
   totalCatalogRules: number;
   region: RegionName;
   lang: Language;
@@ -94,10 +126,46 @@ export function ResultsPage({
     'Holdout (1996–2016)' | 'Expanding CV (1966–2016)'
   >('Expanding CV (1966–2016)');
   const [cmModel, setCmModel] = useState<string>('Ridge + Astro Hybrid');
+  const [imdScheme, setImdScheme] = useState<'IMD4' | 'PM10'>('IMD4');
+  const [selectedImdSubset, setSelectedImdSubset] =
+    useState<string>('ALL_1988_2026');
   const [targetVar, setTargetVar] = useState<'JJAS' | 'MAM' | 'ANN'>('JJAS');
   const [selectedLagIndicator, setSelectedLagIndicator] = useState<string>(
     'mesa_weekday_benefic',
   );
+
+  const filteredImdBenchmarks = useMemo(
+    () =>
+      imdLrfBenchmark.filter((b) =>
+        imdScheme === 'IMD4'
+          ? b.class_scheme.includes('±4%')
+          : b.class_scheme.includes('±10%'),
+      ),
+    [imdLrfBenchmark, imdScheme],
+  );
+
+  const activeImdBench = useMemo(
+    () =>
+      filteredImdBenchmarks.find((b) => b.subset_id === selectedImdSubset) ??
+      filteredImdBenchmarks[0] ??
+      null,
+    [filteredImdBenchmarks, selectedImdSubset],
+  );
+
+  const handleDownloadImdBenchCsv = () => {
+    if (imdLrfBenchmark.length === 0) return;
+    const headers = Object.keys(imdLrfBenchmark[0]);
+    const csv = toCsvString(
+      headers,
+      imdLrfBenchmark.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'imd_lrf_verification_benchmark_1988_2026.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
 
   // Part A.1: Model classification rows for selected region & window
   const regionModelRows = useMemo(
@@ -365,6 +433,17 @@ export function ResultsPage({
           indoreAnnualSummary={indoreAnnualSummary}
           indoreDailyAstroTests={indoreDailyAstroTests}
           indoreSolarNaksatras={indoreSolarNaksatras}
+          paleoFileAudit={paleoFileAudit}
+          paleoSahiyaSeries={paleoSahiyaSeries}
+          paleoMawmluhSeries={paleoMawmluhSeries}
+          paleoCalibration={paleoCalibration}
+          paleoFormulaGEpochs={paleoFormulaGEpochs}
+          paleoPreinstAstroTests={paleoPreinstAstroTests}
+          imdKeralaOnset={imdKeralaOnset}
+          imdLrfAnnual={imdLrfAnnual}
+          imdLrfBenchmark={imdLrfBenchmark}
+          imdOnsetVerification={imdOnsetVerification}
+          imdResidualCorrection={imdResidualCorrection}
           totalCatalogRules={totalCatalogRules}
           region={region}
         />
@@ -533,18 +612,246 @@ export function ResultsPage({
           }
         />
 
-        <NoticeBox variant="warning">
-          <span className="font-semibold text-[var(--ink-primary)]">
-            IMD Operational Forecast Availability:
-          </span>{' '}
-          Historical official IMD Long-Range Forecast (LRF) category records are
-          not present in the uploaded datasets, so Part A evaluates all
-          available traditional astronomical models, rainfall ML models,
-          hybrids, and baselines (Climatology & Naïve Persistence). The same
-          metrics and 3×3 confusion matrix schema are ready to benchmark
-          official IMD forecasts once a historical IMD forecast series is
-          supplied.
-        </NoticeBox>
+        {filteredImdBenchmarks.length > 0 ? (
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <div className="text-sm font-semibold text-[var(--ink-primary)]">
+                  Official IMD Operational All-India JJAS LRF Benchmark (1988–2026 · n = 39)
+                </div>
+                <p className="text-xs text-[var(--ink-muted)] mt-0.5">
+                  Direct verification across IMD’s three quantitative eras plus the exact 1996–2016 Holdout Overlap — click any era row to inspect its 3×3 confusion matrix.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="inline-flex rounded-md border border-[var(--border-card)] bg-[var(--bg-inset)] p-0.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setImdScheme('IMD4')}
+                    className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
+                      imdScheme === 'IMD4'
+                        ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs'
+                        : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    IMD Official (±4%)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setImdScheme('PM10')}
+                    className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
+                      imdScheme === 'PM10'
+                        ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs'
+                        : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    App Standard (±10%)
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDownloadImdBenchCsv}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                  <span>IMD LRF CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto border border-[var(--border-subtle)] rounded-md">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                    <th className="py-2 px-3 font-medium">IMD Era / Window</th>
+                    <th className="py-2 px-3 font-medium text-right">n</th>
+                    <th className="py-2 px-3 font-medium text-right">MAE (% LPA)</th>
+                    <th className="py-2 px-3 font-medium text-right">RMSE</th>
+                    <th className="py-2 px-3 font-medium text-right">MSESS</th>
+                    <th className="py-2 px-3 font-medium text-right">Pearson r</th>
+                    <th className="py-2 px-3 font-medium text-right">Within ±4%</th>
+                    <th className="py-2 px-3 font-medium text-right">Acc / Bal.Acc</th>
+                    <th className="py-2 px-3 font-medium text-right">Gen. HSS</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
+                  {filteredImdBenchmarks.map((row) => {
+                    const isSel = activeImdBench?.subset_id === row.subset_id;
+                    const isMme = row.subset_id === 'ERA_2021_2026';
+                    return (
+                      <tr
+                        key={row.subset_id}
+                        onClick={() => setSelectedImdSubset(row.subset_id)}
+                        className={`cursor-pointer transition-colors ${
+                          isSel
+                            ? 'bg-[var(--bg-surface-active)]'
+                            : 'hover:bg-[var(--bg-surface-hover)]'
+                        }`}
+                      >
+                        <td className="py-2 px-3 font-sans whitespace-nowrap">
+                          <div className="font-semibold text-[var(--ink-primary)]">
+                            {row.model_label}
+                          </div>
+                          <div className="font-mono text-[10.5px] text-[var(--ink-muted)]">
+                            {row.span}
+                          </div>
+                        </td>
+                        <td className="py-2 px-3 text-right text-[var(--ink-muted)]">
+                          {row.n_years}
+                        </td>
+                        <td
+                          className={`py-2 px-3 text-right font-semibold ${
+                            isMme
+                              ? 'text-[var(--accent-teal)]'
+                              : 'text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          {row.mae_pct_lpa.toFixed(2)}%
+                        </td>
+                        <td className="py-2 px-3 text-right text-[var(--ink-body)]">
+                          {row.rmse_pct_lpa.toFixed(2)}%
+                        </td>
+                        <td
+                          className={`py-2 px-3 text-right font-semibold ${
+                            row.msess_vs_lpa100 > 0
+                              ? 'text-[var(--accent-teal)]'
+                              : 'text-[var(--accent-amber)]'
+                          }`}
+                        >
+                          {row.msess_vs_lpa100 >= 0 ? '+' : ''}
+                          {row.msess_vs_lpa100.toFixed(3)}
+                        </td>
+                        <td className="py-2 px-3 text-right text-[var(--ink-body)]">
+                          {row.pearson_r >= 0 ? '+' : ''}
+                          {row.pearson_r.toFixed(3)}
+                        </td>
+                        <td
+                          className={`py-2 px-3 text-right font-semibold ${
+                            row.within_4pct_rate >= 80
+                              ? 'text-[var(--accent-teal)]'
+                              : 'text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          {row.within_4pct_rate.toFixed(1)}%
+                        </td>
+                        <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-body)]">
+                          {(row.accuracy * 100).toFixed(1)}% /{' '}
+                          <span className="font-semibold text-[var(--accent-teal)]">
+                            {(row.balanced_accuracy * 100).toFixed(1)}%
+                          </span>
+                        </td>
+                        <td
+                          className={`py-2 px-3 text-right font-semibold ${
+                            row.generalised_hss > 0.2
+                              ? 'text-[var(--accent-teal)]'
+                              : 'text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          {row.generalised_hss >= 0 ? '+' : ''}
+                          {row.generalised_hss.toFixed(3)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {activeImdBench && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <div className="lg:col-span-6 overflow-x-auto">
+                  <div className="text-[11px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)] mb-1.5">
+                    3×3 Confusion Matrix · {activeImdBench.model_label} ({activeImdBench.span})
+                  </div>
+                  <table className="w-full text-center border-collapse text-xs font-mono tabular-nums border border-[var(--border-subtle)]">
+                    <thead>
+                      <tr className="bg-[var(--bg-surface-alt)] text-[10.5px] text-[var(--ink-muted)]">
+                        <th className="py-1.5 px-2 text-left border-b border-r border-[var(--border-subtle)]">
+                          Actual \ Pred
+                        </th>
+                        <th className="py-1.5 px-2 border-b border-[var(--border-subtle)]">
+                          Below
+                        </th>
+                        <th className="py-1.5 px-2 border-b border-[var(--border-subtle)]">
+                          Normal
+                        </th>
+                        <th className="py-1.5 px-2 border-b border-[var(--border-subtle)]">
+                          Above
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td className="py-1.5 px-2 text-left font-medium bg-[var(--bg-surface-alt)] border-r border-b border-[var(--border-subtle)]">
+                          Below
+                        </td>
+                        <td className="py-1.5 px-2 font-semibold bg-[#DBEAFE]/60 text-[#005A96] border-b border-[var(--border-subtle)]">
+                          {activeImdBench.cm_b_b}
+                        </td>
+                        <td className="py-1.5 px-2 text-[var(--ink-secondary)] border-b border-[var(--border-subtle)]">
+                          {activeImdBench.cm_b_n}
+                        </td>
+                        <td className="py-1.5 px-2 text-[var(--ink-secondary)] border-b border-[var(--border-subtle)]">
+                          {activeImdBench.cm_b_a}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-1.5 px-2 text-left font-medium bg-[var(--bg-surface-alt)] border-r border-b border-[var(--border-subtle)]">
+                          Normal
+                        </td>
+                        <td className="py-1.5 px-2 text-[var(--ink-secondary)] border-b border-[var(--border-subtle)]">
+                          {activeImdBench.cm_n_b}
+                        </td>
+                        <td className="py-1.5 px-2 font-semibold bg-[#DBEAFE]/60 text-[#005A96] border-b border-[var(--border-subtle)]">
+                          {activeImdBench.cm_n_n}
+                        </td>
+                        <td className="py-1.5 px-2 text-[var(--ink-secondary)] border-b border-[var(--border-subtle)]">
+                          {activeImdBench.cm_n_a}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-1.5 px-2 text-left font-medium bg-[var(--bg-surface-alt)] border-r border-[var(--border-subtle)]">
+                          Above
+                        </td>
+                        <td className="py-1.5 px-2 text-[var(--ink-secondary)]">
+                          {activeImdBench.cm_a_b}
+                        </td>
+                        <td className="py-1.5 px-2 text-[var(--ink-secondary)]">
+                          {activeImdBench.cm_a_n}
+                        </td>
+                        <td className="py-1.5 px-2 font-semibold bg-[#DBEAFE]/60 text-[#005A96]">
+                          {activeImdBench.cm_a_a}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div className="lg:col-span-6 text-xs text-[var(--ink-body)] leading-relaxed space-y-1.5 bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-md p-3">
+                  <div className="font-semibold text-[var(--ink-primary)]">
+                    Modern Dynamical Leap (1988–2002 → 2003–2020 → 2021–2026 MME)
+                  </div>
+                  <p>
+                    Early statistical IMD regressions (1988–2002 MAE{' '}
+                    <span className="font-mono font-semibold">7.00%</span>; 2003–2020 SEFS MAE{' '}
+                    <span className="font-mono font-semibold">6.67%</span>) struggled with extreme
+                    unforecasted droughts (2002 +20%, 2009 +15%). Following the 2021 shift to the
+                    coupled dynamical <strong>Multi-Model Ensemble (MME)</strong>, error dropped to{' '}
+                    <span className="font-mono font-semibold text-[var(--accent-teal)]">
+                      2.27% LPA MAE
+                    </span>{' '}
+                    (<span className="font-mono">r = +0.987</span>,{' '}
+                    <span className="font-mono">MSESS = +0.911</span>,{' '}
+                    <span className="font-mono">100%</span> within ±4% margin). Even in the
+                    hardest 1996–2016 overlap window, IMD’s ±10% Generalised HSS (
+                    <span className="font-mono">+0.276</span>) and Balanced Accuracy (
+                    <span className="font-mono">60.0%</span>) substantially outpace all classical
+                    astronomical models below.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null}
 
         {/* A.1 Full Model Classification Table */}
         <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">

@@ -1,0 +1,389 @@
+# Mawmluh Cave, India d18O and d13C Data during the Past Millennium
+#-----------------------------------------------------------------------
+#               World Data Service for Paleoclimatology, Boulder
+#                                   and
+#                      NOAA Paleoclimatology Program
+#-----------------------------------------------------------------------
+# Template Version 4.0
+# Encoding: UTF-8
+# NOTE: Please cite original publication, NOAA Landing Page URL, dataset and publication DOIs (where available), and date accessed when using downloaded data.
+# If there is no publication information, please cite investigator, study title, NOAA Landing Page URL, and date accessed.
+#
+# Description/Documentation lines begin with '#' followed by a space
+# Data lines have no '#'
+#
+# NOAA_Landing_Page: https://www.ncei.noaa.gov/access/paleo-search/study/36774
+#   Landing_Page_Description: NOAA Landing Page of this file's parent study, which includes all study metadata.
+#
+# Study_Level_JSON_Metadata: https://www.ncei.noaa.gov/pub/data/metadata/published/paleo/json/noaa-cave-36774.json
+#   Study_Level_JSON_Description: JSON metadata of this data file's parent study, which includes all study metadata.
+#
+# Data_Type: Speleothems
+#
+# Dataset_DOI: 10.25921/hfdb-xw56
+#
+# Science_Keywords: Drought, Monsoon
+#---------------------------------------
+# Resource_Links
+#
+# Data_Download_Resource: https://www.ncei.noaa.gov/pub/data/paleo/speleothem/asia/india/kathayat2022/kathayat2022-ml-8.txt
+#   Data_Download_Description: NOAA Template File; ML-8 d18O, d13C Data
+#
+#---------------------------------------
+# Contribution_Date
+#   Date: 2022-08-30
+#---------------------------------------
+# File_Last_Modified_Date
+#   Date: 2025-06-17
+#---------------------------------------
+# Title
+#   Study_Name: Mawmluh Cave, India d18O and d13C Data during the Past Millennium
+#---------------------------------------
+# Investigators
+#   Investigators: Kathayat, G.; Sinha, Ashish; Breitenbach, M.F.; Tan, Liangcheng; Spötl, C.; Li, Hanying; Dong, Xiyu; Zhang, Haiwei; Ning, Youfeng; Allan, J.R.; Damodaran, V.; Edwards, R. Lawrence; Cheng, Hai
+#---------------------------------------
+# Description_Notes_and_Keywords
+#   Description: 
+#---------------------------------------
+# Publication
+#   Authors: Kathayat, G., Sinha, A., Breitenbach, M.F., Tan, L., Spötl, C., Li, H., Dong, X., Zhang, H., Ning, Y., Allan, J.R., Damodaran, V., Edwards, R.L., and Cheng, H.
+#   Published_Date_or_Year: 2022-09-19
+#   Published_Title: Protracted Indian Monsoon Droughts of the Past Millennium and Their Societal Impacts
+#   Journal_Name: Proceedings of the National Academy of Sciences
+#   Volume: 119
+#   Edition: 
+#   Issue: 39
+#   Pages: 
+#   Report_Number: e2207487119
+#   DOI: 10.1073/pnas.2207487119
+#   Online_Resource: 
+#   Full_Citation: 
+#   Abstract: Protracted droughts lasting years to decades constitute severe threats to human welfare across the Indian subcontinent. Such events are, however, rare during the instrumental period (c. since 1871 CE). In contrast, the historic documentary evidence indicates the repeated occurrences of protracted droughts in the region during the pre-instrumental period implying that either the instrumental observations underestimate the full spectrum of monsoon variability, or the historic accounts overestimate the severity and duration of the past droughts. Here we present a temporally precise speleothem-based oxygen isotope reconstruction of the Indian summer monsoon precipitation variability from Mawmluh cave located in Northeast India. Our data reveal that protracted droughts, embedded within multidecadal intervals of reduced monsoon rainfall, frequently occurred over the past millennium. These extreme events are in striking temporal synchrony with the historically documented droughts, famines, mass mortality events, and geopolitical changes in the Indian subcontinent. Our findings necessitate reconsideration of the region’s current water resources, sustainability, and mitigation policies that discount the possibility of protracted droughts in the future.
+#---------------------------------------
+# Funding_Agency
+#   Funding_Agency_Name: National Natural Science Foundation of China
+#   Grant: 41888101, 42150710534
+#---------------------------------------
+# Funding_Agency
+#   Funding_Agency_Name: Chinese Academy of Sciences (CAS) President's International Fellowship Initiative (PIFI)
+#   Grant:  41703007, 42172201, 2020VCA0019
+#---------------------------------------
+# Funding_Agency
+#   Funding_Agency_Name: US National Science Foundation
+#   Grant: 1702816
+#---------------------------------------
+# Site_Information
+#   Site_Name: Mawmluh Cave
+#   Location: India
+#   Northernmost_Latitude: 25.258889
+#   Southernmost_Latitude: 25.258889
+#   Easternmost_Longitude: 91.7125
+#   Westernmost_Longitude: 91.7125
+#   Elevation_m: 1290
+#---------------------------------------
+# Data_Collection
+#   Collection_Name: ML-8 d18O, d13C Kathayat2022
+#   First_Year: 1738
+#   Last_Year: 1906
+#   Time_Unit: year Common Era
+#   Core_Length_m: 
+#   Parameter_Keywords: oxygen isotopes, carbon isotopes
+#   Notes: 
+#---------------------------------------
+# Chronology_Information 
+#   Chronology: Uranium-Thorium
+#   Chronology_Download_Resource: https://www.ncei.noaa.gov/pub/data/paleo/templates/noaa-wds-paleo-uth-terms.csv
+#     Chronology_Download_Description: Uranium-Thorium terms and definitions.
+#   Chronology_Notes: 
+#   Rejection_Rationale:
+#   238U_Decay_Constant: 1.55125x10[-10]
+#   234U_Decay_Constant: 2.82206x10[-6]
+#   230Th_Decay_Constant: 9.1705x10[-6]
+#   Initial_230Th/232Th: 4.4 +/- 2.2 ppm
+#   Initial_230Th/232Th_Method: Values for a material at secular equilibrium, with the bulk earth 232Th/238U value of 3.8. The errors are arbitrarily assumed to be 25%.
+#   Age_Model_Method:
+#   Missing_Values: na
+#   Chronology_Table:
+# samp_id	depth_top_mm	238U_ppb	238U_2s_ppb	232Th_ppt	232Th_2s_ppt	230Th_232Th_atom_ppm	230Th_232Th_atom_2s_ppm	d234U_meas_permil	d234U_meas_2s_permil	230Th_238U_act	230Th_238U_act_2s	age_uncorr_BM	age_uncorr_2s_yr	age_corr_BM	age_corr_2s_yr	d234U_init_permil	d234U_init_2s_permil	age_corr_BP1950	age_corr_1s_yr	date_used
+# ML.8.1	0	2737.27373274785	4.23738979463138	1048.06794318242	21.5386143427983	34.7941819887411	4.25003309895901	-267.502118442252	1.16894241789831	8.08001505444885E-04	9.72967646442303E-05	120.358949045381	9.5033864683041	106.145022035212	10.0580078538093	-267.581504951278	1.16936883379773	44.1450220352115	5.02900392690465	yes
+# ML.8.2b	14	3863.23867685701	11.6976752349502	126.023243219998	4.52367970326231	598.707729381651	38.5141460494768	-267.35775640248	2.4542743416066	1.18453611999302E-03	6.33352253037135E-05	176.462799335509	21.462206276866	175.166711401042	22.5059672664508	-267.489952318766	2.45549835064901	106.166711401042	11.2529836332254	yes
+# ML.8-5b	34	4111.59000247863	12.0832668235912	131.600589620781	4.9122577473628	782.203619799261	45.011325186704	-266.349502325445	2.39290636559147	1.51845591143806E-03	6.665089266213E-05	225.95352031751	9.95680549581455	224.683460632647	9.99663575043413	-266.518440195996	2.39443592256409	155.683460632647	4.99831787521707	yes
+# ML.8.1A	55	4545.03575962166	7.92083734494718	151.455097227063	4.57076078363611	907.607014795074	36.3424959703759	-266.482535174692	1.3427304878214	1.83433547417333E-03	4.83804440237852E-05	273.073003020139	10.2296820779145	271.750386810447	10.2895899496385	-266.686977960425	1.34377181671956	209.750386810447	5.14479497481925	yes
+# 
+#---------------------------------------
+# Variables
+# PaST_Thesaurus_Download_Resource: https://www.ncei.noaa.gov/access/paleo-search/skos/past-thesaurus.rdf
+#   PaST_Thesaurus_Download_Description: Paleoenvironmental Standard Terms (PaST) Thesaurus terms, definitions, and relationships in SKOS format.
+#
+# Data variables follow that are preceded by "##" in columns one and two.
+# Variables list, one per line, shortname-tab-var components: what, material, error, units, seasonality, data type, detail, method, C or N for Character or Numeric data)
+#
+## depth_mm	depth,,,millimeter,,speleothems,,,N,
+## age_CE	age,,,year Common Era,,speleothems,,mass spectrometry,N,U-series dates mass spectrometry
+## d18O	delta 18O,,,per mil PDB,,speleothems,,isotope ratio mass spectrometry,N,reference period: 1081-1906 A.D.
+## d13C	delta 13C,,,per mil PDB,,speleothems,,isotope ratio mass spectrometry,N,reference period: 1081-1906 A.D.
+#------------------------
+# Data:
+# Data lines follow (have no #)
+# Data line format - tab-delimited text, variable short name as header
+# Missing_Values: NA
+depth_mm	age_CE	d18O	d13C
+0.00	1906.0	-5.60	0.87
+0.20	1905.0	-5.48	0.70
+0.40	1903.9	-5.70	0.69
+0.60	1902.9	-5.51	0.60
+0.80	1901.8	-5.58	0.46
+1.00	1900.8	-5.47	0.47
+1.20	1899.7	-5.66	0.59
+1.40	1898.7	-5.84	0.22
+1.60	1897.7	-5.78	0.34
+1.80	1896.6	-5.50	0.35
+2.00	1895.6	-5.86	0.26
+2.20	1894.6	-5.63	0.30
+2.40	1893.5	-5.57	0.07
+2.60	1892.5	-5.30	-0.21
+3.00	1890.5	-5.30	-0.31
+3.20	1889.4	-5.29	-0.40
+3.40	1888.4	-5.14	-0.36
+3.60	1887.4	-5.36	-0.37
+3.80	1886.4	-5.33	-0.40
+4.00	1885.4	-5.43	-0.31
+4.40	1883.4	-5.36	-0.24
+4.60	1882.4	-5.35	-0.29
+4.80	1881.4	-5.46	-0.33
+5.00	1880.4	-5.35	-0.40
+5.20	1879.4	-5.33	-0.32
+5.40	1878.5	-5.50	-0.41
+5.60	1877.5	-5.27	-0.27
+5.80	1876.5	-5.22	-0.29
+6.00	1875.6	-5.11	-0.19
+6.20	1874.6	-5.09	-0.25
+6.40	1873.7	-5.18	-0.31
+6.60	1872.7	-5.39	-0.41
+6.80	1871.8	-5.16	-0.23
+7.00	1870.9	-5.22	-0.20
+7.40	1869.0	-5.33	-0.22
+7.60	1868.1	-5.27	-0.33
+7.80	1867.2	-5.15	-0.21
+8.00	1866.4	-5.25	-0.30
+8.20	1865.5	-5.33	-0.47
+8.40	1864.6	-5.25	-0.42
+8.60	1863.7	-5.45	-0.37
+8.80	1862.9	-5.11	-0.25
+9.00	1862.0	-5.01	-0.35
+9.20	1861.2	-5.20	-0.38
+9.40	1860.4	-4.90	-0.12
+9.60	1859.5	-4.94	-0.28
+9.80	1858.7	-5.28	-0.50
+10.00	1857.9	-5.17	-0.39
+10.20	1857.1	-5.13	-0.54
+10.40	1856.4	-5.44	-1.01
+10.60	1855.6	-5.53	-0.73
+10.80	1854.8	-5.61	-1.15
+11.00	1854.1	-5.38	-0.68
+11.20	1853.4	-5.39	-1.29
+11.40	1852.6	-5.40	-1.27
+11.60	1851.9	-5.25	-0.63
+11.80	1851.2	-5.01	-1.11
+12.00	1850.5	-4.94	-0.50
+12.20	1849.8	-5.25	-1.21
+12.40	1849.2	-5.03	-0.44
+12.60	1848.5	-5.35	-0.95
+12.80	1847.9	-5.21	-0.86
+13.00	1847.3	-5.30	-0.60
+13.20	1846.6	-5.35	-0.95
+13.40	1846.0	-5.37	-0.39
+13.60	1845.5	-5.57	-0.85
+13.80	1844.9	-5.34	-0.52
+14.00	1844.3	-5.20	-0.74
+14.20	1843.8	-5.06	-0.78
+14.60	1842.7	-5.25	-0.97
+14.80	1842.1	-5.16	-0.38
+15.00	1841.6	-5.39	-1.30
+15.20	1841.0	-5.22	-0.96
+15.40	1840.5	-5.45	-1.22
+15.60	1840.0	-5.46	-1.56
+15.80	1839.4	-5.21	-0.98
+16.00	1838.9	-5.36	-1.15
+16.20	1838.3	-5.13	-1.08
+16.40	1837.8	-4.82	-0.62
+16.60	1837.3	-5.00	-1.46
+16.80	1836.7	-5.19	-0.86
+17.00	1836.2	-5.43	-0.94
+17.20	1835.7	-5.29	-1.36
+17.40	1835.1	-5.14	-0.65
+17.80	1834.1	-5.13	-0.83
+18.00	1833.6	-5.28	-0.47
+18.20	1833.0	-5.47	-1.09
+18.40	1832.5	-5.27	-0.30
+18.60	1832.0	-5.67	-1.14
+18.80	1831.5	-5.43	-1.13
+19.00	1831.0	-5.72	-0.56
+19.20	1830.4	-5.77	-1.46
+19.40	1829.9	-5.36	-0.91
+19.60	1829.4	-5.60	-0.78
+19.80	1828.9	-5.54	-1.50
+20.00	1828.4	-5.36	-0.71
+20.40	1827.4	-5.71	-1.36
+20.60	1826.9	-5.45	-0.64
+20.80	1826.4	-5.83	-1.39
+21.00	1825.8	-5.51	-1.09
+21.20	1825.3	-5.92	-1.00
+21.40	1824.8	-5.63	-1.45
+21.60	1824.3	-5.33	-0.41
+21.80	1823.8	-5.59	-1.16
+22.00	1823.3	-5.34	-0.65
+22.20	1822.8	-5.29	-0.37
+22.40	1822.3	-5.51	-1.22
+22.60	1821.8	-5.22	-0.42
+22.80	1821.3	-5.64	-0.93
+23.00	1820.8	-5.41	-0.75
+23.20	1820.3	-5.59	-0.78
+23.40	1819.8	-5.25	-0.50
+23.60	1819.3	-5.33	-0.85
+23.80	1818.9	-5.33	-0.23
+24.00	1818.4	-5.72	-1.20
+24.20	1817.9	-5.31	-0.33
+24.40	1817.4	-5.49	-0.79
+24.60	1816.9	-5.31	-0.46
+24.80	1816.4	-5.45	-0.93
+25.00	1815.9	-5.20	-0.39
+25.20	1815.4	-5.27	-1.02
+25.40	1814.9	-5.19	-0.48
+25.60	1814.4	-5.28	-0.80
+25.80	1814.0	-5.23	-0.47
+26.00	1813.5	-5.14	-0.63
+26.20	1813.0	-5.21	-0.63
+26.40	1812.5	-5.07	-0.57
+26.80	1811.5	-5.33	-0.55
+27.00	1811.1	-5.45	-0.54
+27.20	1810.6	-5.34	-0.33
+27.40	1810.1	-5.41	-0.53
+27.60	1809.6	-5.35	-0.49
+27.80	1809.1	-5.35	-0.55
+28.00	1808.7	-5.29	-0.73
+28.20	1808.2	-5.26	-0.51
+28.40	1807.7	-5.49	-0.61
+28.60	1807.2	-5.26	-0.52
+28.80	1806.7	-5.07	-0.44
+29.00	1806.3	-5.30	-0.58
+29.40	1805.3	-5.46	-0.64
+29.60	1804.8	-5.60	-0.82
+29.80	1804.4	-5.72	-0.50
+30.00	1803.9	-5.61	-0.64
+30.20	1803.4	-5.58	-0.62
+30.60	1802.5	-5.30	-0.37
+30.80	1802.0	-5.13	-0.25
+31.00	1801.5	-5.23	-0.41
+31.20	1801.0	-5.05	-0.41
+31.40	1800.6	-5.07	-0.44
+31.60	1800.1	-5.04	-0.41
+31.80	1799.6	-5.06	-0.38
+32.00	1799.2	-5.52	-0.43
+32.20	1798.7	-5.14	-0.41
+32.40	1798.2	-5.25	-0.47
+32.60	1797.7	-4.22	-0.16
+32.80	1797.3	-4.97	-0.50
+33.00	1796.8	-5.11	-0.52
+33.20	1796.3	-5.25	-0.45
+33.40	1795.9	-4.59	-0.38
+33.60	1795.4	-5.34	-0.66
+33.80	1794.9	-5.16	-0.77
+34.00	1794.4	-5.11	-0.71
+34.20	1794.0	-5.12	-0.71
+34.60	1793.0	-5.31	-0.97
+34.80	1792.5	-5.41	-0.75
+35.00	1792.1	-5.28	-1.10
+35.20	1791.6	-5.19	-0.96
+35.40	1791.1	-5.08	-0.82
+35.60	1790.6	-5.24	-0.84
+35.80	1790.1	-5.08	-0.97
+36.00	1789.7	-5.27	-0.99
+36.20	1789.2	-5.14	-0.95
+36.40	1788.7	-5.14	-0.89
+36.60	1788.2	-4.90	-0.81
+36.80	1787.7	-5.18	-0.91
+37.00	1787.2	-5.05	-0.94
+37.20	1786.7	-5.04	-0.79
+37.40	1786.2	-4.99	-0.72
+37.60	1785.7	-5.07	-0.80
+37.80	1785.2	-5.25	-0.71
+38.00	1784.7	-5.18	-1.22
+38.20	1784.2	-5.21	-0.98
+38.40	1783.7	-5.31	-1.02
+38.60	1783.2	-5.35	-1.03
+38.80	1782.7	-5.68	-1.49
+39.00	1782.2	-5.41	-1.31
+39.20	1781.7	-5.29	-1.07
+39.60	1780.7	-4.99	-1.40
+39.80	1780.1	-5.08	-1.30
+40.00	1779.6	-5.29	-1.10
+40.40	1778.6	-5.20	-1.07
+40.60	1778.1	-5.14	-1.11
+40.80	1777.6	-5.53	-1.27
+41.00	1777.1	-5.39	-1.47
+41.20	1776.5	-5.12	-1.02
+41.40	1776.0	-5.51	-1.60
+41.60	1775.5	-5.65	-1.65
+41.80	1775.0	-5.40	-1.46
+42.00	1774.5	-5.52	-1.55
+42.20	1773.9	-5.31	-1.40
+42.40	1773.4	-5.40	-1.45
+42.60	1772.9	-5.25	-1.01
+42.80	1772.4	-5.27	-0.82
+43.00	1771.8	-5.21	-1.03
+43.20	1771.3	-5.47	-0.91
+43.40	1770.8	-5.39	-1.01
+43.60	1770.2	-5.81	-1.16
+43.80	1769.7	-5.46	-1.43
+44.00	1769.2	-5.43	-1.16
+44.20	1768.6	-5.37	-1.42
+44.40	1768.1	-5.26	-1.32
+44.60	1767.6	-5.08	-1.12
+45.00	1766.5	-5.25	-1.40
+45.20	1766.0	-5.24	-0.84
+45.40	1765.4	-5.32	-1.81
+45.60	1764.9	-5.07	-0.77
+45.80	1764.4	-5.30	-1.61
+46.00	1763.8	-5.19	-1.09
+46.20	1763.3	-5.47	-1.60
+46.60	1762.2	-5.52	-1.66
+46.80	1761.7	-5.41	-1.28
+47.00	1761.2	-5.47	-1.81
+47.20	1760.6	-5.30	-1.46
+47.40	1760.1	-5.68	-2.24
+47.60	1759.5	-5.71	-1.97
+47.80	1759.0	-5.90	-2.25
+48.00	1758.5	-5.63	-1.73
+48.40	1757.4	-5.15	-1.20
+48.60	1756.8	-4.94	-1.04
+48.80	1756.3	-5.04	-0.76
+49.40	1754.7	-5.32	-1.65
+49.60	1754.1	-5.43	-1.25
+49.80	1753.6	-5.74	-2.18
+50.00	1753.1	-5.46	-1.49
+50.40	1752.0	-5.30	-1.02
+50.60	1751.4	-5.44	-1.89
+50.80	1750.9	-5.22	-1.10
+51.00	1750.4	-5.64	-2.04
+51.20	1749.8	-5.68	-1.96
+51.40	1749.3	-5.44	-1.55
+51.60	1748.7	-5.58	-2.10
+51.80	1748.2	-5.69	-1.66
+52.00	1747.7	-5.38	-1.29
+52.20	1747.1	-5.48	-1.95
+52.40	1746.6	-5.34	-1.42
+52.60	1746.0	-5.47	-1.63
+52.80	1745.5	-5.41	-1.36
+53.00	1745.0	-5.12	-1.25
+53.20	1744.4	-5.31	-1.18
+53.40	1743.9	-5.23	-1.38
+53.60	1743.3	-5.39	-1.39
+54.00	1742.3	-5.57	-1.77
+54.20	1741.7	-5.39	-1.22
+54.40	1741.2	-5.19	-1.31
+54.60	1740.7	-5.35	-1.19
+54.80	1740.1	-5.34	-1.20
+55.00	1739.6	-5.01	-1.21
+55.20	1739.1	-5.14	-0.98
+55.40	1738.5	-5.30	-1.26

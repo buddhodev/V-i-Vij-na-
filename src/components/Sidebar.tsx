@@ -5,6 +5,7 @@ import {
   Cpu,
   FileText,
   FlaskConical,
+  FolderUp,
   LayoutDashboard,
   LineChart,
   Map as MapIcon,
@@ -28,7 +29,8 @@ export type PageId =
   | 'results'
   | 'knowledge'
   | 'insights'
-  | 'method';
+  | 'method'
+  | 'gridded';
 
 export const NAV_ITEMS: {
   id: PageId;
@@ -43,6 +45,7 @@ export const NAV_ITEMS: {
   { id: 'knowledge', labelKey: 'knowledge', icon: BookOpen },
   { id: 'insights', labelKey: 'insights', icon: FileText },
   { id: 'method', labelKey: 'method', icon: FlaskConical },
+  { id: 'gridded', labelKey: 'gridded', icon: FolderUp },
 ];
 
 interface SidebarProps {

@@ -1,0 +1,31 @@
+cave,region_code,region_label,smoothing_yr,overlap_span,n_years,pearson_r_moisture,spearman_rho_moisture,r1_proxy,r1_rain,n_eff,p_neff,interpretation
+Sahiya Cave (SAH-AB_2023),AI,Whole India (AI),1,1813–2006,194,0.1549,0.1468,0.933,-0.024,194,0.0298,Significant positive moisture-rainfall coherence (wetter proxy = higher IITM rain)
+Sahiya Cave (SAH-AB_2023),AI,Whole India (AI),5,1813–2006,194,0.3118,0.2676,0.99,0.829,19,0.1937,Positive directional coherence (not significant after N_eff correction)
+Sahiya Cave (SAH-AB_2023),AI,Whole India (AI),10,1813–2006,194,0.3831,0.3674,0.996,0.94,6.4,0.4317,Positive directional coherence (not significant after N_eff correction)
+Sahiya Cave (SAH-AB_2023),NCI,North Central India (NCI),1,1831–2006,167,-0.0057,0.0016,0.943,0.048,152.6,0.9445,Weak/near-zero direct linear overlap at this scale
+Sahiya Cave (SAH-AB_2023),NCI,North Central India (NCI),5,1831–2006,167,0.006,0.0005,0.991,0.826,16.6,0.9821,Weak/near-zero direct linear overlap at this scale
+Sahiya Cave (SAH-AB_2023),NCI,North Central India (NCI),10,1831–2006,167,0.0583,0.0816,0.996,0.921,7.2,0.8995,Weak/near-zero direct linear overlap at this scale
+Sahiya Cave (SAH-AB_2023),NWI,North West India (NWI),1,1826–2006,169,0.1617,0.1478,0.939,-0.085,169,0.0342,Significant positive moisture-rainfall coherence (wetter proxy = higher IITM rain)
+Sahiya Cave (SAH-AB_2023),NWI,North West India (NWI),5,1826–2006,169,0.3562,0.3321,0.991,0.813,18.1,0.1454,Positive directional coherence (not significant after N_eff correction)
+Sahiya Cave (SAH-AB_2023),NWI,North West India (NWI),10,1826–2006,169,0.4945,0.4991,0.996,0.923,7.1,0.2595,Positive directional coherence (not significant after N_eff correction)
+Sahiya Cave (SAH-AB_2023),NMI,North Mountainous India (NMI),1,1844–2006,163,0.0774,0.0826,0.946,0.113,131.5,0.3772,Weak/near-zero direct linear overlap at this scale
+Sahiya Cave (SAH-AB_2023),NMI,North Mountainous India (NMI),5,1844–2006,163,0.1612,0.1265,0.992,0.877,11.3,0.6297,Positive directional coherence (not significant after N_eff correction)
+Sahiya Cave (SAH-AB_2023),NMI,North Mountainous India (NMI),10,1844–2006,163,0.2112,0.1676,0.996,0.953,4.2,0.7788,Positive directional coherence (not significant after N_eff correction)
+Sahiya Cave (SAH-AB_2023),NEI,North East India (NEI),1,1829–2006,178,-0.0142,-0.0033,0.939,0.106,145.8,0.8647,Weak/near-zero direct linear overlap at this scale
+Sahiya Cave (SAH-AB_2023),NEI,North East India (NEI),5,1829–2006,178,0.0206,0.0398,0.991,0.822,18.1,0.9351,Weak/near-zero direct linear overlap at this scale
+Sahiya Cave (SAH-AB_2023),NEI,North East India (NEI),10,1829–2006,178,-0.003,-0.0157,0.996,0.925,7.3,0.9947,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),AI,Whole India (AI),1,1813–1906,94,0.0344,0.0131,0.963,0.057,84.1,0.7551,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),AI,Whole India (AI),5,1813–1906,94,0.1154,0.1357,0.985,0.853,8.1,0.783,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),AI,Whole India (AI),10,1813–1906,94,0.1615,0.2591,0.995,0.954,3,1,Positive directional coherence (not significant after N_eff correction)
+Mawmluh Cave (MAW-Comp-Z),NCI,North Central India (NCI),1,1831–1906,67,0.1323,0.0866,0.929,0.123,53.3,0.339,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),NCI,North Central India (NCI),5,1831–1906,67,0.3259,0.3407,0.965,0.853,6.5,0.5011,Positive directional coherence (not significant after N_eff correction)
+Mawmluh Cave (MAW-Comp-Z),NCI,North Central India (NCI),10,1831–1906,67,0.47,0.5086,0.988,0.929,3,1,Positive directional coherence (not significant after N_eff correction)
+Mawmluh Cave (MAW-Comp-Z),NWI,North West India (NWI),1,1826–1906,69,0.0632,0.0654,0.922,-0.009,69,0.6042,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),NWI,North West India (NWI),5,1826–1906,69,0.0725,0.1134,0.966,0.843,7,0.877,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),NWI,North West India (NWI),10,1826–1906,69,-0.0007,0.1631,0.983,0.943,3,1,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),NMI,North Mountainous India (NMI),1,1844–1906,63,0.1378,0.0792,0.939,0.213,42,0.3789,Weak/near-zero direct linear overlap at this scale
+Mawmluh Cave (MAW-Comp-Z),NMI,North Mountainous India (NMI),5,1844–1906,63,0.2789,0.2941,0.979,0.855,5.6,0.6161,Positive directional coherence (not significant after N_eff correction)
+Mawmluh Cave (MAW-Comp-Z),NMI,North Mountainous India (NMI),10,1844–1906,63,0.3741,0.3757,0.996,0.925,3,1,Positive directional coherence (not significant after N_eff correction)
+Mawmluh Cave (MAW-Comp-Z),NEI,North East India (NEI),1,1829–1906,78,-0.1978,-0.2069,0.948,0.215,51.6,0.1554,Negative / local-regional divergence at this scale
+Mawmluh Cave (MAW-Comp-Z),NEI,North East India (NEI),5,1829–1906,78,-0.3154,-0.2627,0.976,0.818,8.7,0.419,Negative / local-regional divergence at this scale
+Mawmluh Cave (MAW-Comp-Z),NEI,North East India (NEI),10,1829–1906,78,-0.4172,-0.3068,0.991,0.928,3.2,0.6975,Negative / local-regional divergence at this scale

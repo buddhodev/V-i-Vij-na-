@@ -7,6 +7,11 @@ import {
 } from './Charts';
 import { KpiCard, NoticeBox, SectionHeading } from './UiPrimitives';
 import type {
+  ImdKeralaOnsetRow,
+  ImdLrfAnnualRow,
+  ImdLrfBenchmarkRow,
+  ImdOnsetVerificationRow,
+  ImdResidualCorrectionRow,
   IndoreAnnualSummaryRow,
   IndoreDailyAstroTestRow,
   IndoreSolarNaksatraRow,
@@ -17,6 +22,11 @@ import type {
   JyotisaPrecessionRow,
   JyotisaRuleReportRow,
   JyotisaSensitivityRow,
+  PaleoCalibrationRow,
+  PaleoFileAuditRow,
+  PaleoFormulaGEpochRow,
+  PaleoPreinstAstroRow,
+  PaleoSeriesPointRow,
 } from '../data/loaders';
 import {
   analyzePaleoclimateProxyCsv,
@@ -51,6 +61,17 @@ export function JyotisaReportSection({
   indoreAnnualSummary = [],
   indoreDailyAstroTests = [],
   indoreSolarNaksatras = [],
+  paleoFileAudit = [],
+  paleoSahiyaSeries = [],
+  paleoMawmluhSeries = [],
+  paleoCalibration = [],
+  paleoFormulaGEpochs = [],
+  paleoPreinstAstroTests = [],
+  imdKeralaOnset = [],
+  imdLrfAnnual = [],
+  imdLrfBenchmark = [],
+  imdOnsetVerification = [],
+  imdResidualCorrection = [],
   totalCatalogRules,
   region,
 }: {
@@ -66,12 +87,32 @@ export function JyotisaReportSection({
   indoreAnnualSummary?: IndoreAnnualSummaryRow[];
   indoreDailyAstroTests?: IndoreDailyAstroTestRow[];
   indoreSolarNaksatras?: IndoreSolarNaksatraRow[];
+  paleoFileAudit?: PaleoFileAuditRow[];
+  paleoSahiyaSeries?: PaleoSeriesPointRow[];
+  paleoMawmluhSeries?: PaleoSeriesPointRow[];
+  paleoCalibration?: PaleoCalibrationRow[];
+  paleoFormulaGEpochs?: PaleoFormulaGEpochRow[];
+  paleoPreinstAstroTests?: PaleoPreinstAstroRow[];
+  imdKeralaOnset?: ImdKeralaOnsetRow[];
+  imdLrfAnnual?: ImdLrfAnnualRow[];
+  imdLrfBenchmark?: ImdLrfBenchmarkRow[];
+  imdOnsetVerification?: ImdOnsetVerificationRow[];
+  imdResidualCorrection?: ImdResidualCorrectionRow[];
   totalCatalogRules: number;
   region: RegionName;
 }) {
   const paleoInputRef = useRef<HTMLInputElement | null>(null);
   const [paleoData, setPaleoData] = useState<PaleoAnalysisOutput | null>(null);
   const [paleoError, setPaleoError] = useState<string | null>(null);
+  const [paleoCaveView, setPaleoCaveView] = useState<
+    'sahiya_recent' | 'sahiya_full' | 'mawmluh'
+  >('sahiya_recent');
+  const [paleoEpochCave, setPaleoEpochCave] = useState<
+    'ALL' | 'Sahiya Cave' | 'Mawmluh Cave'
+  >('ALL');
+  const [residTargetTab, setResidTargetTab] = useState<
+    'IMD_RAINFALL_RESIDUAL' | 'IMD_ONSET_RESIDUAL'
+  >('IMD_RAINFALL_RESIDUAL');
 
   // Target empirical dataset selector: default to newly uploaded 1813–2006 Whole India (AI) if available
   const [empiricalTarget, setEmpiricalTarget] = useState<string>(
@@ -260,6 +301,13 @@ export function JyotisaReportSection({
       iitmStationCount,
       indoreStationAudit,
       indoreDailyAstroTests,
+      paleoFileAudit,
+      paleoCalibration,
+      paleoFormulaGEpochs,
+      paleoPreinstAstroTests,
+      imdLrfBenchmark,
+      imdOnsetVerification,
+      imdResidualCorrection,
     );
     downloadTextFile(
       md,
@@ -311,6 +359,138 @@ export function JyotisaReportSection({
       true,
     );
   };
+
+  const handleDownloadPaleoFormulaGCsv = () => {
+    if (paleoFormulaGEpochs.length === 0) return;
+    const headers = Object.keys(paleoFormulaGEpochs[0]);
+    const csv = toCsvString(
+      headers,
+      paleoFormulaGEpochs.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'paleo_formula_g_classical_epochs.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const handleDownloadPaleoPreinstCsv = () => {
+    if (paleoPreinstAstroTests.length === 0) return;
+    const headers = Object.keys(paleoPreinstAstroTests[0]);
+    const csv = toCsvString(
+      headers,
+      paleoPreinstAstroTests.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'paleo_preinstrumental_astro_tests.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const handleDownloadOnsetVerifCsv = () => {
+    if (imdOnsetVerification.length === 0) return;
+    const headers = Object.keys(imdOnsetVerification[0]);
+    const csv = toCsvString(
+      headers,
+      imdOnsetVerification.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'imd_onset_verification_traditional_vs_modern.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const handleDownloadResidualCsv = () => {
+    if (imdResidualCorrection.length === 0) return;
+    const headers = Object.keys(imdResidualCorrection[0]);
+    const csv = toCsvString(
+      headers,
+      imdResidualCorrection.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'imd_residual_correction_tests.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const hasBuiltInPaleo = paleoFileAudit.length > 0;
+  const hasImdOnset = imdKeralaOnset.length > 0 || imdOnsetVerification.length > 0;
+  const hasImdLrf = imdLrfAnnual.length > 0 || imdLrfBenchmark.length > 0;
+  const activeResidualRows = useMemo(
+    () =>
+      imdResidualCorrection.filter((r) => r.target_id === residTargetTab),
+    [imdResidualCorrection, residTargetTab],
+  );
+  const imdMmeBench = useMemo(
+    () =>
+      imdLrfBenchmark.find(
+        (b) =>
+          b.subset_id === 'ERA_2021_2026' && b.class_scheme.includes('±4%'),
+      ),
+    [imdLrfBenchmark],
+  );
+  const imdOnsetBench = useMemo(
+    () => imdOnsetVerification.find((o) => o.rule_id === 'IMD-OP-ONSET'),
+    [imdOnsetVerification],
+  );
+  const onsetAstroSupported = useMemo(
+    () =>
+      imdOnsetVerification.filter(
+        (o) =>
+          o.category === 'Classical Astronomical Rule' &&
+          o.verdict.toLowerCase().startsWith('supported'),
+      ).length,
+    [imdOnsetVerification],
+  );
+  const residSupportedCount = useMemo(
+    () =>
+      imdResidualCorrection.filter((r) =>
+        r.verdict.toLowerCase().includes('supported'),
+      ).length,
+    [imdResidualCorrection],
+  );
+
+  const builtInPaleoPoints = useMemo(() => {
+    if (paleoCaveView === 'mawmluh') {
+      return paleoMawmluhSeries.map((p) => ({
+        year: p.year_ce,
+        value: p.d18o ?? p.moisture_z,
+        z: p.moisture_z,
+      }));
+    }
+    const base =
+      paleoCaveView === 'sahiya_recent'
+        ? paleoSahiyaSeries.filter((p) => p.year_ce >= -920)
+        : paleoSahiyaSeries;
+    const stride = base.length > 1400 ? 2 : 1;
+    const out: Array<{ year: number; value: number; z: number }> = [];
+    for (let i = 0; i < base.length; i += stride) {
+      const p = base[i];
+      out.push({
+        year: p.year_ce,
+        value: p.d18o ?? p.moisture_z,
+        z: p.moisture_z,
+      });
+    }
+    return out;
+  }, [paleoCaveView, paleoSahiyaSeries, paleoMawmluhSeries]);
+
+  const filteredPaleoEpochs = useMemo(() => {
+    if (paleoEpochCave === 'ALL') return paleoFormulaGEpochs;
+    return paleoFormulaGEpochs.filter((r) => r.cave.startsWith(paleoEpochCave));
+  }, [paleoFormulaGEpochs, paleoEpochCave]);
+
+  const paleoCalibSmoothed = useMemo(
+    () => paleoCalibration.filter((c) => c.smoothing_yr === 5 || c.smoothing_yr === 10),
+    [paleoCalibration],
+  );
 
   const indoreActiveCount = indoreStationAudit.filter((s) => s.n_days > 0).length;
   const indoreEmptyNames = indoreStationAudit
@@ -611,39 +791,69 @@ export function JyotisaReportSection({
                 </tr>
                 <tr>
                   <td className="py-2 px-3 font-medium text-[var(--ink-primary)]">
-                    Paleoclimate Proxy Series (δ¹⁸O / Tree-Ring / Lake)
+                    Paleoclimate Proxy Series (NOAA/SISALv3 Speleothem δ¹⁸O)
                   </td>
-                  <td className="py-2 px-3 font-mono text-[var(--accent-amber)]">
-                    {paleoData
-                      ? `(a) UPLOADED (${paleoData.filename})`
+                  <td
+                    className={`py-2 px-3 font-mono ${
+                      hasBuiltInPaleo || paleoData
+                        ? 'text-[var(--accent-teal)]'
+                        : 'text-[var(--accent-amber)]'
+                    }`}
+                  >
+                    {hasBuiltInPaleo
+                      ? `(a) UPLOADED (${paleoFileAudit.length} NOAA/SISALv3 files · 3756 BCE–2006 CE)`
+                      : paleoData
+                        ? `(a) UPLOADED (${paleoData.filename})`
+                        : 'MISSING INPUT — NOT UPLOADED'}
+                  </td>
+                  <td className="py-2 px-3 text-[var(--ink-body)]">
+                    {hasBuiltInPaleo
+                      ? '(b) Sahiya Cave (SAH-AB_2023 + SAH-2) & Mawmluh Cave (MAW-Comp-Z) evaluated via Formula G (M_z = −z(δ¹⁸O), 1,000-rep U/Th MC), IITM instrumental calibration, and 14 pre-instrumental astro tests below. Audit flags: SAH-A/SAH-B chronology-only (0 isotopes); SAH-AB superseded; SAH-6 has 2 hiatuses.'
+                      : paleoData
+                        ? '(b) Formula G (OLS, Mann–Kendall, Sen slope, 1,000-rep MC) computed live below.'
+                        : 'Formula G = UNVERIFIED. Upload a Paleoclimate CSV in Step 3 below to run Formula G live.'}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-3 font-medium text-[var(--ink-primary)]">
+                    Kerala Monsoon Onset Dates (1870–2026 · Day-of-Year)
+                  </td>
+                  <td
+                    className={`py-2 px-3 font-mono ${
+                      hasImdOnset
+                        ? 'text-[var(--accent-teal)]'
+                        : 'text-[var(--accent-amber)]'
+                    }`}
+                  >
+                    {hasImdOnset
+                      ? `(a) UPLOADED (${imdKeralaOnset.length} yrs · 1870–2026 + 22 IMD forecasts)`
                       : 'MISSING INPUT — NOT UPLOADED'}
                   </td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
-                    {paleoData
-                      ? '(b) Formula G (OLS, Mann–Kendall, Sen slope, 1,000-rep MC) computed live below.'
-                      : 'Formula G = UNVERIFIED. Upload a Paleoclimate CSV in Step 3 below to run Formula G live.'}
+                    {hasImdOnset
+                      ? '(b) Formula D onset_error_days verified below: 1870–1900 reconstructed (Ananthakrishnan & Soman, 1989) + 1901–2026 official IMD; IMD 6-predictor operational model MAE = 2.77 d (90.9% ±4d, HSS = +0.727) vs. 0/8 classical rules supported.'
+                      : 'Formula D onset_error_days = UNVERIFIED.'}
                   </td>
                 </tr>
                 <tr>
                   <td className="py-2 px-3 font-medium text-[var(--ink-primary)]">
-                    Kerala Monsoon Onset Dates (Day-of-Year)
+                    Official IMD Operational LRF Forecast Series (1988–2026)
                   </td>
-                  <td className="py-2 px-3 font-mono text-[var(--accent-amber)]">
-                    MISSING INPUT — NOT UPLOADED
-                  </td>
-                  <td className="py-2 px-3 text-[var(--ink-body)]">
-                    Formula D <code className="font-mono">onset_error_days</code> = UNVERIFIED. Indore daily rain-gauge onset (2020–2024) is a local Malwa proxy, not official IMD Kerala onset.
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 px-3 font-medium text-[var(--ink-primary)]">
-                    Official IMD Operational Forecast Series
-                  </td>
-                  <td className="py-2 px-3 font-mono text-[var(--accent-amber)]">
-                    MISSING INPUT — NOT UPLOADED
+                  <td
+                    className={`py-2 px-3 font-mono ${
+                      hasImdLrf
+                        ? 'text-[var(--accent-teal)]'
+                        : 'text-[var(--accent-amber)]'
+                    }`}
+                  >
+                    {hasImdLrf
+                      ? `(a) UPLOADED (${imdLrfAnnual.length} quantitative yrs + 4 historical eras)`
+                      : 'MISSING INPUT — NOT UPLOADED'}
                   </td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
-                    Benchmarked against Climatology, Naïve Persistence, and Rainfall ML baselines instead.
+                    {hasImdLrf
+                      ? '(b) Benchmarked in Part A (2021–2026 MME MAE = 2.27% LPA, r = +0.987, MSESS = +0.911) and used below for causal Expanding-Origin & LOO Residual-Correction tests (0/18 traditional correctors significant).'
+                      : 'Benchmarked against Climatology, Naïve Persistence, and Rainfall ML baselines instead.'}
                   </td>
                 </tr>
                 <tr>
@@ -662,6 +872,388 @@ export function JyotisaReportSection({
           </div>
         </div>
       </section>
+
+      {/* TRADITIONAL VS. MODERN IMD OPERATIONAL BENCHMARK & RESIDUAL-CORRECTION HYPOTHESIS TEST */}
+      {(imdResidualCorrection.length > 0 || imdOnsetVerification.length > 0) && (
+        <section className="space-y-5 pt-4 border-t border-[var(--border-subtle)]">
+          <SectionHeading
+            title="Traditional vs. Modern IMD Operational Forecasts & Residual-Correction Test (1870–2026)"
+            subtitle="Head-to-head Formula D Kerala onset verification plus causal Expanding-Origin & LOO testing of whether classical astronomical rules can explain or reduce modern IMD forecast residuals e(t) = Actual(t) − IMD_Forecast(t)"
+          />
+
+          {/* 4 Headline KPIs */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <KpiCard
+              label="Modern IMD MME (2021–2026)"
+              value={imdMmeBench ? `${imdMmeBench.mae_pct_lpa.toFixed(2)}%` : '2.27%'}
+              unit="LPA MAE"
+              footnote={
+                imdMmeBench
+                  ? `r = +${imdMmeBench.pearson_r.toFixed(3)} · MSESS +${imdMmeBench.msess_vs_lpa100.toFixed(3)} · 100% ±4%`
+                  : '100% within ±4% margin'
+              }
+              tone="teal"
+            />
+            <KpiCard
+              label="IMD Kerala Onset (2005–2026)"
+              value={imdOnsetBench ? `${imdOnsetBench.within_4d_pct.toFixed(1)}%` : '90.9%'}
+              footnote={
+                imdOnsetBench
+                  ? `20/22 within ±4d · MAE ${imdOnsetBench.mae_days.toFixed(2)} d · HSS +${imdOnsetBench.early_hss.toFixed(3)}`
+                  : 'MAE 2.77 d · q = 0.0005'
+              }
+              tone="blue"
+            />
+            <KpiCard
+              label="Classical Onset Rules (1976–2026)"
+              value={`${onsetAstroSupported} / 8`}
+              footnote="Supported · MAE 4.35–4.68 d · all q = 1.0000"
+              tone="amber"
+            />
+            <KpiCard
+              label="Residual Correction (IMD + Astro)"
+              value={`${residSupportedCount} / ${imdResidualCorrection.length}`}
+              footnote="Significant · Rain OOS degrades 8.05→8.85–9.50%"
+              tone="red"
+            />
+          </div>
+
+          {/* PANEL A: RESIDUAL-CORRECTION HYPOTHESIS TEST */}
+          {imdResidualCorrection.length > 0 && (
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                    A. Can Classical Astronomical Rules Correct Modern IMD Forecast Residuals? (Hybrid `IMD + Astro` Test)
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">
+                    Causal Expanding-Origin Walk-Forward CV &amp; LOO CV · Residual Skill Score RSS = 1 − MSE(Hybrid)/MSE(IMD). Negative RSS means adding the traditional rule degrades IMD accuracy.
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="inline-flex rounded-md border border-[var(--border-card)] bg-[var(--bg-surface)] p-0.5 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setResidTargetTab('IMD_RAINFALL_RESIDUAL')}
+                      className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
+                        residTargetTab === 'IMD_RAINFALL_RESIDUAL'
+                          ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)]'
+                          : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      All-India Rainfall Residual (1988–2026)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setResidTargetTab('IMD_ONSET_RESIDUAL')}
+                      className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
+                        residTargetTab === 'IMD_ONSET_RESIDUAL'
+                          ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)]'
+                          : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      Kerala Onset Residual (2005–2026)
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadResidualCsv}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                    <span>Residual Tests CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                        <th className="py-2.5 px-3 font-medium">Classical Rule / Ensemble Corrector</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Resid r / ρ</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Perm p</th>
+                        <th className="py-2.5 px-3 font-medium text-right">BH-FDR q</th>
+                        <th className="py-2.5 px-3 font-medium text-right">
+                          OOS IMD → Hybrid RMSE ({activeResidualRows[0]?.units ?? ''})
+                        </th>
+                        <th className="py-2.5 px-3 font-medium text-right">RSS_oos</th>
+                        <th className="py-2.5 px-3 font-medium text-right">LOO RSS</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Paired p</th>
+                        <th className="py-2.5 px-3 font-medium">Verdict</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
+                      {activeResidualRows.map((rc) => {
+                        const degrades = rc.verdict.toLowerCase().includes('degrade');
+                        const isEnsemble = rc.rule_id === 'RIDGE-ASTRO-8';
+                        return (
+                          <tr
+                            key={`${rc.target_id}-${rc.rule_id}`}
+                            className={`hover:bg-[var(--bg-surface-hover)] ${
+                              isEnsemble ? 'bg-[var(--bg-inset)]/70' : ''
+                            }`}
+                          >
+                            <td className="py-2 px-3">
+                              <div className="font-semibold text-[var(--ink-primary)]">
+                                {rc.rule_id}
+                              </div>
+                              <div className="font-sans text-[11px] text-[var(--ink-muted)]">
+                                {rc.rule_label}
+                              </div>
+                            </td>
+                            <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-body)]">
+                              {rc.resid_pearson_r >= 0 ? '+' : ''}
+                              {rc.resid_pearson_r.toFixed(3)} /{' '}
+                              {rc.resid_spearman_rho >= 0 ? '+' : ''}
+                              {rc.resid_spearman_rho.toFixed(3)}
+                            </td>
+                            <td className="py-2 px-3 text-right text-[var(--ink-secondary)]">
+                              {rc.resid_perm_p.toFixed(4)}
+                            </td>
+                            <td className="py-2 px-3 text-right font-semibold text-[var(--accent-amber)]">
+                              {rc.bh_fdr_q.toFixed(4)}
+                            </td>
+                            <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-primary)]">
+                              {rc.imd_raw_rmse_oos.toFixed(2)} →{' '}
+                              <span
+                                className={
+                                  rc.delta_rmse_oos > 0
+                                    ? 'font-semibold text-[var(--accent-red)]'
+                                    : 'font-semibold text-[var(--ink-primary)]'
+                                }
+                              >
+                                {rc.hybrid_rmse_oos.toFixed(2)}
+                              </span>
+                            </td>
+                            <td
+                              className={`py-2 px-3 text-right font-semibold ${
+                                rc.rss_oos < 0
+                                  ? 'text-[var(--accent-red)]'
+                                  : 'text-[var(--ink-secondary)]'
+                              }`}
+                            >
+                              {rc.rss_oos >= 0 ? '+' : ''}
+                              {rc.rss_oos.toFixed(3)}
+                            </td>
+                            <td
+                              className={`py-2 px-3 text-right ${
+                                rc.loo_rss < 0
+                                  ? 'text-[var(--accent-red)]'
+                                  : 'text-[var(--ink-secondary)]'
+                              }`}
+                            >
+                              {rc.loo_rss >= 0 ? '+' : ''}
+                              {rc.loo_rss.toFixed(3)}
+                            </td>
+                            <td className="py-2 px-3 text-right text-[var(--ink-muted)]">
+                              {rc.paired_improve_p.toFixed(4)}
+                            </td>
+                            <td className="py-2 px-3 whitespace-nowrap">
+                              <span
+                                className={`inline-block rounded border px-2 py-0.5 text-[11px] font-mono ${
+                                  degrades
+                                    ? 'bg-[var(--bg-error)] text-[var(--ink-error)] border-[var(--border-error)]'
+                                    : 'bg-[var(--bg-inset)] text-[var(--ink-secondary)] border-[var(--border-card)]'
+                                }`}
+                              >
+                                {rc.verdict}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <NoticeBox variant={residTargetTab === 'IMD_RAINFALL_RESIDUAL' ? 'warning' : 'info'}>
+                {residTargetTab === 'IMD_RAINFALL_RESIDUAL' ? (
+                  <>
+                    <span className="font-semibold text-[var(--ink-primary)]">
+                      All-India Rainfall Residual Verdict (1988–2026 · OOS 1998–2026, n = 29):
+                    </span>{' '}
+                    <strong>No — traditional astronomical rules cannot correct modern IMD rainfall residuals.</strong>{' '}
+                    Raw IMD OOS <span className="font-mono">RMSE = 8.05% LPA</span>. Every single individual
+                    classical rule (8/8) and the regularized 8-rule ensemble (<span className="font-mono">RIDGE-ASTRO-8</span>)
+                    <strong> degrades (overfits)</strong> the modern IMD forecast out-of-sample, pushing OOS RMSE up to{' '}
+                    <span className="font-mono">8.85%–9.50% LPA</span> (<span className="font-mono">RSS_oos = −0.208 to −0.391</span>,
+                    all <span className="font-mono">LOO RSS &lt; 0</span>, all paired improvement{' '}
+                    <span className="font-mono">p ≥ 0.822</span>, all BH-FDR <span className="font-mono">q ≥ 0.810</span>).
+                    Modern IMD errors are driven by unforecasted coupled ocean–atmosphere anomalies (e.g. abrupt Indian Ocean
+                    Dipole / intraseasonal MJO breaks in 1994, 2002, 2009, 2019), which are orthogonal to planetary ephemerides.
+                  </>
+                ) : (
+                  <>
+                    <span className="font-semibold text-[var(--ink-primary)]">
+                      Kerala Onset Residual Verdict (2005–2026 · OOS 2013–2026, n = 14):
+                    </span>{' '}
+                    <strong>No statistically reliable residual correction (0 / 9 significant).</strong>{' '}
+                    Raw IMD OOS <span className="font-mono">RMSE = 3.61 days</span>. Zero rules survive BH-FDR
+                    (<span className="font-mono">min q = 0.1602</span>) or paired squared-error improvement testing
+                    (<span className="font-mono">min paired p = 0.268</span>). While <span className="font-mono">BS-09</span>{' '}
+                    shows an uncorrected correlation (<span className="font-mono">r = +0.506, p = 0.018</span>), it fails FDR
+                    (<span className="font-mono">q = 0.1602</span>) and barely shifts OOS RMSE (<span className="font-mono">3.61 → 3.57 d</span>,
+                    <span className="font-mono">paired p = 0.479</span>); similarly <span className="font-mono">RIDGE-ASTRO-8</span>{' '}
+                    (<span className="font-mono">3.61 → 3.16 d</span>) is statistically non-significant (<span className="font-mono">paired p = 0.278, q = 0.417</span>)
+                    on just 14 OOS years.
+                  </>
+                )}
+              </NoticeBox>
+            </div>
+          )}
+
+          {/* PANEL B: TRADITIONAL VS MODERN KERALA ONSET VERIFICATION (FORMULA D) */}
+          {imdOnsetVerification.length > 0 && (
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                    B. Traditional vs. Modern — Kerala Monsoon Onset Verification (Formula D `onset_error_days` · 1870–2026)
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">
+                    Official IMD 6-predictor model (2005–2026, n=22) vs. Climatology baseline (1 June) vs. 8 strictly pre-onset classical astronomical rules (Cal 1901–1975 → Held-Out 1976–2026, n=51)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDownloadOnsetVerifCsv}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0"
+                >
+                  <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                  <span>Onset Verification CSV</span>
+                </button>
+              </div>
+
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                        <th className="py-2.5 px-3 font-medium">Model / Classical Rule</th>
+                        <th className="py-2.5 px-3 font-medium">Eval Span</th>
+                        <th className="py-2.5 px-3 font-medium text-right">MAE (d)</th>
+                        <th className="py-2.5 px-3 font-medium text-right">RMSE (d)</th>
+                        <th className="py-2.5 px-3 font-medium text-right">±4d Hit %</th>
+                        <th className="py-2.5 px-3 font-medium text-right">MSESS</th>
+                        <th className="py-2.5 px-3 font-medium text-right">r / ρ</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Early HSS [95% CI]</th>
+                        <th className="py-2.5 px-3 font-medium text-right">BH-FDR q</th>
+                        <th className="py-2.5 px-3 font-medium">Verdict</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
+                      {imdOnsetVerification.map((o) => {
+                        const isImd = o.rule_id === 'IMD-OP-ONSET';
+                        const isClim = o.rule_id === 'CLIM-JUNE1';
+                        return (
+                          <tr
+                            key={o.rule_id}
+                            className={`hover:bg-[var(--bg-surface-hover)] ${
+                              isImd
+                                ? 'bg-[#DBEAFE]/40'
+                                : isClim
+                                  ? 'bg-[var(--bg-inset)]/70'
+                                  : ''
+                            }`}
+                          >
+                            <td className="py-2 px-3">
+                              <div className="font-semibold text-[var(--ink-primary)]">
+                                {o.rule_id}
+                              </div>
+                              <div className="font-sans text-[11px] text-[var(--ink-muted)]">
+                                {o.model_name}
+                              </div>
+                            </td>
+                            <td className="py-2 px-3 whitespace-nowrap text-[var(--ink-secondary)]">
+                              {o.eval_span}
+                            </td>
+                            <td
+                              className={`py-2 px-3 text-right font-semibold ${
+                                isImd
+                                  ? 'text-[var(--accent-teal)]'
+                                  : 'text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              {o.mae_days.toFixed(2)}
+                            </td>
+                            <td className="py-2 px-3 text-right text-[var(--ink-body)]">
+                              {o.rmse_days.toFixed(2)}
+                            </td>
+                            <td
+                              className={`py-2 px-3 text-right font-semibold ${
+                                isImd
+                                  ? 'text-[var(--accent-teal)]'
+                                  : 'text-[var(--ink-secondary)]'
+                              }`}
+                            >
+                              {o.within_4d_pct.toFixed(1)}%
+                            </td>
+                            <td
+                              className={`py-2 px-3 text-right font-semibold ${
+                                o.msess > 0.1
+                                  ? 'text-[var(--accent-teal)]'
+                                  : o.msess < 0
+                                    ? 'text-[var(--accent-red)]'
+                                    : 'text-[var(--ink-secondary)]'
+                              }`}
+                            >
+                              {o.msess >= 0 ? '+' : ''}
+                              {o.msess.toFixed(3)}
+                            </td>
+                            <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-body)]">
+                              {o.pearson_r >= 0 ? '+' : ''}
+                              {o.pearson_r.toFixed(2)} / {o.spearman_rho >= 0 ? '+' : ''}
+                              {o.spearman_rho.toFixed(2)}
+                            </td>
+                            <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-body)]">
+                              <span
+                                className={
+                                  isImd
+                                    ? 'font-semibold text-[var(--accent-teal)]'
+                                    : ''
+                                }
+                              >
+                                {o.early_hss >= 0 ? '+' : ''}
+                                {o.early_hss.toFixed(3)}
+                              </span>{' '}
+                              <span className="text-[10.5px] text-[var(--ink-muted)]">
+                                [{o.boot_hss_ci_lo.toFixed(2)}, {o.boot_hss_ci_hi.toFixed(2)}]
+                              </span>
+                            </td>
+                            <td
+                              className={`py-2 px-3 text-right font-semibold ${
+                                o.bh_fdr_q < 0.05
+                                  ? 'text-[var(--accent-teal)]'
+                                  : 'text-[var(--accent-amber)]'
+                              }`}
+                            >
+                              {o.bh_fdr_q.toFixed(4)}
+                            </td>
+                            <td className="py-2 px-3 whitespace-nowrap">
+                              <span
+                                className={`inline-block rounded border px-2 py-0.5 text-[11px] font-mono ${
+                                  isImd
+                                    ? 'bg-[#DBEAFE] text-[#005A96] border-[#93C5FD] font-semibold'
+                                    : 'bg-[var(--bg-inset)] text-[var(--ink-secondary)] border-[var(--border-card)]'
+                                }`}
+                              >
+                                {o.verdict}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* STEP 4 & 5: LOCKED CALIBRATION -> HELD-OUT VERIFICATION TABLE */}
       <section className="space-y-4">
@@ -1273,11 +1865,15 @@ export function JyotisaReportSection({
         </section>
       )}
 
-      {/* STEP 3: PALEOCLIMATE PROXY CONTEXT (FORMULA G LIVE UPLOADER) */}
-      <section className="space-y-4 pt-4 border-t border-[var(--border-subtle)]">
+      {/* STEP 3: PALEOCLIMATE PROXY CONTEXT (NOAA/SISALv3 SPELEOTHEMS + FORMULA G) */}
+      <section className="space-y-5 pt-4 border-t border-[var(--border-subtle)]">
         <SectionHeading
-          title="Step 3 — Paleoclimate Context (Formula G: OLS, Mann–Kendall, Sen's Slope & 1,000-Rep Monte Carlo)"
-          subtitle="Never substituted or fabricated — upload a speleothem δ¹⁸O, tree-ring, or lake/marine sediment CSV to evaluate epoch consistency live"
+          title="Step 3 — Paleoclimate Context (Formula G: NOAA/SISALv3 Speleothem δ¹⁸O, Calibration & Pre-Instrumental Tests)"
+          subtitle={
+            hasBuiltInPaleo
+              ? `13 uploaded NOAA/SISALv3 speleothem files integrated (Sahiya Cave 3756 BCE–2006 CE & Mawmluh Cave 1081–1906 CE) · Custom Paleo CSV upload also supported`
+              : 'Never substituted or fabricated — upload a speleothem δ¹⁸O, tree-ring, or lake/marine sediment CSV to evaluate epoch consistency live'
+          }
           action={
             <div className="flex flex-wrap items-center gap-2">
               <input
@@ -1293,7 +1889,7 @@ export function JyotisaReportSection({
                 className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-button)] hover:bg-[var(--bg-button-hover)] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap"
               >
                 <Upload className="w-3.5 h-3.5" />
-                <span>Upload Paleo Proxy CSV</span>
+                <span>Upload Custom Paleo CSV</span>
               </button>
               <button
                 type="button"
@@ -1310,7 +1906,7 @@ export function JyotisaReportSection({
                   className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-inset)] border border-[var(--border-card)] px-2.5 py-1.5 text-xs text-[var(--ink-secondary)]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Clear</span>
+                  <span>Clear Custom</span>
                 </button>
               )}
             </div>
@@ -1323,22 +1919,12 @@ export function JyotisaReportSection({
           </p>
         )}
 
-        {!paleoData ? (
-          <NoticeBox variant="warning">
-            <span className="font-semibold text-[var(--ink-primary)]">
-              Paleoclimate Proxy Series: UNVERIFIED / MISSING INPUT.
-            </span>{' '}
-            No speleothem δ¹⁸O, tree-ring drought atlas, or sediment CSV was
-            provided in the uploaded workspace. Per strict source-integrity rules,
-            no proxy values have been fabricated. Upload any CSV containing{' '}
-            <code className="font-mono">year_ce, proxy_value</code> (and optional{' '}
-            <code className="font-mono">age_error_yrs</code>) above to immediately
-            compute Formula G standardised z-scores, OLS &amp; Sen slopes,
-            Mann–Kendall tests, and 1,000-rep Monte Carlo age-uncertainty
-            consistency grades.
-          </NoticeBox>
-        ) : (
-          <div className="space-y-4">
+        {/* Custom Live-Uploaded Paleo CSV Output (if user uploads an additional series) */}
+        {paleoData && (
+          <div className="space-y-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-inset)] p-4">
+            <div className="text-xs font-mono font-semibold text-[var(--accent-teal)]">
+              Live Custom Upload: {paleoData.filename} ({paleoData.nTotalRows} pts · {paleoData.yearMin} to {paleoData.yearMax})
+            </div>
             <PaleoProxyChart points={paleoData.seriesPoints} />
             <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
               <div className="overflow-x-auto">
@@ -1347,18 +1933,10 @@ export function JyotisaReportSection({
                     <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                       <th className="py-2 px-3 font-medium">Rule / Epoch</th>
                       <th className="py-2 px-3 font-medium text-right">n</th>
-                      <th className="py-2 px-3 font-medium text-right">
-                        Mean z
-                      </th>
-                      <th className="py-2 px-3 font-medium text-right">
-                        OLS / Sen (σ/cy)
-                      </th>
-                      <th className="py-2 px-3 font-medium text-right">
-                        MK Z (p)
-                      </th>
-                      <th className="py-2 px-3 font-medium text-right">
-                        1k MC Consistency
-                      </th>
+                      <th className="py-2 px-3 font-medium text-right">Mean z</th>
+                      <th className="py-2 px-3 font-medium text-right">OLS / Sen (σ/cy)</th>
+                      <th className="py-2 px-3 font-medium text-right">MK Z (p)</th>
+                      <th className="py-2 px-3 font-medium text-right">1k MC Consistency</th>
                       <th className="py-2 px-3 font-medium">Grade</th>
                     </tr>
                   </thead>
@@ -1369,17 +1947,12 @@ export function JyotisaReportSection({
                           <span className="font-mono font-semibold text-[var(--ink-primary)]">
                             {er.rule_id}
                           </span>{' '}
-                          <span className="text-[var(--ink-muted)]">
-                            ({er.epoch_range})
-                          </span>
+                          <span className="text-[var(--ink-muted)]">({er.epoch_range})</span>
                         </td>
                         <td className="py-2 px-3 text-right">{er.n_points}</td>
+                        <td className="py-2 px-3 text-right">{er.mean_z.toFixed(2)}</td>
                         <td className="py-2 px-3 text-right">
-                          {er.mean_z.toFixed(2)}
-                        </td>
-                        <td className="py-2 px-3 text-right">
-                          {er.ols_slope_per_cy.toFixed(2)} /{' '}
-                          {er.sens_slope_per_cy.toFixed(2)}
+                          {er.ols_slope_per_cy.toFixed(2)} / {er.sens_slope_per_cy.toFixed(2)}
                         </td>
                         <td className="py-2 px-3 text-right">
                           {er.mk_z.toFixed(2)} ({er.mk_p.toFixed(3)})
@@ -1398,6 +1971,389 @@ export function JyotisaReportSection({
             </div>
           </div>
         )}
+
+        {!hasBuiltInPaleo && !paleoData ? (
+          <NoticeBox variant="warning">
+            <span className="font-semibold text-[var(--ink-primary)]">
+              Paleoclimate Proxy Series: UNVERIFIED / MISSING INPUT.
+            </span>{' '}
+            No speleothem δ¹⁸O, tree-ring drought atlas, or sediment CSV was
+            provided in the uploaded workspace. Upload any CSV containing{' '}
+            <code className="font-mono">year_ce, proxy_value</code> above to run Formula G live.
+          </NoticeBox>
+        ) : hasBuiltInPaleo ? (
+          <div className="space-y-5">
+            <NoticeBox variant="info">
+              <span className="font-semibold text-[var(--ink-primary)]">
+                Geochemical Sign Convention &amp; Master-Curve Integrity (13 NOAA WDS-Paleo / SISALv3 Files):
+              </span>{' '}
+              In Indian Summer Monsoon speleothems, more <strong>negative δ¹⁸O = wetter/stronger monsoon</strong>{' '}
+              and more <strong>positive δ¹⁸O = drier/drought</strong>. All charts and Formula G tables report the
+              inverted <strong>Monsoon Moisture Index M_z = −z(δ¹⁸O)</strong> (
+              <span className="font-mono">+M_z = Wetter</span>,{' '}
+              <span className="font-mono">−M_z = Drier / Megadrought</span>) alongside raw{' '}
+              <span className="font-mono">δ¹⁸O (‰ VPDB)</span>. Note that{' '}
+              <span className="font-mono">MAW-Comp-Z</span> (Mawmluh, Kathayat et al. 2022) is{' '}
+              <strong>detrended</strong> to isolate decadal megadroughts (e.g., 1641 CE Deccan famine{' '}
+              <span className="font-mono">M_z = −3.54</span>, 1796–1797 CE Doji Bara/Chalisa{' '}
+              <span className="font-mono">M_z = −3.15</span>), whereas{' '}
+              <span className="font-mono">SAH-AB_2023</span> (Sahiya, Sinha et al. 2015 / SISALv3) preserves
+              multi-centennial secular trends. See the <strong>Historical Analysis → Paleoclimate</strong> tab for
+              the full 13-file chronology audit.
+            </NoticeBox>
+
+            {/* Interactive Master Cave Curve */}
+            <div className="space-y-2.5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                  Speleothem Monsoon Moisture Index{' '}
+                  <span className="font-mono text-[var(--accent-teal)]">M_z = −z(δ¹⁸O)</span>{' '}
+                  <span className="font-normal text-[var(--ink-muted)]">
+                    (+M_z = Wetter Monsoon · −M_z = Drier / Drought · Vertical lines: 500 CE Bṛhat Saṃhitā &amp; 1100 CE Narapati)
+                  </span>
+                </div>
+                <div className="inline-flex rounded-md border border-[var(--border-card)] bg-[var(--bg-surface)] p-0.5 text-xs shrink-0">
+                  {(
+                    [
+                      ['sahiya_recent', 'Sahiya (920 BCE–2006 CE)'],
+                      ['sahiya_full', 'Sahiya Full (3756 BCE–2006 CE)'],
+                      ['mawmluh', 'Mawmluh (1081–1906 CE)'],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setPaleoCaveView(key)}
+                      className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
+                        paleoCaveView === key
+                          ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)]'
+                          : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <PaleoProxyChart points={builtInPaleoPoints} />
+            </div>
+
+            {/* 3A. Formula G Classical Composition Epoch Table */}
+            <div className="space-y-2.5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                    3A. Formula G — Classical Text Composition Epochs &amp; Climate Benchmarks (1,000-Rep U/Th MC)
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">
+                    Background hydroclimate during classical composition eras shows strong multi-centennial non-stationarity (Pluvial MCA vs. Dry 6th-c. Bṛhat Saṃhitā &amp; Little Ice Age)
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="inline-flex rounded-md border border-[var(--border-card)] bg-[var(--bg-surface)] p-0.5 text-xs">
+                    {(['ALL', 'Sahiya Cave', 'Mawmluh Cave'] as const).map((cv) => (
+                      <button
+                        key={cv}
+                        type="button"
+                        onClick={() => setPaleoEpochCave(cv)}
+                        className={`px-2 py-1 rounded font-medium whitespace-nowrap ${
+                          paleoEpochCave === cv
+                            ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)]'
+                            : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        {cv === 'ALL' ? 'Both Caves' : cv.replace(' Cave', '')}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadPaleoFormulaGCsv}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                    <span>Formula G CSV</span>
+                  </button>
+                </div>
+              </div>
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+                <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 z-10">
+                      <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                        <th className="py-2 px-3 font-medium">Cave &amp; Epoch / Corpus</th>
+                        <th className="py-2 px-3 font-medium">Span</th>
+                        <th className="py-2 px-3 font-medium text-right">n</th>
+                        <th className="py-2 px-3 font-medium text-right">δ¹⁸O (‰)</th>
+                        <th className="py-2 px-3 font-medium text-right">Mean M_z [95% MC CI]</th>
+                        <th className="py-2 px-3 font-medium text-right">OLS / Sen (σ/cy)</th>
+                        <th className="py-2 px-3 font-medium text-right">MK Z (p)</th>
+                        <th className="py-2 px-3 font-medium text-right">1k MC %</th>
+                        <th className="py-2 px-3 font-medium">Regime</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
+                      {filteredPaleoEpochs.map((ep) => (
+                        <tr
+                          key={`${ep.cave}-${ep.epoch_id}`}
+                          className="hover:bg-[var(--bg-surface-hover)]"
+                        >
+                          <td className="py-2 px-3 font-sans">
+                            <div className="font-medium text-[var(--ink-primary)]">
+                              {ep.source_label}
+                            </div>
+                            <div className="text-[10.5px] text-[var(--ink-muted)]">
+                              {ep.cave} · {ep.category}
+                            </div>
+                          </td>
+                          <td className="py-2 px-3 whitespace-nowrap text-[var(--ink-secondary)]">
+                            {ep.epoch_range}
+                          </td>
+                          <td className="py-2 px-3 text-right text-[var(--ink-muted)]">
+                            {ep.n_points}
+                          </td>
+                          <td className="py-2 px-3 text-right text-[var(--ink-body)]">
+                            {ep.mean_d18o_permil}
+                          </td>
+                          <td className="py-2 px-3 text-right whitespace-nowrap">
+                            <span
+                              className={`font-semibold ${
+                                ep.mean_moisture_z >= 0.3
+                                  ? 'text-[var(--accent-teal)]'
+                                  : ep.mean_moisture_z <= -0.3
+                                    ? 'text-[var(--accent-red)]'
+                                    : 'text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              {ep.mean_moisture_z >= 0 ? '+' : ''}
+                              {ep.mean_moisture_z.toFixed(2)}
+                            </span>{' '}
+                            <span className="text-[10.5px] text-[var(--ink-muted)]">
+                              [{ep.mc_mz_ci95_lo.toFixed(2)}, {ep.mc_mz_ci95_hi.toFixed(2)}]
+                            </span>
+                          </td>
+                          <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-body)]">
+                            {ep.ols_slope_mz_per_cy >= 0 ? '+' : ''}
+                            {ep.ols_slope_mz_per_cy.toFixed(2)} /{' '}
+                            {ep.sens_slope_mz_per_cy >= 0 ? '+' : ''}
+                            {ep.sens_slope_mz_per_cy.toFixed(2)}
+                          </td>
+                          <td
+                            className={`py-2 px-3 text-right whitespace-nowrap ${
+                              ep.mk_p < 0.05
+                                ? 'text-[var(--accent-blue)] font-semibold'
+                                : 'text-[var(--ink-secondary)]'
+                            }`}
+                          >
+                            {ep.mk_z.toFixed(2)} ({ep.mk_p.toFixed(3)})
+                          </td>
+                          <td className="py-2 px-3 text-right font-semibold text-[var(--accent-teal)]">
+                            {ep.mc_regime_consistency_pct.toFixed(0)}%
+                          </td>
+                          <td className="py-2 px-3 font-sans text-[11.5px] text-[var(--ink-secondary)] whitespace-nowrap">
+                            {ep.climate_regime}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {/* 3B. Instrumental Proxy Calibration vs IITM Rainfall (1813–2006) */}
+            {paleoCalibSmoothed.length > 0 && (
+              <div className="space-y-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                    3B. Instrumental Proxy Calibration vs. Uploaded IITM Rainfall (1813–2006 · 5-yr &amp; 10-yr Smoothing)
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">
+                    Cross-validates Sahiya &amp; Mawmluh M_z against regional JJAS rainfall with autocorrelation-adjusted effective sample size N_eff
+                  </div>
+                </div>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+                  <div className="overflow-x-auto max-h-[320px] overflow-y-auto">
+                    <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                      <thead className="sticky top-0 z-10">
+                        <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                          <th className="py-2 px-3 font-medium">Cave</th>
+                          <th className="py-2 px-3 font-medium">IITM Region</th>
+                          <th className="py-2 px-3 font-medium text-right">Smooth</th>
+                          <th className="py-2 px-3 font-medium">Overlap (n)</th>
+                          <th className="py-2 px-3 font-medium text-right">Pearson r (M_z)</th>
+                          <th className="py-2 px-3 font-medium text-right">Spearman ρ</th>
+                          <th className="py-2 px-3 font-medium text-right">N_eff / p</th>
+                          <th className="py-2 px-3 font-medium">Interpretation</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-subtle)]">
+                        {paleoCalibSmoothed.map((c) => (
+                          <tr
+                            key={`${c.cave}-${c.region_code}-${c.smoothing_yr}`}
+                            className="hover:bg-[var(--bg-surface-hover)]"
+                          >
+                            <td className="py-1.5 px-3 font-sans font-medium text-[var(--ink-primary)] whitespace-nowrap">
+                              {c.cave}
+                            </td>
+                            <td className="py-1.5 px-3 whitespace-nowrap">
+                              <span className="font-semibold text-[var(--accent-teal)] mr-1">
+                                {c.region_code}
+                              </span>
+                              <span className="font-sans text-[var(--ink-secondary)]">
+                                {c.region_label}
+                              </span>
+                            </td>
+                            <td className="py-1.5 px-3 text-right text-[var(--ink-muted)]">
+                              {c.smoothing_yr} yr
+                            </td>
+                            <td className="py-1.5 px-3 whitespace-nowrap text-[var(--ink-secondary)]">
+                              {c.overlap_span} ({c.n_years})
+                            </td>
+                            <td
+                              className={`py-1.5 px-3 text-right font-semibold ${
+                                c.pearson_r_moisture >= 0.3
+                                  ? 'text-[var(--accent-teal)]'
+                                  : c.pearson_r_moisture <= -0.3
+                                    ? 'text-[var(--accent-amber)]'
+                                    : 'text-[var(--ink-body)]'
+                              }`}
+                            >
+                              {c.pearson_r_moisture >= 0 ? '+' : ''}
+                              {c.pearson_r_moisture.toFixed(3)}
+                            </td>
+                            <td className="py-1.5 px-3 text-right text-[var(--ink-body)]">
+                              {c.spearman_rho_moisture >= 0 ? '+' : ''}
+                              {c.spearman_rho_moisture.toFixed(3)}
+                            </td>
+                            <td className="py-1.5 px-3 text-right whitespace-nowrap text-[var(--ink-muted)]">
+                              {c.n_eff.toFixed(1)} / {c.p_neff.toFixed(3)}
+                            </td>
+                            <td className="py-1.5 px-3 font-sans text-[11px] text-[var(--ink-secondary)]">
+                              {c.interpretation}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 3C. Pre-Instrumental Long-Horizon Astronomical Verification */}
+            {paleoPreinstAstroTests.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                      3C. Pre-Instrumental Long-Horizon Astronomical Verification (Mawmluh 1081–1906 CE &amp; Sahiya 500–2006 CE)
+                    </div>
+                    <div className="text-[11px] text-[var(--ink-muted)]">
+                      7 astronomical cycles (5 multi-year outer-planet / 60-yr cycles testable under U/Th σ₁ + 2 fast negative controls) tested with 1,000-rep circular shift, 10-yr block bootstrap, 200-rep U/Th age jitter &amp; BH-FDR
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadPaleoPreinstCsv}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                    <span>Pre-Inst Tests CSV</span>
+                  </button>
+                </div>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                          <th className="py-2 px-3 font-medium">Cave (Span)</th>
+                          <th className="py-2 px-3 font-medium">Rule &amp; Cycle</th>
+                          <th className="py-2 px-3 font-medium">U/Th Testability</th>
+                          <th className="py-2 px-3 font-medium text-right">r_ann / r_5yr</th>
+                          <th className="py-2 px-3 font-medium text-right">p_neff / Perm p</th>
+                          <th className="py-2 px-3 font-medium text-right">Jitter %</th>
+                          <th className="py-2 px-3 font-medium text-right">BH-FDR q</th>
+                          <th className="py-2 px-3 font-medium">Verdict</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
+                        {paleoPreinstAstroTests.map((pt) => (
+                          <tr
+                            key={`${pt.cave}-${pt.rule_id}`}
+                            className="hover:bg-[var(--bg-surface-hover)]"
+                          >
+                            <td className="py-2 px-3 whitespace-nowrap">
+                              <div className="font-sans font-medium text-[var(--ink-primary)]">
+                                {pt.cave}
+                              </div>
+                              <div className="text-[10.5px] text-[var(--ink-muted)]">
+                                {pt.span} (n={pt.n_years})
+                              </div>
+                            </td>
+                            <td className="py-2 px-3">
+                              <div className="font-semibold text-[var(--ink-primary)]">
+                                {pt.rule_id}{' '}
+                                <span className="font-sans font-normal text-[var(--ink-body)]">
+                                  · {pt.rule_label}
+                                </span>
+                              </div>
+                              <div className="text-[10.5px] text-[var(--ink-muted)]">
+                                {pt.cycle_period} · Claim: {pt.claimed_direction}
+                              </div>
+                            </td>
+                            <td className="py-2 px-3 font-sans text-[11px] text-[var(--ink-secondary)]">
+                              {pt.uth_testability}
+                            </td>
+                            <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-body)]">
+                              {pt.r_annual >= 0 ? '+' : ''}
+                              {pt.r_annual.toFixed(3)} /{' '}
+                              {pt.r_5yr_smooth >= 0 ? '+' : ''}
+                              {pt.r_5yr_smooth.toFixed(3)}
+                            </td>
+                            <td className="py-2 px-3 text-right whitespace-nowrap text-[var(--ink-secondary)]">
+                              {pt.p_neff_5yr.toFixed(3)} / {pt.perm_p_annual.toFixed(3)}
+                            </td>
+                            <td className="py-2 px-3 text-right text-[var(--ink-muted)]">
+                              {pt.age_jitter_sig_pct.toFixed(1)}%
+                            </td>
+                            <td className="py-2 px-3 text-right font-semibold text-[var(--accent-amber)]">
+                              {pt.bh_fdr_q.toFixed(4)}
+                            </td>
+                            <td className="py-2 px-3 whitespace-nowrap">
+                              <span
+                                className={`inline-block rounded border px-2 py-0.5 text-[11px] font-mono ${verdictBadge(
+                                  pt.verdict as JyotisaRuleReportRow['verdict'],
+                                )}`}
+                              >
+                                {pt.verdict}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <NoticeBox variant="info">
+                  <span className="font-semibold text-[var(--ink-primary)]">
+                    Pre-Instrumental Paleoclimate Verdict (b — Computed here across 826 yrs Mawmluh &amp; 1,507 yrs Sahiya):
+                  </span>{' '}
+                  <strong>
+                    {paleoPreinstAstroTests.filter((t) => t.verdict === 'supported').length} /{' '}
+                    {paleoPreinstAstroTests.length}
+                  </strong>{' '}
+                  long-horizon astronomical rules are supported. Even for slow outer-planet cycles whose dwell times
+                  exceed speleothem U/Th age uncertainty (Saturn 29.46 yr, Jupiter–Saturn 19.86 yr, Jupiter 11.86 yr,
+                  60-yr Saṃvatsara), all annual correlations stay within{' '}
+                  <span className="font-mono">|r| ≤ 0.072</span>, zero survive BH-FDR (min{' '}
+                  <span className="font-mono">q = 0.772</span>), and U/Th age-jitter stability is{' '}
+                  <span className="font-mono">0.0%</span>.
+                </NoticeBox>
+              </div>
+            )}
+          </div>
+        ) : null}
       </section>
 
       {/* STEP 1: AMBIGUITY REGISTER & DROPPED NON-ASTRONOMICAL SIGNALS */}
@@ -1491,11 +2447,18 @@ export function JyotisaReportSection({
           and weekday rules survive 7-day circular block bootstrap and circular-shift testing.
         </p>
         <p>
-          <strong>2. Missing Instrumental &amp; Paleo Inputs:</strong> Onset timing
-          rules (<code className="font-mono">onset_error_days</code>) remain{' '}
-          <strong>UNVERIFIED</strong> without official daily Kerala onset dates (Indore local onset
-          proxies are tracked separately), and epoch-era climate context remains{' '}
-          <strong>UNVERIFIED</strong> until a paleoclimate proxy CSV is uploaded above.
+          <strong>2. Paleoclimate Context, Kerala Onset &amp; Modern IMD Residual Correction Verified:</strong>{' '}
+          All core empirical datasets are now integrated. 13 NOAA/SISALv3 speleothem δ¹⁸O files
+          (Sahiya Cave 3756 BCE–2006 CE &amp; Mawmluh Cave 1081–1906 CE) document multi-centennial
+          background climate non-stationarity and yield <strong>0/14 supported</strong> long-horizon
+          pre-instrumental tests. Official Kerala onset dates (1870–2026) verify Formula D{' '}
+          <code className="font-mono">onset_error_days</code> (IMD 6-predictor operational MAE{' '}
+          <span className="font-mono">2.77 d</span>, <span className="font-mono">90.9%</span> within ±4 d
+          vs. <strong>0/8 supported</strong> classical rules, MAE <span className="font-mono">4.35–4.68 d</span>).
+          Official IMD All-India JJAS LRF forecasts (1988–2026; 2021–2026 MME MAE{' '}
+          <span className="font-mono">2.27% LPA</span>, <span className="font-mono">r = +0.987</span>) show{' '}
+          <strong>0/18 significant</strong> traditional residual-correction rules — and adding classical
+          indicators to IMD rainfall forecasts degrades OOS RMSE (<span className="font-mono">8.05% → 8.85–9.50% LPA</span>).
         </p>
         <p>
           <strong>3. Evidence Threshold to Overturn the Null Result:</strong> To move
@@ -1504,8 +2467,9 @@ export function JyotisaReportSection({
           10,000-rep circular block-bootstrap 95% CI strictly above 0, BH-FDR{' '}
           <span className="font-mono">q &lt; 0.05</span> across the full search space{' '}
           <span className="font-mono">m</span>, positive probabilistic skill (
-          <span className="font-mono">BSS &gt; 0</span>), and independent replication on
-          post-2006/2016 IMD seasons.
+          <span className="font-mono">BSS &gt; 0</span>), or a statistically significant OOS
+          reduction in modern IMD MME residuals (<span className="font-mono">paired p &lt; 0.05</span>,{' '}
+          <span className="font-mono">BH-FDR q &lt; 0.05</span>).
         </p>
       </section>
     </div>

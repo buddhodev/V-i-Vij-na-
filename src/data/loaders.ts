@@ -573,6 +573,224 @@ export interface IndoreSolarNaksatraRow {
   peak_day_mm: number;
 }
 
+export interface PaleoFileAuditRow {
+  filename: string;
+  entity_id: string;
+  site_name: string;
+  region: string;
+  lat: number;
+  lon: number;
+  elev_m: number;
+  study_id: string;
+  publication: string;
+  pub_doi: string;
+  dataset_doi: string;
+  entity_status: string;
+  n_uth_dates: number;
+  n_hiatuses: number;
+  n_isotopes: number;
+  year_start_ce: string;
+  year_end_ce: string;
+  median_res_yr: string;
+  mean_age_err_1s_yr: string;
+  mean_d18o_permil: string;
+  sd_d18o_permil: string;
+  used_in_master: string;
+  audit_notes: string;
+}
+
+export interface PaleoSeriesPointRow {
+  year_ce: number;
+  d18o: number | null;
+  d13c: number | null;
+  d18o_z: number;
+  moisture_z: number;
+  age_err_1s: number;
+  source_entity: string;
+}
+
+export interface PaleoCalibrationRow {
+  cave: string;
+  region_code: string;
+  region_label: string;
+  smoothing_yr: number;
+  overlap_span: string;
+  n_years: number;
+  pearson_r_moisture: number;
+  spearman_rho_moisture: number;
+  r1_proxy: number;
+  r1_rain: number;
+  n_eff: number;
+  p_neff: number;
+  interpretation: string;
+}
+
+export interface PaleoFormulaGEpochRow {
+  cave: string;
+  epoch_id: string;
+  category: string;
+  source_label: string;
+  rule_ids: string;
+  epoch_range: string;
+  start_ce: number;
+  end_ce: number;
+  n_points: number;
+  mean_d18o_permil: string;
+  mean_moisture_z: number;
+  sd_moisture_z: number;
+  ols_slope_mz_per_cy: number;
+  sens_slope_mz_per_cy: number;
+  mk_z: number;
+  mk_p: number;
+  mean_age_err_1s_yr: number;
+  mc_mz_ci95_lo: number;
+  mc_mz_ci95_hi: number;
+  mc_regime_consistency_pct: number;
+  mc_trend_sign_pct: number;
+  climate_regime: string;
+  grade: string;
+}
+
+export interface PaleoPreinstAstroRow {
+  cave: string;
+  span: string;
+  n_years: number;
+  sigma_age_yr: number;
+  rule_id: string;
+  rule_label: string;
+  cycle_period: string;
+  claimed_direction: string;
+  uth_testability: string;
+  r_annual: number;
+  rho_annual: number;
+  r_5yr_smooth: number;
+  n_eff_5yr: number;
+  p_neff_5yr: number;
+  perm_p_annual: number;
+  boot_ci95_lo: number;
+  boot_ci95_hi: number;
+  age_jitter_sig_pct: number;
+  bh_fdr_q: number;
+  direction_match: string;
+  verdict: string;
+}
+
+export interface ImdKeralaOnsetRow {
+  year: number;
+  provenance: string;
+  actual_date: string;
+  south_kerala_date: string;
+  days_from_june1: number;
+  doy_standard: number;
+  doy_calendar: number;
+  onset_category: string;
+  imd_forecast_date: string;
+  imd_forecast_days_from_june1: number | null;
+  imd_error_days: number | null;
+  imd_abs_error_days: number | null;
+  imd_within_4d: string;
+}
+
+export interface ImdLrfAnnualRow {
+  year: number;
+  era: string;
+  forecast_label: string;
+  forecast_pct_lpa: number;
+  actual_pct_lpa: number;
+  error_pct_lpa: number;
+  abs_error_pct_lpa: number;
+  forecast_class_pm10: string;
+  actual_class_pm10: string;
+  forecast_class_imd4: string;
+  actual_class_imd4: string;
+}
+
+export interface ImdLrfBenchmarkRow {
+  subset_id: string;
+  model_label: string;
+  span: string;
+  class_scheme: string;
+  n_years: number;
+  mae_pct_lpa: number;
+  rmse_pct_lpa: number;
+  bias_pct_lpa: number;
+  msess_vs_lpa100: number;
+  pearson_r: number;
+  spearman_rho: number;
+  within_4pct_rate: number;
+  accuracy: number;
+  balanced_accuracy: number;
+  macro_precision: number;
+  macro_recall: number;
+  macro_f1: number;
+  generalised_hss: number;
+  drought_hit_rate: number;
+  drought_far: number;
+  drought_hss: number;
+  cm_b_b: number;
+  cm_b_n: number;
+  cm_b_a: number;
+  cm_n_b: number;
+  cm_n_n: number;
+  cm_n_a: number;
+  cm_a_b: number;
+  cm_a_n: number;
+  cm_a_a: number;
+}
+
+export interface ImdOnsetVerificationRow {
+  rule_id: string;
+  model_name: string;
+  category: string;
+  source_basis: string;
+  eval_span: string;
+  n_years: number;
+  mae_days: number;
+  rmse_days: number;
+  bias_days: number;
+  within_4d_pct: number;
+  msess: number;
+  pearson_r: number;
+  spearman_rho: number;
+  full_1901_2026_r: number;
+  full_1870_2026_r: number;
+  early_hss: number;
+  early_pss: number;
+  early_ets: number;
+  early_acc: number;
+  boot_hss_ci_lo: number;
+  boot_hss_ci_hi: number;
+  perm_p: number;
+  bh_fdr_q: number;
+  verdict: string;
+}
+
+export interface ImdResidualCorrectionRow {
+  target_id: string;
+  target_label: string;
+  units: string;
+  span: string;
+  rule_id: string;
+  rule_label: string;
+  n_total: number;
+  n_oos: number;
+  resid_pearson_r: number;
+  resid_spearman_rho: number;
+  resid_perm_p: number;
+  imd_raw_mae_oos: number;
+  hybrid_mae_oos: number;
+  imd_raw_rmse_oos: number;
+  hybrid_rmse_oos: number;
+  delta_rmse_oos: number;
+  rss_oos: number;
+  loo_imd_rmse: number;
+  loo_hybrid_rmse: number;
+  loo_rss: number;
+  paired_improve_p: number;
+  bh_fdr_q: number;
+  verdict: string;
+}
+
 export interface AppDataset {
   rainfall: RainfallRecord[];
   wholeIndiaArchive: WholeIndiaArchiveRecord[];
@@ -583,6 +801,17 @@ export interface AppDataset {
   indoreDailyComposite: IndoreDailyCompositeRow[];
   indoreDailyAstroTests: IndoreDailyAstroTestRow[];
   indoreSolarNaksatras: IndoreSolarNaksatraRow[];
+  paleoFileAudit: PaleoFileAuditRow[];
+  paleoSahiyaSeries: PaleoSeriesPointRow[];
+  paleoMawmluhSeries: PaleoSeriesPointRow[];
+  paleoCalibration: PaleoCalibrationRow[];
+  paleoFormulaGEpochs: PaleoFormulaGEpochRow[];
+  paleoPreinstAstroTests: PaleoPreinstAstroRow[];
+  imdKeralaOnset: ImdKeralaOnsetRow[];
+  imdLrfAnnual: ImdLrfAnnualRow[];
+  imdLrfBenchmark: ImdLrfBenchmarkRow[];
+  imdOnsetVerification: ImdOnsetVerificationRow[];
+  imdResidualCorrection: ImdResidualCorrectionRow[];
   rules: TraditionalRule[];
   editorialNotes: EditorialNote[];
   predictions: HoldoutPrediction[];
@@ -824,6 +1053,17 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     indoreCompText,
     indoreTestsText,
     indoreSolarText,
+    paleoAuditText,
+    paleoSahiyaText,
+    paleoMawmluhText,
+    paleoCalibText,
+    paleoFormulaGText,
+    paleoPreinstText,
+    imdOnsetText,
+    imdLrfAnnualText,
+    imdLrfBenchText,
+    imdOnsetVerifText,
+    imdResidTestText,
   ] = await Promise.all([
     fetchCsvText('/assets/aistudio/rainfall_clean_mm_6b4ab5ac.csv'),
     fetchCsvText(
@@ -869,6 +1109,17 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     fetchCsvText('/assets/aistudio/imd_indore_daily_composite.csv'),
     fetchCsvText('/assets/aistudio/imd_indore_daily_astro_tests.csv'),
     fetchCsvText('/assets/aistudio/imd_indore_solar_naksatra_rain.csv'),
+    fetchCsvText('/assets/aistudio/paleo_file_audit.csv'),
+    fetchCsvText('/assets/aistudio/paleo_sahiya_series.csv'),
+    fetchCsvText('/assets/aistudio/paleo_mawmluh_series.csv'),
+    fetchCsvText('/assets/aistudio/paleo_instrumental_calibration.csv'),
+    fetchCsvText('/assets/aistudio/paleo_formula_g_epochs.csv'),
+    fetchCsvText('/assets/aistudio/paleo_preinstrumental_astro_tests.csv'),
+    fetchCsvText('/assets/aistudio/imd_kerala_onset_1870_2026.csv'),
+    fetchCsvText('/assets/aistudio/imd_lrf_all_india_1988_2026.csv'),
+    fetchCsvText('/assets/aistudio/imd_lrf_verification_benchmark.csv'),
+    fetchCsvText('/assets/aistudio/imd_onset_verification_report.csv'),
+    fetchCsvText('/assets/aistudio/imd_residual_correction_tests.csv'),
   ]);
 
   const rawRain = parseCsvRows<Record<string, string>>(rainText);
@@ -1753,6 +2004,266 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       peak_day_mm: Number(r.peak_day_mm),
     }));
 
+  const paleoFileAudit: PaleoFileAuditRow[] = parseCsvRows<
+    Record<string, string>
+  >(paleoAuditText)
+    .filter((r) => (r.entity_id ?? '').trim().length > 0)
+    .map((r) => ({
+      filename: (r.filename ?? '').trim(),
+      entity_id: r.entity_id.trim(),
+      site_name: (r.site_name ?? '').trim(),
+      region: (r.region ?? '').trim(),
+      lat: Number(r.lat),
+      lon: Number(r.lon),
+      elev_m: Number(r.elev_m),
+      study_id: (r.study_id ?? '').trim(),
+      publication: (r.publication ?? '').trim(),
+      pub_doi: (r.pub_doi ?? '').trim(),
+      dataset_doi: (r.dataset_doi ?? '').trim(),
+      entity_status: (r.entity_status ?? '').trim(),
+      n_uth_dates: Number(r.n_uth_dates),
+      n_hiatuses: Number(r.n_hiatuses),
+      n_isotopes: Number(r.n_isotopes),
+      year_start_ce: (r.year_start_ce ?? '—').trim(),
+      year_end_ce: (r.year_end_ce ?? '—').trim(),
+      median_res_yr: (r.median_res_yr ?? '—').trim(),
+      mean_age_err_1s_yr: (r.mean_age_err_1s_yr ?? '—').trim(),
+      mean_d18o_permil: (r.mean_d18o_permil ?? '—').trim(),
+      sd_d18o_permil: (r.sd_d18o_permil ?? '—').trim(),
+      used_in_master: (r.used_in_master ?? '').trim(),
+      audit_notes: (r.audit_notes ?? '').trim(),
+    }));
+
+  const parseSeries = (txt: string): PaleoSeriesPointRow[] =>
+    parseCsvRows<Record<string, string>>(txt)
+      .filter((r) => (r.year_ce ?? '').trim().length > 0)
+      .map((r) => ({
+        year_ce: Number(r.year_ce),
+        d18o: optNum(r.d18o),
+        d13c: optNum(r.d13c),
+        d18o_z: Number(r.d18o_z),
+        moisture_z: Number(r.moisture_z),
+        age_err_1s: Number(r.age_err_1s),
+        source_entity: (r.source_entity ?? '').trim(),
+      }));
+
+  const paleoSahiyaSeries = parseSeries(paleoSahiyaText);
+  const paleoMawmluhSeries = parseSeries(paleoMawmluhText);
+
+  const paleoCalibration: PaleoCalibrationRow[] = parseCsvRows<
+    Record<string, string>
+  >(paleoCalibText)
+    .filter((r) => (r.cave ?? '').trim().length > 0)
+    .map((r) => ({
+      cave: r.cave.trim(),
+      region_code: (r.region_code ?? '').trim(),
+      region_label: (r.region_label ?? '').trim(),
+      smoothing_yr: Number(r.smoothing_yr),
+      overlap_span: (r.overlap_span ?? '').trim(),
+      n_years: Number(r.n_years),
+      pearson_r_moisture: Number(r.pearson_r_moisture),
+      spearman_rho_moisture: Number(r.spearman_rho_moisture),
+      r1_proxy: Number(r.r1_proxy),
+      r1_rain: Number(r.r1_rain),
+      n_eff: Number(r.n_eff),
+      p_neff: Number(r.p_neff),
+      interpretation: (r.interpretation ?? '').trim(),
+    }));
+
+  const paleoFormulaGEpochs: PaleoFormulaGEpochRow[] = parseCsvRows<
+    Record<string, string>
+  >(paleoFormulaGText)
+    .filter((r) => (r.epoch_id ?? '').trim().length > 0)
+    .map((r) => ({
+      cave: (r.cave ?? '').trim(),
+      epoch_id: r.epoch_id.trim(),
+      category: (r.category ?? '').trim(),
+      source_label: (r.source_label ?? '').trim(),
+      rule_ids: (r.rule_ids ?? '').trim(),
+      epoch_range: (r.epoch_range ?? '').trim(),
+      start_ce: Number(r.start_ce),
+      end_ce: Number(r.end_ce),
+      n_points: Number(r.n_points),
+      mean_d18o_permil: (r.mean_d18o_permil ?? '—').trim(),
+      mean_moisture_z: Number(r.mean_moisture_z),
+      sd_moisture_z: Number(r.sd_moisture_z),
+      ols_slope_mz_per_cy: Number(r.ols_slope_mz_per_cy),
+      sens_slope_mz_per_cy: Number(r.sens_slope_mz_per_cy),
+      mk_z: Number(r.mk_z),
+      mk_p: Number(r.mk_p),
+      mean_age_err_1s_yr: Number(r.mean_age_err_1s_yr),
+      mc_mz_ci95_lo: Number(r.mc_mz_ci95_lo),
+      mc_mz_ci95_hi: Number(r.mc_mz_ci95_hi),
+      mc_regime_consistency_pct: Number(r.mc_regime_consistency_pct),
+      mc_trend_sign_pct: Number(r.mc_trend_sign_pct),
+      climate_regime: (r.climate_regime ?? '').trim(),
+      grade: (r.grade ?? '').trim(),
+    }));
+
+  const paleoPreinstAstroTests: PaleoPreinstAstroRow[] = parseCsvRows<
+    Record<string, string>
+  >(paleoPreinstText)
+    .filter((r) => (r.rule_id ?? '').trim().length > 0)
+    .map((r) => ({
+      cave: (r.cave ?? '').trim(),
+      span: (r.span ?? '').trim(),
+      n_years: Number(r.n_years),
+      sigma_age_yr: Number(r.sigma_age_yr),
+      rule_id: r.rule_id.trim(),
+      rule_label: (r.rule_label ?? '').trim(),
+      cycle_period: (r.cycle_period ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      uth_testability: (r.uth_testability ?? '').trim(),
+      r_annual: Number(r.r_annual),
+      rho_annual: Number(r.rho_annual),
+      r_5yr_smooth: Number(r.r_5yr_smooth),
+      n_eff_5yr: Number(r.n_eff_5yr),
+      p_neff_5yr: Number(r.p_neff_5yr),
+      perm_p_annual: Number(r.perm_p_annual),
+      boot_ci95_lo: Number(r.boot_ci95_lo),
+      boot_ci95_hi: Number(r.boot_ci95_hi),
+      age_jitter_sig_pct: Number(r.age_jitter_sig_pct),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      direction_match: (r.direction_match ?? '').trim(),
+      verdict: (r.verdict ?? '').trim(),
+    }));
+
+  const imdKeralaOnset: ImdKeralaOnsetRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdOnsetText)
+    .filter((r) => (r.year ?? '').trim().length > 0)
+    .map((r) => ({
+      year: Number(r.year),
+      provenance: (r.provenance ?? '').trim(),
+      actual_date: (r.actual_date ?? '').trim(),
+      south_kerala_date: (r.south_kerala_date ?? '—').trim(),
+      days_from_june1: Number(r.days_from_june1),
+      doy_standard: Number(r.doy_standard),
+      doy_calendar: Number(r.doy_calendar),
+      onset_category: (r.onset_category ?? '').trim(),
+      imd_forecast_date: (r.imd_forecast_date ?? '—').trim(),
+      imd_forecast_days_from_june1: optNum(r.imd_forecast_days_from_june1),
+      imd_error_days: optNum(r.imd_error_days),
+      imd_abs_error_days: optNum(r.imd_abs_error_days),
+      imd_within_4d: (r.imd_within_4d ?? '—').trim(),
+    }));
+
+  const imdLrfAnnual: ImdLrfAnnualRow[] = parseCsvRows<Record<string, string>>(
+    imdLrfAnnualText,
+  )
+    .filter((r) => (r.year ?? '').trim().length > 0)
+    .map((r) => ({
+      year: Number(r.year),
+      era: (r.era ?? '').trim(),
+      forecast_label: (r.forecast_label ?? '').trim(),
+      forecast_pct_lpa: Number(r.forecast_pct_lpa),
+      actual_pct_lpa: Number(r.actual_pct_lpa),
+      error_pct_lpa: Number(r.error_pct_lpa),
+      abs_error_pct_lpa: Number(r.abs_error_pct_lpa),
+      forecast_class_pm10: (r.forecast_class_pm10 ?? '').trim(),
+      actual_class_pm10: (r.actual_class_pm10 ?? '').trim(),
+      forecast_class_imd4: (r.forecast_class_imd4 ?? '').trim(),
+      actual_class_imd4: (r.actual_class_imd4 ?? '').trim(),
+    }));
+
+  const imdLrfBenchmark: ImdLrfBenchmarkRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdLrfBenchText)
+    .filter((r) => (r.subset_id ?? '').trim().length > 0)
+    .map((r) => ({
+      subset_id: r.subset_id.trim(),
+      model_label: (r.model_label ?? '').trim(),
+      span: (r.span ?? '').trim(),
+      class_scheme: (r.class_scheme ?? '').trim(),
+      n_years: Number(r.n_years),
+      mae_pct_lpa: Number(r.mae_pct_lpa),
+      rmse_pct_lpa: Number(r.rmse_pct_lpa),
+      bias_pct_lpa: Number(r.bias_pct_lpa),
+      msess_vs_lpa100: Number(r.msess_vs_lpa100),
+      pearson_r: Number(r.pearson_r),
+      spearman_rho: Number(r.spearman_rho),
+      within_4pct_rate: Number(r.within_4pct_rate),
+      accuracy: Number(r.accuracy),
+      balanced_accuracy: Number(r.balanced_accuracy),
+      macro_precision: Number(r.macro_precision),
+      macro_recall: Number(r.macro_recall),
+      macro_f1: Number(r.macro_f1),
+      generalised_hss: Number(r.generalised_hss),
+      drought_hit_rate: Number(r.drought_hit_rate),
+      drought_far: Number(r.drought_far),
+      drought_hss: Number(r.drought_hss),
+      cm_b_b: Number(r.cm_b_b),
+      cm_b_n: Number(r.cm_b_n),
+      cm_b_a: Number(r.cm_b_a),
+      cm_n_b: Number(r.cm_n_b),
+      cm_n_n: Number(r.cm_n_n),
+      cm_n_a: Number(r.cm_n_a),
+      cm_a_b: Number(r.cm_a_b),
+      cm_a_n: Number(r.cm_a_n),
+      cm_a_a: Number(r.cm_a_a),
+    }));
+
+  const imdOnsetVerification: ImdOnsetVerificationRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdOnsetVerifText)
+    .filter((r) => (r.rule_id ?? '').trim().length > 0)
+    .map((r) => ({
+      rule_id: r.rule_id.trim(),
+      model_name: (r.model_name ?? '').trim(),
+      category: (r.category ?? '').trim(),
+      source_basis: (r.source_basis ?? '').trim(),
+      eval_span: (r.eval_span ?? '').trim(),
+      n_years: Number(r.n_years),
+      mae_days: Number(r.mae_days),
+      rmse_days: Number(r.rmse_days),
+      bias_days: Number(r.bias_days),
+      within_4d_pct: Number(r.within_4d_pct),
+      msess: Number(r.msess),
+      pearson_r: Number(r.pearson_r),
+      spearman_rho: Number(r.spearman_rho),
+      full_1901_2026_r: Number(r.full_1901_2026_r),
+      full_1870_2026_r: Number(r.full_1870_2026_r),
+      early_hss: Number(r.early_hss),
+      early_pss: Number(r.early_pss),
+      early_ets: Number(r.early_ets),
+      early_acc: Number(r.early_acc),
+      boot_hss_ci_lo: Number(r.boot_hss_ci_lo),
+      boot_hss_ci_hi: Number(r.boot_hss_ci_hi),
+      perm_p: Number(r.perm_p),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      verdict: (r.verdict ?? '').trim(),
+    }));
+
+  const imdResidualCorrection: ImdResidualCorrectionRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdResidTestText)
+    .filter((r) => (r.rule_id ?? '').trim().length > 0)
+    .map((r) => ({
+      target_id: (r.target_id ?? '').trim(),
+      target_label: (r.target_label ?? '').trim(),
+      units: (r.units ?? '').trim(),
+      span: (r.span ?? '').trim(),
+      rule_id: r.rule_id.trim(),
+      rule_label: (r.rule_label ?? '').trim(),
+      n_total: Number(r.n_total),
+      n_oos: Number(r.n_oos),
+      resid_pearson_r: Number(r.resid_pearson_r),
+      resid_spearman_rho: Number(r.resid_spearman_rho),
+      resid_perm_p: Number(r.resid_perm_p),
+      imd_raw_mae_oos: Number(r.imd_raw_mae_oos),
+      hybrid_mae_oos: Number(r.hybrid_mae_oos),
+      imd_raw_rmse_oos: Number(r.imd_raw_rmse_oos),
+      hybrid_rmse_oos: Number(r.hybrid_rmse_oos),
+      delta_rmse_oos: Number(r.delta_rmse_oos),
+      rss_oos: Number(r.rss_oos),
+      loo_imd_rmse: Number(r.loo_imd_rmse),
+      loo_hybrid_rmse: Number(r.loo_hybrid_rmse),
+      loo_rss: Number(r.loo_rss),
+      paired_improve_p: Number(r.paired_improve_p),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      verdict: (r.verdict ?? '').trim(),
+    }));
+
   return {
     rainfall,
     wholeIndiaArchive,
@@ -1763,6 +2274,17 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     indoreDailyComposite,
     indoreDailyAstroTests,
     indoreSolarNaksatras,
+    paleoFileAudit,
+    paleoSahiyaSeries,
+    paleoMawmluhSeries,
+    paleoCalibration,
+    paleoFormulaGEpochs,
+    paleoPreinstAstroTests,
+    imdKeralaOnset,
+    imdLrfAnnual,
+    imdLrfBenchmark,
+    imdOnsetVerification,
+    imdResidualCorrection,
     rules,
     editorialNotes,
     predictions,

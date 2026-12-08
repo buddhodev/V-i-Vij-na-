@@ -1,0 +1,158 @@
+year,provenance,actual_date,south_kerala_date,days_from_june1,doy_standard,doy_calendar,onset_category,imd_forecast_date,imd_forecast_days_from_june1,imd_error_days,imd_abs_error_days,imd_within_4d
+1870,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",3 June,—,2,154,154,Normal (29 May–4 June),—,,,,—
+1871,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1872,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",1 June,—,0,152,153,Normal (29 May–4 June),—,,,,—
+1873,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",23 May,—,-9,143,143,Early (≤ 28 May),—,,,,—
+1874,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",16 May,—,-16,136,136,Early (≤ 28 May),—,,,,—
+1875,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",3 June,—,2,154,154,Normal (29 May–4 June),—,,,,—
+1876,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",8 June,—,7,159,160,Late (≥ 5 June),—,,,,—
+1877,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",7 June,—,6,158,158,Late (≥ 5 June),—,,,,—
+1878,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",9 June,—,8,160,160,Late (≥ 5 June),—,,,,—
+1879,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",17 May,—,-15,137,137,Early (≤ 28 May),—,,,,—
+1880,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",26 May,—,-6,146,147,Early (≤ 28 May),—,,,,—
+1881,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",9 June,—,8,160,160,Late (≥ 5 June),—,,,,—
+1882,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1883,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",3 June,—,2,154,154,Normal (29 May–4 June),—,,,,—
+1884,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",9 June,—,8,160,161,Late (≥ 5 June),—,,,,—
+1885,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",4 June,—,3,155,155,Normal (29 May–4 June),—,,,,—
+1886,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1887,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",1 June,—,0,152,152,Normal (29 May–4 June),—,,,,—
+1888,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",28 May,—,-4,148,149,Early (≤ 28 May),—,,,,—
+1889,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",30 May,—,-2,150,150,Normal (29 May–4 June),—,,,,—
+1890,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",28 May,—,-4,148,148,Early (≤ 28 May),—,,,,—
+1891,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",2 June,31 May,1,153,153,Normal (29 May–4 June),—,,,,—
+1892,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",26 May,22 May,-6,146,147,Early (≤ 28 May),—,,,,—
+1893,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",26 May,23 May,-6,146,146,Early (≤ 28 May),—,,,,—
+1894,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",4 June,3 June,3,155,155,Normal (29 May–4 June),—,,,,—
+1895,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",12 June,9 June,11,163,163,Late (≥ 5 June),—,,,,—
+1896,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",3 June,3 June,2,154,155,Normal (29 May–4 June),—,,,,—
+1897,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",6 June,2 June,5,157,157,Late (≥ 5 June),—,,,,—
+1898,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",4 June,2 June,3,155,155,Normal (29 May–4 June),—,,,,—
+1899,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",27 May,24 May,-5,147,147,Early (≤ 28 May),—,,,,—
+1900,"Reconstructed · North Kerala (Ananthakrishnan & Soman, 1989)",10 June,10 June,9,161,161,Late (≥ 5 June),—,,,,—
+1901,IMD Official Kerala Onset Archive,7 June,—,6,158,158,Late (≥ 5 June),—,,,,—
+1902,IMD Official Kerala Onset Archive,6 June,—,5,157,157,Late (≥ 5 June),—,,,,—
+1903,IMD Official Kerala Onset Archive,12 June,—,11,163,163,Late (≥ 5 June),—,,,,—
+1904,IMD Official Kerala Onset Archive,7 June,—,6,158,159,Late (≥ 5 June),—,,,,—
+1905,IMD Official Kerala Onset Archive,10 June,—,9,161,161,Late (≥ 5 June),—,,,,—
+1906,IMD Official Kerala Onset Archive,13 June,—,12,164,164,Late (≥ 5 June),—,,,,—
+1907,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),—,,,,—
+1908,IMD Official Kerala Onset Archive,11 June,—,10,162,163,Late (≥ 5 June),—,,,,—
+1909,IMD Official Kerala Onset Archive,2 June,—,1,153,153,Normal (29 May–4 June),—,,,,—
+1910,IMD Official Kerala Onset Archive,2 June,—,1,153,153,Normal (29 May–4 June),—,,,,—
+1911,IMD Official Kerala Onset Archive,6 June,—,5,157,157,Late (≥ 5 June),—,,,,—
+1912,IMD Official Kerala Onset Archive,8 June,—,7,159,160,Late (≥ 5 June),—,,,,—
+1913,IMD Official Kerala Onset Archive,2 June,—,1,153,153,Normal (29 May–4 June),—,,,,—
+1914,IMD Official Kerala Onset Archive,4 June,—,3,155,155,Normal (29 May–4 June),—,,,,—
+1915,IMD Official Kerala Onset Archive,15 June,—,14,166,166,Late (≥ 5 June),—,,,,—
+1916,IMD Official Kerala Onset Archive,2 June,—,1,153,154,Normal (29 May–4 June),—,,,,—
+1917,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1918,IMD Official Kerala Onset Archive,11 May,—,-21,131,131,Early (≤ 28 May),—,,,,—
+1919,IMD Official Kerala Onset Archive,3 June,—,2,154,154,Normal (29 May–4 June),—,,,,—
+1920,IMD Official Kerala Onset Archive,3 June,—,2,154,155,Normal (29 May–4 June),—,,,,—
+1921,IMD Official Kerala Onset Archive,2 June,—,1,153,153,Normal (29 May–4 June),—,,,,—
+1922,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1923,IMD Official Kerala Onset Archive,11 June,—,10,162,162,Late (≥ 5 June),—,,,,—
+1924,IMD Official Kerala Onset Archive,2 June,—,1,153,154,Normal (29 May–4 June),—,,,,—
+1925,IMD Official Kerala Onset Archive,27 May,—,-5,147,147,Early (≤ 28 May),—,,,,—
+1926,IMD Official Kerala Onset Archive,6 June,—,5,157,157,Late (≥ 5 June),—,,,,—
+1927,IMD Official Kerala Onset Archive,27 May,—,-5,147,147,Early (≤ 28 May),—,,,,—
+1928,IMD Official Kerala Onset Archive,3 June,—,2,154,155,Normal (29 May–4 June),—,,,,—
+1929,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),—,,,,—
+1930,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),—,,,,—
+1931,IMD Official Kerala Onset Archive,4 June,—,3,155,155,Normal (29 May–4 June),—,,,,—
+1932,IMD Official Kerala Onset Archive,2 June,—,1,153,154,Normal (29 May–4 June),—,,,,—
+1933,IMD Official Kerala Onset Archive,22 May,—,-10,142,142,Early (≤ 28 May),—,,,,—
+1934,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),—,,,,—
+1935,IMD Official Kerala Onset Archive,12 June,—,11,163,163,Late (≥ 5 June),—,,,,—
+1936,IMD Official Kerala Onset Archive,19 May,—,-13,139,140,Early (≤ 28 May),—,,,,—
+1937,IMD Official Kerala Onset Archive,4 June,—,3,155,155,Normal (29 May–4 June),—,,,,—
+1938,IMD Official Kerala Onset Archive,26 May,—,-6,146,146,Early (≤ 28 May),—,,,,—
+1939,IMD Official Kerala Onset Archive,5 June,—,4,156,156,Late (≥ 5 June),—,,,,—
+1940,IMD Official Kerala Onset Archive,14 June,—,13,165,166,Late (≥ 5 June),—,,,,—
+1941,IMD Official Kerala Onset Archive,23 May,—,-9,143,143,Early (≤ 28 May),—,,,,—
+1942,IMD Official Kerala Onset Archive,10 June,—,9,161,161,Late (≥ 5 June),—,,,,—
+1943,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),—,,,,—
+1944,IMD Official Kerala Onset Archive,3 June,—,2,154,155,Normal (29 May–4 June),—,,,,—
+1945,IMD Official Kerala Onset Archive,5 June,—,4,156,156,Late (≥ 5 June),—,,,,—
+1946,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),—,,,,—
+1947,IMD Official Kerala Onset Archive,3 June,—,2,154,154,Normal (29 May–4 June),—,,,,—
+1948,IMD Official Kerala Onset Archive,11 June,—,10,162,163,Late (≥ 5 June),—,,,,—
+1949,IMD Official Kerala Onset Archive,23 May,—,-9,143,143,Early (≤ 28 May),—,,,,—
+1950,IMD Official Kerala Onset Archive,27 May,—,-5,147,147,Early (≤ 28 May),—,,,,—
+1951,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1952,IMD Official Kerala Onset Archive,20 May,—,-12,140,141,Early (≤ 28 May),—,,,,—
+1953,IMD Official Kerala Onset Archive,7 June,—,6,158,158,Late (≥ 5 June),—,,,,—
+1954,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1955,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),—,,,,—
+1956,IMD Official Kerala Onset Archive,21 May,—,-11,141,142,Early (≤ 28 May),—,,,,—
+1957,IMD Official Kerala Onset Archive,1 June,—,0,152,152,Normal (29 May–4 June),—,,,,—
+1958,IMD Official Kerala Onset Archive,14 June,—,13,165,165,Late (≥ 5 June),—,,,,—
+1959,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1960,IMD Official Kerala Onset Archive,14 May,—,-18,134,135,Early (≤ 28 May),—,,,,—
+1961,IMD Official Kerala Onset Archive,18 May,—,-14,138,138,Early (≤ 28 May),—,,,,—
+1962,IMD Official Kerala Onset Archive,17 May,—,-15,137,137,Early (≤ 28 May),—,,,,—
+1963,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1964,IMD Official Kerala Onset Archive,6 June,—,5,157,158,Late (≥ 5 June),—,,,,—
+1965,IMD Official Kerala Onset Archive,26 May,—,-6,146,146,Early (≤ 28 May),—,,,,—
+1966,IMD Official Kerala Onset Archive,1 June,—,0,152,152,Normal (29 May–4 June),—,,,,—
+1967,IMD Official Kerala Onset Archive,9 June,—,8,160,160,Late (≥ 5 June),—,,,,—
+1968,IMD Official Kerala Onset Archive,8 June,—,7,159,160,Late (≥ 5 June),—,,,,—
+1969,IMD Official Kerala Onset Archive,17 May,—,-15,137,137,Early (≤ 28 May),—,,,,—
+1970,IMD Official Kerala Onset Archive,26 May,—,-6,146,146,Early (≤ 28 May),—,,,,—
+1971,IMD Official Kerala Onset Archive,27 May,—,-5,147,147,Early (≤ 28 May),—,,,,—
+1972,IMD Official Kerala Onset Archive,18 June,—,17,169,170,Late (≥ 5 June),—,,,,—
+1973,IMD Official Kerala Onset Archive,4 June,—,3,155,155,Normal (29 May–4 June),—,,,,—
+1974,IMD Official Kerala Onset Archive,26 May,—,-6,146,146,Early (≤ 28 May),—,,,,—
+1975,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),—,,,,—
+1976,IMD Official Kerala Onset Archive,31 May,—,-1,151,152,Normal (29 May–4 June),—,,,,—
+1977,IMD Official Kerala Onset Archive,30 May,—,-2,150,150,Normal (29 May–4 June),—,,,,—
+1978,IMD Official Kerala Onset Archive,28 May,—,-4,148,148,Early (≤ 28 May),—,,,,—
+1979,IMD Official Kerala Onset Archive,11 June,—,10,162,162,Late (≥ 5 June),—,,,,—
+1980,IMD Official Kerala Onset Archive,1 June,—,0,152,153,Normal (29 May–4 June),—,,,,—
+1981,IMD Official Kerala Onset Archive,30 May,—,-2,150,150,Normal (29 May–4 June),—,,,,—
+1982,IMD Official Kerala Onset Archive,30 May,—,-2,150,150,Normal (29 May–4 June),—,,,,—
+1983,IMD Official Kerala Onset Archive,13 June,—,12,164,164,Late (≥ 5 June),—,,,,—
+1984,IMD Official Kerala Onset Archive,31 May,—,-1,151,152,Normal (29 May–4 June),—,,,,—
+1985,IMD Official Kerala Onset Archive,28 May,—,-4,148,148,Early (≤ 28 May),—,,,,—
+1986,IMD Official Kerala Onset Archive,4 June,—,3,155,155,Normal (29 May–4 June),—,,,,—
+1987,IMD Official Kerala Onset Archive,2 June,—,1,153,153,Normal (29 May–4 June),—,,,,—
+1988,IMD Official Kerala Onset Archive,26 May,—,-6,146,147,Early (≤ 28 May),—,,,,—
+1989,IMD Official Kerala Onset Archive,3 June,—,2,154,154,Normal (29 May–4 June),—,,,,—
+1990,IMD Official Kerala Onset Archive,19 May,—,-13,139,139,Early (≤ 28 May),—,,,,—
+1991,IMD Official Kerala Onset Archive,2 June,—,1,153,153,Normal (29 May–4 June),—,,,,—
+1992,IMD Official Kerala Onset Archive,5 June,—,4,156,157,Late (≥ 5 June),—,,,,—
+1993,IMD Official Kerala Onset Archive,27 May,—,-5,147,147,Early (≤ 28 May),—,,,,—
+1994,IMD Official Kerala Onset Archive,28 May,—,-4,148,148,Early (≤ 28 May),—,,,,—
+1995,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),—,,,,—
+1996,IMD Official Kerala Onset Archive,3 June,—,2,154,155,Normal (29 May–4 June),—,,,,—
+1997,IMD Official Kerala Onset Archive,9 June,—,8,160,160,Late (≥ 5 June),—,,,,—
+1998,IMD Official Kerala Onset Archive,2 June,—,1,153,153,Normal (29 May–4 June),—,,,,—
+1999,IMD Official Kerala Onset Archive,25 May,—,-7,145,145,Early (≤ 28 May),—,,,,—
+2000,IMD Official Kerala Onset Archive,1 June,—,0,152,153,Normal (29 May–4 June),—,,,,—
+2001,IMD Official Kerala Onset Archive,23 May,—,-9,143,143,Early (≤ 28 May),—,,,,—
+2002,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),—,,,,—
+2003,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),—,,,,—
+2004,IMD Official Kerala Onset Archive,18 May,—,-14,138,139,Early (≤ 28 May),—,,,,—
+2005,IMD Official Kerala Onset Archive,7 June,—,6,158,158,Late (≥ 5 June),10 June,9,3,3,Correct (Within ±4d)
+2006,IMD Official Kerala Onset Archive,26 May,—,-6,146,146,Early (≤ 28 May),30 May,-2,4,4,Correct (Within ±4d)
+2007,IMD Official Kerala Onset Archive,28 May,—,-4,148,148,Early (≤ 28 May),24 May,-8,-4,4,Correct (Within ±4d)
+2008,IMD Official Kerala Onset Archive,31 May,—,-1,151,152,Normal (29 May–4 June),29 May,-3,-2,2,Correct (Within ±4d)
+2009,IMD Official Kerala Onset Archive,23 May,—,-9,143,143,Early (≤ 28 May),26 May,-6,3,3,Correct (Within ±4d)
+2010,IMD Official Kerala Onset Archive,31 May,—,-1,151,151,Normal (29 May–4 June),30 May,-2,-1,1,Correct (Within ±4d)
+2011,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),31 May,-1,2,2,Correct (Within ±4d)
+2012,IMD Official Kerala Onset Archive,5 June,—,4,156,157,Late (≥ 5 June),1 June,0,-4,4,Correct (Within ±4d)
+2013,IMD Official Kerala Onset Archive,1 June,—,0,152,152,Normal (29 May–4 June),3 June,2,2,2,Correct (Within ±4d)
+2014,IMD Official Kerala Onset Archive,6 June,—,5,157,157,Late (≥ 5 June),5 June,4,-1,1,Correct (Within ±4d)
+2015,IMD Official Kerala Onset Archive,5 June,—,4,156,156,Late (≥ 5 June),30 May,-2,-6,6,Missed (> ±4d)
+2016,IMD Official Kerala Onset Archive,8 June,—,7,159,160,Late (≥ 5 June),7 June,6,-1,1,Correct (Within ±4d)
+2017,IMD Official Kerala Onset Archive,30 May,—,-2,150,150,Normal (29 May–4 June),30 May,-2,0,0,Correct (Within ±4d)
+2018,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),29 May,-3,0,0,Correct (Within ±4d)
+2019,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),6 June,5,-2,2,Correct (Within ±4d)
+2020,IMD Official Kerala Onset Archive,1 June,—,0,152,153,Normal (29 May–4 June),5 June,4,4,4,Correct (Within ±4d)
+2021,IMD Official Kerala Onset Archive,3 June,—,2,154,154,Normal (29 May–4 June),31 May,-1,-3,3,Correct (Within ±4d)
+2022,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),27 May,-5,-2,2,Correct (Within ±4d)
+2023,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),4 June,3,-4,4,Correct (Within ±4d)
+2024,IMD Official Kerala Onset Archive,30 May,—,-2,150,151,Normal (29 May–4 June),31 May,-1,1,1,Correct (Within ±4d)
+2025,IMD Official Kerala Onset Archive,24 May,—,-8,144,144,Early (≤ 28 May),27 May,-5,3,3,Correct (Within ±4d)
+2026,IMD Official Kerala Onset Archive,4 June,—,3,155,155,Normal (29 May–4 June),26 May,-6,-9,9,Missed (> ±4d)

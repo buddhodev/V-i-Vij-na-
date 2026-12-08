@@ -1,0 +1,289 @@
+#    Sahiya Cave Geochemical Data from 5700 to 2100 Cal Yr BP
+#----------------------------------------------------------------------------------------
+#               World Data Service for Paleoclimatology, Boulder
+#                                   and
+#                       NOAA Paleoclimatology Program
+#----------------------------------------------------------------------------------------
+# Template Version 4.0
+# Encoding: UTF-8
+# NOTE: Please cite original publication, NOAA Landing Page URL, dataset and publication DOIs (where available), and date accessed when using downloaded data.
+# If there is no publication information, please cite Investigator, Title, NOAA Landing Page URL, and date accessed.
+#   
+# Description/Documentation lines begin with #
+# Data lines have no #
+#   
+# NOAA_Landing_Page: https://www.ncei.noaa.gov/access/paleo-search/study/40715
+#   Landing_Page_Description: NOAA Landing Page of this data file's parent study, which includes all study metadata.
+#
+# Study_Level_JSON_Metadata: https://www.ncei.noaa.gov/pub/data/metadata/published/paleo/json/noaa-cave-40715.json
+#   Study_Level_JSON_Description: JSON metadata of this data file's parent study, which includes all study metadata.
+#
+# Data_Type: Speleothems
+#   
+# Dataset_DOI:
+#   
+# Science_Keywords:
+#-----------------------------------------
+# Resource_Links
+#   
+# Data_Download_Resource: https://www.ncei.noaa.gov/pub/data/paleo/speleothem/SISAL-v3/noaa_templates/Kathayat2017-SAH-3.txt
+#   Data_Download_Description: NOAA Template File; SAH-3 Speleothem Geochemical Data
+#   
+# Related_Online_Resource:  https://www.ncei.noaa.gov/access/paleo-search/study/39799
+#   Related_Online_Description: URL; SISAL v3 Database Landing Page
+#   
+#-----------------------------------------
+# Contribution_Date
+#   Date: 2024-09-02
+#-----------------------------------------
+# File_Last_Modified_Date
+#   Date: 2024-12-21
+#-----------------------------------------
+# Title
+#   Study_Name: Sahiya Cave Geochemical Data from 5700 to 2100 Cal Yr BP
+#-----------------------------------------
+# Investigators
+#   Investigators: Kathayat, G.; Cheng, H.; Sinha, A.; Yi, L.; Li, X.; Zhang, H.; Li, Hanying; Ning, Y.; Edwards, R. L.
+#-----------------------------------------
+# Description_Notes_and_Keywords
+#   Description: Data contributed as part of SISAL v3 Global Speleothem Isotope and Trace Element Database (https://doi.org/10.25921/jajq-qg60). Notes from the SISAL database: SAH-AB_2023 (SISAL entity_id = 902 ): SAH-A_2023 (entity_id = 900 ) and SAH-B_2023 (entity_id = 901 ) used to construct the composite.
+#-----------------------------------------
+# Publication
+#   Authors: Kathayat, Gayatri; Hai Cheng; Ashish Sinha; Liang Yi; Xianglei Li; Haiwei Zhang; Hangying Li; Youfeng Ning; R. Lawrence Edwards
+#   Published_Date_or_Year: 2017
+#   Published_Title: The Indian monsoon variability and civilization changes in the Indian subcontinent
+#   Journal_Name: Science Advances
+#   Volume: 3
+#   Edition:
+#   Issue: 12
+#   Pages: 
+#   Report_Number:
+#   DOI: 10.1126/sciadv.1701296
+#   Online_Resource:
+#   Full_Citation: Kathayat, G., Cheng, H., Sinha, A., Yi, L., Li, X., Zhang, H., Li, Hanying, Ning, Y. and Edwards, R. L.: The Indian monsoon variability and civilization changes in the Indian subcontinent, Sci. Adv., 3(12), e1701296, 2017.
+#   Abstract:
+#-----------------------------------------
+# Publication
+#   Authors: Kaushal, Nikita, Franziska A. Lechleitner, Micah Wilhelm, Khalil Azennoud, Janica C. Bühler, Kerstin Braun, Yassine Ait Brahim, Andy Baker, Yuval Burstyn, Laia Comas-Bru, Jens Fohlmeister, Yonaton Goldsmith, Sandy P. Harrison, István G. Hatvani, Kira Rehfeld, Magdalena Ritzau, Vanessa Skiba, Heather M. Stoll, József G. Szucs, Péter Tanos, Pauline C. Treble, Vitor Azevedo, Jonathan L. Baker, Andrea Borsato, Sakonvan Chawchai, Andrea Columbu, Laura Endres, Jun Hu, Zoltán Kern, Alena Kimbrough, Koray Koç, Monika Markowska, Belen Martrat, Syed Masood Ahmad, Carole Nehme, Valdir Felipe Novello, Carlos Pérez-Mejías, Jiaoyang Ruan, Natasha Sekhon, Nitesh Sinha, Carol V. Tadros, Benjamin H. Tiger, Sophie Warken, Annabel Wolf, Haiwei Zhang, and SISAL Working Group members
+#   Published_Date_or_Year: 2024
+#   Published_Title: SISALv3: a global speleothem stable isotope and trace element database
+#   Journal_Name: Earth System Science Data
+#   Volume: 16
+#   Edition:
+#   Issue:
+#   Pages: 1933-1963
+#   Report_Number:
+#   DOI: 10.5194/essd-16-1933-2024
+#   Online_Resource:
+#   Full_Citation:
+#   Abstract: Palaeoclimate information on multiple climate variables at different spatiotemporal scales is becoming increasingly important to understand environmental and societal responses to climate change. A lack of high-quality reconstructions of past hydroclimate has recently been identified as a critical research gap. Speleothems, with their precise chronologies, widespread distribution, and ability to record changes in local to regional hydroclimate variability, are an ideal source of such information. Here, we present a new version of the Speleothem Isotopes Synthesis and AnaLysis database (SISALv3), which has been expanded to include trace element ratios and Sr isotopes as additional, hydroclimate-sensitive geochemical proxies. The oxygen and carbon isotope data included in previous versions of the database have been substantially expanded. SISALv3 contains speleothem data from 365 sites from across the globe, including 95 , 85 , 52 , 25 , 29 , and 14 Sr-isotope records. The database also has increased spatiotemporal coverage for stable oxygen (892) and carbon (620) isotope records compared with SISALv2 (which consists of 673 and 430 stable oxygen and carbon records, respectively). Additional meta information has been added to improve the machine-readability and filtering of data. Standardized chronologies are included for all new entities along with the originally published chronologies. Thus, the SISALv3 database constitutes a unique resource of speleothem palaeoclimate information that allows regional to global palaeoclimate analyses based on multiple geochemical proxies, permitting more robust interpretations of past hydroclimate and comparisons with isotope-enabled climate models and other Earth system and hydrological models. The database can be accessed at https://doi.org/10.5287/ora-2nanwp4rk (Kaushal et al., 2024).
+#-----------------------------------------
+# Funding_Agency
+#   Funding_Agency_Name:
+#   Grant:
+#-----------------------------------------
+# Site_Information
+#   Site_Name:Sahiya Cave
+#   Location:India
+#   Northernmost_Latitude:30.6
+#   Southernmost_Latitude:30.6
+#   Easternmost_Longitude:77.8667
+#   Westernmost_Longitude:77.8667
+#   Elevation_m:1190
+#-----------------------------------------
+# Data_Collection
+#   Collection_Name: SAH-3 isotopes Kathayat2017 SISAL v3
+#   First_Year: 2612
+#   Last_Year: 2079
+#   Time_Unit: Cal Yr BP
+#   Core_Length_m: 
+#    Parameter_Keywords: oxygen isotopes, carbon isotopes
+#    Notes:  Contact: Syed Masood Ahmad; Type: stalagmite; Dist. from entrance (m): NA; Entity Status: current; Depth Reference: from top; Overlying Bedrock Thickness (m): NA; Drip Type: seasonal drip; Drip Height: NA; Drip Water Equilibrium Studies: unknown; Trace Elements Measured: ; Organics Measured: no; Fluid Inclusions Measured: no; Fabric Studies: yes; Clumped Isotopes Measured: no; Noble Gases Measured: no; C14 Measured: no; ODL Measurements: no; Mg/Ca Measured: no; Type from WOKAM: discontinuous carbonate; Vegetation Type: grassland; Land Use: limited or no use; Copernicus lcc: cultivated and managed vegetation / agriculture; Cover Type: thin; Host Rock Trace Elements: NA; Drip Water Trace Elements: NA; Isotope Standard: Vienna-PDB; d18O dripwater carbonate difference: NA; Trace Elements Datafile: no; Trace Elements Metadata File: NA; Cave Map: no; Entity Scan: no
+#-----------------------------------------
+# Chronology_Information
+#   Chronology: Uranium-Thorium
+#   Chronology_Download_Resource:  https://www.ncei.noaa.gov/pub/data/paleo/templates/noaa-wds-paleo-uth-terms.csv
+#     Chronology_Download_Description: Uranium-Thorium terms and definitions.
+#   Chronology_Notes: Metadata and data from SISAL v3 database.
+#   Rejection_Rationale:
+#   238U_Decay_Constant: Cheng et al. 2013
+#   234U_Decay_Constant: Cheng et al. 2013
+#   230Th_Decay_Constant: Cheng et al. 2013
+#   Initial_230Th/232Th:
+#   Initial_230Th/232Th_Method:
+#   Age_Model_Method:
+#   Missing_Values: NA
+#   Chronology_Table:
+#	date_type	depth_top_mm	thick_mm	samp_id	material_dated	weight_mg	age_uncorr_BM	age_uncorr_uncert_pos_yr	age_uncorr_uncert_neg_yr	date_used	238U_ppb	238U_uncert_ppb	232Th_ppt	232Th_uncert_ppb	230Th_ppt	230Th_uncert_ppb	230Th_232Th_act	230Th_232Th_act_uncert	230Th_238U_act	230Th_238U_act_uncert	234U_238U_act	234U_238U_act_uncert	230Th_232Th_act_init	230Th_232Th_act_init_uncert	age_corr_BP1950	age_corr_uncert_pos_yr	age_corr_uncert_neg_yr
+#	MC-ICP-MS U/Th	0	NA	SAH3-1	calcite	NA	2156.17078422	21	21	yes	1453.25483226	2.5	709.348433153	15	NA	NA	123.44798795	2.78036009	0.0197219707648	0.00018	1.0073	1.0014	0.81557229	0.40778615	2080.06719119	23	23
+#	MC-ICP-MS U/Th	23.1	NA	SAH3-2b	calcite	NA	2286.16644379	9	9	yes	3306.6926684	5.9	4300.33995378	86	NA	NA	48.93433757	0.9267867	0.0208358738792	8e-05	1.0043	1.0013	0.81557229	0.40778615	2186.47521623	28	28
+#	MC-ICP-MS U/Th	33	NA	SAH-3-2	calcite	NA	2398.1786249	8	8	yes	4149.23525986	5.8	3549.78660325	71	NA	NA	77.85008249	1.48285871	0.0217889593706	6e-05	1.0017	1.0019	0.81557229	0.40778615	2313.31958892	19	19
+#	MC-ICP-MS U/Th	35	NA	SAH3-3b	calcite	NA	2381.14410093	12	12	yes	5769.79732929	16.5	266.363314096	6	NA	NA	1429.84651507	32.43753437	0.0216000533833	1e-04	1	1.0017	0.81557229	0.40778615	2317.79854046	12	12
+#	MC-ICP-MS U/Th	42	NA	SAH3-1c	calcite	NA	2498.46262742	9	9	yes	4416.63355863	9.3	3374.2601558	68	NA	NA	90.82509624	1.85357339	0.0226908037111	8e-05	1.0017	1.0014	0.81557229	0.40778615	2414.26445609	18	18
+#	MC-ICP-MS U/Th	47.5	NA	SAH3-2c	calcite	NA	2526.7635824	12	12	yes	4335.65948659	12.7	312.096277537	7	NA	NA	974.97960452	20.760022	0.0229640152713	1e-04	1.0026	1.0017	0.81557229	0.40778615	2462.67190518	12	12
+#	MC-ICP-MS U/Th	54.5	NA	SAH3-3c	calcite	NA	2580.48403452	11	11	yes	3115.34896325	7.5	1099.47441658	22	NA	NA	203.33700117	4.07786146	0.0234741406914	9e-05	1.0037	1.0015	0.81557229	0.40778615	2508.24963061	13	13
+#	MC-ICP-MS U/Th	57.5	NA	SAH3-4c	calcite	NA	2605.79867643	11	11	yes	3459.5201116	7.8	153.748904761	4	NA	NA	1633.18351624	40.77861464	0.0237500462831	9e-05	1.0058	1.0015	0.81557229	0.40778615	2542.51049362	11	11
+#	MC-ICP-MS U/Th	64.5	NA	SAB 3 4R	calcite	NA	2655.42017677	11	11	yes	3591.78523498	9	370.548081542	8	NA	NA	715.29397221	15.19930182	0.0241428259195	9e-05	1.0035	1.0016	0.81557229	0.40778615	2590.4262491	12	12
+#	MC-ICP-MS U/Th	73.5	NA	SAH-3-2a	calcite	NA	2655.36310311	11	11	yes	3703.90863939	4.8	156.916372061	4	NA	NA	1742.17363173	47.82219353	0.024149378412	1e-04	1.0038	1.0016	0.81557229	0.40778615	2594.13258116	12	12
+#-----------------------------------------
+#  Variables
+#    PaST_Thesaurus_Download_Resource: https://www.ncei.noaa.gov/access/paleo-search/skos/past-thesaurus.rdf
+#    PaST_Thesaurus_Download_Description: Paleoenvironmental Standard Terms (PaST) Thesaurus terms, definitions, and relationships in SKOS format.
+#
+## depth_sample	depth,,,millimeter,,speleothems,,,N,
+## interp_age	age,,,calendar year before present,,speleothems,,,N,
+## sample_thickness	sample thickness,,,millimeter,,speleothems,,,N,
+## d18O_measurement	delta 18O,calcite,,per mil VPDB,,speleothems,,,N,measurement precision is 0.1 per mil
+## d13C_measurement	delta 13C,calcite,,per mil VPDB,,speleothems,,,N,measurement precision is 0.1 per mil
+#-----------------------------------------
+# Data:
+# Missing_Values: NA
+depth_sample	interp_age	sample_thickness	d18O_measurement	d13C_measurement
+0	2079.5048	0.5	-9.17	-0.82
+0.52	2080.3044	0.5	-9.638	-0.711
+1.04	2081.1925	0.5	-9.433	-1.297
+1.56	2082.3729	0.5	-9.623	-1.58
+2.08	2083.4504	0.5	-9.196	-1.392
+2.6	2084.6115	0.5	-9.103	-0.967
+3.12	2085.8546	0.5	-9.181	-0.007
+3.64	2087.1782	0.5	-9.292	0.139
+4.16	2088.8707	0.5	-9.425	-0.193
+4.68	2090.3659	0.5	-9.536	-0.194
+5.2	2091.9367	0.5	-9.236	-0.843
+5.72	2093.5815	0.5	-9.432	-0.646
+6.24	2095.2987	0.5	-9.265	-0.551
+6.76	2097.4528	0.5	-9.181	-0.709
+7.28	2099.324	0.5	-9.092	-0.816
+7.8	2101.2625	0.5	-9.34	-0.786
+8.32	2103.2671	0.5	-9.136	-0.401
+8.84	2105.3359	0.5	-9.33	-0.75
+9.36	2107.9014	0.5	-8.986	-0.71
+9.88	2110.1064	0.5	-8.904	-0.983
+10.4	2112.3709	0.5	-8.928	-1.089
+10.92	2114.6932	0.5	-9.024	-1.127
+11.44	2117.0718	0.5	-8.88	-0.81
+11.96	2119.9983	0.5	-9.157	-0.757
+12.48	2122.4953	0.5	-9.351	-0.343
+13	2125.0437	0.5	-9.22	-0.499
+13.52	2127.6418	0.5	-9.402	-0.333
+14.04	2130.2882	0.5	-9.144	-0.419
+14.56	2133.5254	0.5	-9.32	-0.393
+15.08	2136.2725	0.5	-9.335	-0.815
+15.6	2139.0628	0.5	-9.364	-0.798
+16.12	2141.8949	0.5	-8.989	-0.879
+16.64	2144.7672	0.5	-9.205	-0.697
+17.16	2148.2647	0.5	-9.039	-0.33
+17.68	2151.2199	0.5	-9.359	-0.704
+18.2	2154.2103	0.5	-9.336	-0.591
+18.72	2157.2344	0.5	-9.281	-0.552
+19.24	2160.2906	0.5	-9.398	-0.333
+19.76	2163.9982	0.5	-9.078	-0.302
+20.28	2167.1196	0.5	-9.085	-0.281
+20.8	2170.2681	0.5	-8.972	-0.095
+21.32	2173.4422	0.5	-8.907	0.183
+21.84	2176.6404	0.5	-8.868	0.192
+22.36	2180.5077	0.5	-8.716	0.125
+22.88	2183.7534	0.5	-8.803	0.256
+23.4	2187.1371	0.5	-9.063	-0.189
+23.92	2191.12	0.5	-9.16	-0.264
+24.44	2195.6926	0.5	-8.962	0.084
+24.96	2201.868	0.5	-8.959	-0.066
+25.48	2207.5128	0.5	-9.003	0.15
+26	2213.5425	0.5	-8.836	0.034
+26.52	2219.8931	0.5	-8.968	0.074
+27.04	2226.5007	0.5	-8.996	0.219
+27.56	2234.679	0.5	-8.924	0.153
+28.08	2241.6266	0.5	-8.673	0.229
+28.6	2248.6265	0.5	-8.866	0.213
+29.12	2255.6146	0.5	-8.902	0.212
+29.64	2262.5268	0.5	-8.804	0.3
+30.16	2270.6314	0.5	-8.993	0.234
+30.68	2277.1517	0.5	-8.399	0.286
+31.2	2283.3914	0.5	-8.636	0.403
+31.72	2289.2865	0.5	-8.658	0.32
+32.24	2294.773	0.5	-8.721	0.496
+32.76	2300.7275	0.5	-8.622	0.583
+33.28	2305.2953	0.5	-8.832	0.565
+33.8	2310.2104	0.5	-8.577	0.381
+34.32	2315.2977	0.5	-8.577	0.567
+34.84	2320.2852	0.5	-9.063	0.286
+35.36	2326.1724	0.5	-8.592	0.678
+35.88	2331.7636	0.5	-8.81	0.49
+36.4	2337.9358	0.5	-8.858	0.292
+36.92	2344.5792	0.5	-8.826	0.113
+37.44	2351.5842	0.5	-8.797	0.252
+37.96	2360.3131	0.5	-8.519	0.065
+38.48	2367.7276	0.5	-8.746	0.447
+39	2375.1528	0.5	-8.622	0.34
+39.52	2382.4789	0.5	-8.558	0.009
+40.04	2389.5964	0.5	-8.667	0.373
+40.56	2397.7076	0.5	-8.838	0.357
+41.08	2403.98	0.5	-8.729	0.396
+41.6	2409.6928	0.5	-8.863	0.448
+42.12	2414.7535	0.5	-8.795	0.452
+42.64	2419.635	0.5	-8.688	0.409
+43.16	2425.5499	0.5	-8.548	0.306
+43.68	2430.4773	0.5	-8.982	0.32
+44.2	2435.3586	0.5	-9.053	0.002
+44.72	2440.1516	0.5	-8.941	-0.41
+45.24	2444.8145	0.5	-8.841	-0.145
+45.76	2450.179	0.5	-8.769	0.523
+46.28	2454.4078	0.5	-8.935	0.724
+46.8	2458.3722	0.5	-8.789	0.526
+47.32	2462.0301	0.5	-9.11	0.618
+47.84	2465.3786	0.5	-9.008	0.692
+48.36	2469.1896	0.5	-8.737	-0.325
+48.88	2472.2434	0.5	-8.74	0.072
+49.4	2475.2184	0.5	-8.955	-0.517
+49.92	2478.1448	0.5	-8.886	-0.121
+50.44	2481.0525	0.5	-9.18	-0.043
+50.96	2484.5597	0.5	-8.706	-0.316
+51.48	2487.5325	0.5	-8.876	-0.36
+52	2490.583	0.5	-8.651	-0.495
+52.52	2493.7414	0.5	-9.154	-0.28
+53.04	2497.0376	0.5	-9.051	-0.139
+53.56	2501.2176	0.5	-9.154	-0.146
+54.08	2504.9233	0.5	-8.757	-0.466
+54.6	2508.9193	0.5	-8.471	-0.083
+55.12	2514.8105	0.5	-8.972	-0.363
+55.64	2522.503	0.5	-9.087	-0.076
+56.16	2532.5457	0.5	-8.755	0.308
+56.68	2540.286	0.5	-9.065	0.205
+57.2	2546.2685	0.5	-8.926	0.357
+57.72	2549.656	0.5	-9.309	-0.309
+58.24	2552.2527	0.5	-9.406	-0.338
+58.76	2555.0855	0.5	-9.091	-0.376
+59.28	2557.2377	0.5	-9.15	-0.15
+59.8	2559.2254	0.5	-9.159	0.048
+60.32	2561.0724	0.5	-9.149	0.077
+60.84	2562.802	0.5	-9.183	-0.166
+61.36	2564.7559	0.5	-9.186	-0.07
+61.88	2566.3105	0.5	-9.356	-0.275
+62.4	2567.8232	0.5	-9.322	-0.179
+62.92	2569.3176	0.5	-9.006	-0.207
+63.44	2570.8172	0.5	-9.075	-0.293
+63.96	2572.6568	0.5	-8.864	-0.356
+64.48	2574.2508	0.5	-8.994	-0.241
+65	2575.8858	0.5	-9.205	-0.085
+65.52	2577.5286	0.5	-9.106	0.156
+66.04	2579.1772	0.5	-9.101	0.187
+66.56	2581.1604	0.5	-8.9	0.192
+67.08	2582.8149	0.5	-9.196	-0.076
+67.6	2584.4688	0.5	-9.33	-0.192
+68.12	2586.1202	0.5	-9.114	0.089
+68.64	2587.7671	0.5	-9.126	-0.142
+69.16	2589.7347	0.5	-9.113	-0.233
+69.68	2591.3647	0.5	-9.321	-0.339
+70.2	2592.984	0.5	-8.872	-0.446
+70.72	2594.5903	0.5	-9.076	-0.337
+71.24	2596.1819	0.5	-9.02	-0.039
+71.76	2598.0694	0.5	-9.263	-0.406
+72.28	2599.6214	0.5	-9.484	-0.3
+72.8	2601.1523	0.5	-9.053	0.088
+73.32	2602.66	0.5	-9.125	0.244
+73.84	2604.1426	0.5	-9.007	0.013
+74.36	2605.8857	0.5	-9.222	0.017
+74.88	2607.306	0.5	-9.252	0.199
+75.4	2608.6949	0.5	-9.205	0.248
+75.92	2610.0502	0.5	-9.189	0.2
+76.44	2611.3702	0.5	-9.061	0.25

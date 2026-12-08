@@ -14,12 +14,17 @@ import {
   RiskIndicator,
   SectionHeading,
 } from '../components/UiPrimitives';
+import { ResidualAnalysisSection } from '../components/ResidualAnalysisSection';
 import { ValidationSuiteSection } from '../components/ValidationSuiteSection';
 import type {
   AstroFeatureRecord,
   BlockBootstrapRuleRow,
   Holdout8020Row,
   HoldoutPrediction,
+  ImdLrfAnnualRow,
+  ImdLrfBenchmarkRow,
+  ImdOnsetVerificationRow,
+  ImdResidualCorrectionRow,
   RainfallRecord,
   RegionModelScore,
   ResidualAcfRow,
@@ -49,6 +54,10 @@ export function AiModelLabPage({
   holdout8020,
   residualsAcf,
   blockBootstrapRules,
+  imdLrfAnnual,
+  imdLrfBenchmark,
+  imdOnsetVerification,
+  imdResidualCorrection,
   region,
   lang,
 }: {
@@ -60,12 +69,16 @@ export function AiModelLabPage({
   holdout8020: Holdout8020Row[];
   residualsAcf: ResidualAcfRow[];
   blockBootstrapRules: BlockBootstrapRuleRow[];
+  imdLrfAnnual: ImdLrfAnnualRow[];
+  imdLrfBenchmark: ImdLrfBenchmarkRow[];
+  imdOnsetVerification: ImdOnsetVerificationRow[];
+  imdResidualCorrection: ImdResidualCorrectionRow[];
   region: RegionName;
   lang: Language;
 }) {
-  const [activeTab, setActiveTab] = useState<'validation' | 'holdout'>(
-    'validation',
-  );
+  const [activeTab, setActiveTab] = useState<
+    'residual' | 'validation' | 'holdout'
+  >('residual');
   const [selectedModels, setSelectedModels] = useState<ModelName[]>([
     'Climatology',
     'Ridge ML',
@@ -247,8 +260,23 @@ export function AiModelLabPage({
         ]}
       />
 
-      {/* View Switcher: 5-Method Validation Suite vs Fixed Holdout Benchmark */}
+      {/* View Switcher: Residual Analysis vs 5-Method Validation Suite vs Fixed Holdout Benchmark */}
       <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab('residual')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'residual'
+              ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)]'
+              : 'bg-[var(--bg-surface)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          {lang === 'hi'
+            ? 'अवशेष विश्लेषण और परंपरा बनाम पूर्वानुमान (IMD 1988–2026)'
+            : lang === 'sa'
+              ? 'अवशेष-विश्लेषणम् · परम्परा बनाम पूर्वानुमानम् (1988–2026)'
+              : 'Residual Analysis & Tradition vs. Forecast (IMD 1988–2026)'}
+        </button>
         <button
           type="button"
           onClick={() => setActiveTab('validation')}
@@ -273,7 +301,18 @@ export function AiModelLabPage({
         </button>
       </div>
 
-      {activeTab === 'validation' ? (
+      {activeTab === 'residual' ? (
+        <ResidualAnalysisSection
+          imdLrfAnnual={imdLrfAnnual}
+          imdLrfBenchmark={imdLrfBenchmark}
+          imdOnsetVerification={imdOnsetVerification}
+          imdResidualCorrection={imdResidualCorrection}
+          astroFeatures={astroFeatures}
+          predictions={predictions}
+          scores={scores}
+          lang={lang}
+        />
+      ) : activeTab === 'validation' ? (
         <ValidationSuiteSection
           rainfall={rainfall}
           astroFeatures={astroFeatures}

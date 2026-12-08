@@ -81,6 +81,7 @@ export const TEXT: Record<Language, Record<string, string>> = {
     knowledge: 'Traditional Knowledge',
     insights: 'Insights & Reports',
     method: 'Methodology',
+    gridded: 'Gridded Data Folder',
     disclaimer:
       'Research prototype · Historical observations through 2016 (primary) & 1901–2024 Whole-India archive stored for examination · Not a live forecast or an official warning',
     hero_eyebrow: 'MISRI · MI FOR A SUSTAINABLE RURAL INDIA',
@@ -273,6 +274,7 @@ export const TEXT: Record<Language, Record<string, string>> = {
     knowledge: 'पारंपरिक ज्ञान',
     insights: 'निष्कर्ष और रिपोर्ट',
     method: 'कार्यप्रणाली',
+    gridded: 'ग्रिडेड डेटा फ़ोल्डर',
     disclaimer:
       'शोध प्रोटोटाइप · 2016 तक के प्राथमिक अवलोकन व 1901–2024 अखिल-भारत परीक्षण संग्रह · लाइव पूर्वानुमान या आधिकारिक चेतावनी नहीं',
     hero_eyebrow: 'MISRI · सतत ग्रामीण भारत के लिए एमआई',
@@ -465,6 +467,7 @@ export const TEXT: Record<Language, Record<string, string>> = {
     knowledge: 'पारम्परिक-ज्ञानम्',
     insights: 'निष्कर्षाः प्रतिवेदनानि च',
     method: 'कार्यपद्धतिः',
+    gridded: 'ग्रिड्-दत्तांश-कोशः',
     disclaimer:
       'अनुसन्धान-प्रारूपम् · २०१६ पर्यन्तं प्राथमिक-अवलोकनानि तथा १९०१–२०२४ अखिलभारत-परीक्षणसंग्रहः · न प्रत्यक्ष-पूर्वानुमानं न वा आधिकारिक-चेतावनी',
     hero_eyebrow: 'MISRI · धारणीय-ग्रामीण-भारताय प्रावृट्-प्रज्ञानम्',

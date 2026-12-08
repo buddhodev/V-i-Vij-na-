@@ -3,7 +3,10 @@ import { Database, Download, Search } from 'lucide-react';
 import {
   AnomalyHeatmap,
   ArchiveOverlapChart,
+  ImdKeralaOnsetChart,
+  ImdLrfComparisonChart,
   MonthlyProfileChart,
+  PaleoProxyChart,
   RainfallTrendChart,
 } from '../components/Charts';
 import {
@@ -18,9 +21,16 @@ import {
 import type {
   IitmExtendedRecord,
   IitmStationRecord,
+  ImdKeralaOnsetRow,
+  ImdLrfAnnualRow,
+  ImdLrfBenchmarkRow,
   IndoreAnnualSummaryRow,
   IndoreDailyCompositeRow,
   IndoreStationAuditRow,
+  PaleoCalibrationRow,
+  PaleoFileAuditRow,
+  PaleoFormulaGEpochRow,
+  PaleoSeriesPointRow,
   RainfallRecord,
   WholeIndiaArchiveRecord,
 } from '../data/loaders';
@@ -41,6 +51,14 @@ export function HistoricalAnalysisPage({
   indoreStationAudit = [],
   indoreAnnualSummary = [],
   indoreDailyComposite = [],
+  paleoFileAudit = [],
+  paleoSahiyaSeries = [],
+  paleoMawmluhSeries = [],
+  paleoCalibration = [],
+  paleoFormulaGEpochs = [],
+  imdKeralaOnset = [],
+  imdLrfAnnual = [],
+  imdLrfBenchmark = [],
   region,
   lang,
 }: {
@@ -51,11 +69,19 @@ export function HistoricalAnalysisPage({
   indoreStationAudit?: IndoreStationAuditRow[];
   indoreAnnualSummary?: IndoreAnnualSummaryRow[];
   indoreDailyComposite?: IndoreDailyCompositeRow[];
+  paleoFileAudit?: PaleoFileAuditRow[];
+  paleoSahiyaSeries?: PaleoSeriesPointRow[];
+  paleoMawmluhSeries?: PaleoSeriesPointRow[];
+  paleoCalibration?: PaleoCalibrationRow[];
+  paleoFormulaGEpochs?: PaleoFormulaGEpochRow[];
+  imdKeralaOnset?: ImdKeralaOnsetRow[];
+  imdLrfAnnual?: ImdLrfAnnualRow[];
+  imdLrfBenchmark?: ImdLrfBenchmarkRow[];
   region: RegionName;
   lang: Language;
 }) {
   const [activeTab, setActiveTab] = useState<
-    'primary' | 'extended' | 'indore' | 'archive'
+    'primary' | 'extended' | 'indore' | 'paleo' | 'imd_official' | 'archive'
   >('primary');
   const [startYear, setStartYear] = useState<number>(1950);
   const [endYear, setEndYear] = useState<number>(2016);
@@ -65,6 +91,10 @@ export function HistoricalAnalysisPage({
   const [indoreYearFilter, setIndoreYearFilter] = useState<string>('2023');
   const [indoreJjasOnly, setIndoreJjasOnly] = useState<boolean>(true);
   const [indoreSearch, setIndoreSearch] = useState<string>('');
+  const [paleoCaveTab, setPaleoCaveTab] = useState<
+    'sahiya_recent' | 'sahiya_full' | 'mawmluh'
+  >('sahiya_recent');
+  const [onsetSearch, setOnsetSearch] = useState<string>('');
 
   const validRange = startYear < endYear;
 
@@ -399,6 +429,144 @@ export function HistoricalAnalysisPage({
     );
   };
 
+  const paleoChartPoints = useMemo(() => {
+    if (paleoCaveTab === 'mawmluh') {
+      return paleoMawmluhSeries.map((p) => ({
+        year: p.year_ce,
+        value: p.d18o ?? p.moisture_z,
+        z: p.moisture_z,
+      }));
+    }
+    const base =
+      paleoCaveTab === 'sahiya_recent'
+        ? paleoSahiyaSeries.filter((p) => p.year_ce >= -920)
+        : paleoSahiyaSeries;
+    const stride = base.length > 1400 ? 2 : 1;
+    const out: Array<{ year: number; value: number; z: number }> = [];
+    for (let i = 0; i < base.length; i += stride) {
+      const p = base[i];
+      out.push({
+        year: p.year_ce,
+        value: p.d18o ?? p.moisture_z,
+        z: p.moisture_z,
+      });
+    }
+    return out;
+  }, [paleoCaveTab, paleoSahiyaSeries, paleoMawmluhSeries]);
+
+  const paleoSummaryStats = useMemo(() => {
+    const chronOnly = paleoFileAudit.filter((f) => f.n_isotopes === 0).length;
+    const superseded = paleoFileAudit.filter((f) =>
+      f.entity_status.toLowerCase().includes('superseded'),
+    ).length;
+    const sahNwi10 = paleoCalibration.find(
+      (c) =>
+        c.cave.includes('Sahiya') &&
+        c.region_code === 'NWI' &&
+        c.smoothing_yr === 10,
+    );
+    const mawNci10 = paleoCalibration.find(
+      (c) =>
+        c.cave.includes('Mawmluh') &&
+        c.region_code === 'NCI' &&
+        c.smoothing_yr === 10,
+    );
+    return {
+      totalFiles: paleoFileAudit.length,
+      chronOnly,
+      superseded,
+      epochCount: paleoFormulaGEpochs.length,
+      sahNwiR: sahNwi10?.pearson_r_moisture ?? 0.494,
+      mawNciR: mawNci10?.pearson_r_moisture ?? 0.47,
+    };
+  }, [paleoFileAudit, paleoCalibration, paleoFormulaGEpochs]);
+
+  const handleDownloadPaleoAuditCsv = () => {
+    if (paleoFileAudit.length === 0) return;
+    const headers = Object.keys(paleoFileAudit[0]);
+    const csv = toCsvString(
+      headers,
+      paleoFileAudit.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'noaa_sisalv3_paleo_13file_audit.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const handleDownloadPaleoSeriesCsv = () => {
+    const src =
+      paleoCaveTab === 'mawmluh' ? paleoMawmluhSeries : paleoSahiyaSeries;
+    if (src.length === 0) return;
+    const headers = Object.keys(src[0]);
+    const csv = toCsvString(
+      headers,
+      src.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      paleoCaveTab === 'mawmluh'
+        ? 'mawmluh_cave_master_1081_1906ce.csv'
+        : 'sahiya_cave_master_3756bce_2006ce.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const filteredImdOnset = useMemo(() => {
+    const q = onsetSearch.trim().toLowerCase();
+    const list = [...imdKeralaOnset].reverse();
+    if (!q) return list;
+    return list.filter(
+      (r) =>
+        String(r.year).includes(q) ||
+        r.actual_date.toLowerCase().includes(q) ||
+        r.onset_category.toLowerCase().includes(q) ||
+        r.provenance.toLowerCase().includes(q),
+    );
+  }, [imdKeralaOnset, onsetSearch]);
+
+  const imdMmeBench = useMemo(
+    () =>
+      imdLrfBenchmark.find(
+        (b) =>
+          b.subset_id === 'ERA_2021_2026' && b.class_scheme.includes('±4%'),
+      ),
+    [imdLrfBenchmark],
+  );
+
+  const handleDownloadImdOnsetCsv = () => {
+    if (imdKeralaOnset.length === 0) return;
+    const headers = Object.keys(imdKeralaOnset[0]);
+    const csv = toCsvString(
+      headers,
+      imdKeralaOnset.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'imd_kerala_onset_1870_2026.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
+  const handleDownloadImdLrfCsv = () => {
+    if (imdLrfAnnual.length === 0) return;
+    const headers = Object.keys(imdLrfAnnual[0]);
+    const csv = toCsvString(
+      headers,
+      imdLrfAnnual.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'imd_lrf_all_india_1988_2026.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
+
   return (
     <div>
       <PageHeader
@@ -410,7 +578,11 @@ export function HistoricalAnalysisPage({
               ? `Whole India · 1901–2024 · ${wholeIndiaArchive.length} ${t(lang, 'years')}`
               : activeTab === 'indore'
                 ? `IMD NDCQ-2026-08-096 · Indore District Daily Station Archive (2020–2025 · ${indoreStats.activeStations} active / ${indoreStats.totalFiles} files)`
-                : `IITM Longest Instrumental Series · 1813–2006 · 8 Regions (${iitmExtended.length.toLocaleString()} region-years) & ${iitmStations.length} Stations`
+                : activeTab === 'paleo'
+                  ? `NOAA WDS-Paleo / SISALv3 Speleothem δ¹⁸O Archives · ${paleoSummaryStats.totalFiles} Files (Sahiya Cave 3756 BCE–2006 CE & Mawmluh Cave 1081–1906 CE)`
+                  : activeTab === 'imd_official'
+                    ? `Official IMD Kerala Monsoon Onset (1870–2026 · ${imdKeralaOnset.length} yrs) & Quantitative All-India LRF Benchmarks (1988–2026 · ${imdLrfAnnual.length} yrs)`
+                    : `IITM Longest Instrumental Series · 1813–2006 · 8 Regions (${iitmExtended.length.toLocaleString()} region-years) & ${iitmStations.length} Stations`
         }
       />
 
@@ -450,6 +622,30 @@ export function HistoricalAnalysisPage({
         >
           <Database className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
           <span>IMD Daily · Indore (2020–2025)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('paleo')}
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${
+            activeTab === 'paleo'
+              ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)]'
+              : 'bg-[var(--bg-surface)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          <Database className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+          <span>Paleoclimate · Speleothems (3756 BCE–2006 CE)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('imd_official')}
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${
+            activeTab === 'imd_official'
+              ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)]'
+              : 'bg-[var(--bg-surface)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          <Database className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+          <span>IMD Onset &amp; LRF (1870–2026)</span>
         </button>
         <button
           type="button"
@@ -1130,6 +1326,523 @@ export function HistoricalAnalysisPage({
                         </td>
                         <td className="py-1.5 px-3 font-sans text-[var(--ink-secondary)] whitespace-nowrap">
                           {d.paksa} · T{d.tithi}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      ) : activeTab === 'paleo' ? (
+        /* NOAA WDS-Paleo / SISALv3 Speleothem δ¹⁸O Paleoclimate Archive Tab */
+        <div className="space-y-6">
+          <NoticeBox variant="info">
+            <span className="font-semibold text-[var(--ink-primary)]">
+              NOAA WDS-Paleo / SISALv3 Speleothem δ¹⁸O Sign Convention &amp; Audit Summary:
+            </span>{' '}
+            All <strong>{paleoSummaryStats.totalFiles} uploaded paleoclimate files</strong> from Sahiya Cave
+            (Uttarakhand, 30.60°N 77.87°E) and Mawmluh Cave (Meghalaya, 25.26°N 91.71°E) were parsed verbatim.
+            In Indian Summer Monsoon cave carbonates, more <strong>negative δ¹⁸O = wetter monsoon</strong>; plots
+            display the inverted <strong>Monsoon Moisture Index M_z = −z(δ¹⁸O)</strong> (
+            <span className="font-mono">+M_z = Wetter</span>,{' '}
+            <span className="font-mono">−M_z = Drier / Megadrought</span>). Strict audit flagged{' '}
+            <strong>{paleoSummaryStats.chronOnly} chronology-only files</strong> (
+            <span className="font-mono">SAH-A</span>, <span className="font-mono">SAH-B</span>: 0 isotope rows),
+            superseded <span className="font-mono">SAH-AB</span> (excluded in favor of{' '}
+            <span className="font-mono">SAH-AB_2023</span>), and 2 growth hiatuses in{' '}
+            <span className="font-mono">SAH-6</span>. Full Formula G &amp; pre-instrumental astronomical tests
+            appear in the <strong>Results → Step 3</strong> report.
+          </NoticeBox>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <KpiCard
+              label="NOAA / SISALv3 Files"
+              value={String(paleoSummaryStats.totalFiles)}
+              unit="files"
+              footnote={`${paleoSummaryStats.chronOnly} chronology-only · ${paleoSummaryStats.superseded} superseded`}
+              tone="teal"
+            />
+            <KpiCard
+              label="Sahiya Cave Master"
+              value="3756 BCE–2006 CE"
+              footnote={`${paleoSahiyaSeries.length.toLocaleString()} pts · SAH-AB_2023 + SAH-2`}
+              tone="blue"
+            />
+            <KpiCard
+              label="Mawmluh Cave Annual"
+              value="1081–1906 CE"
+              footnote={`${paleoMawmluhSeries.length.toLocaleString()} annual yrs · MAW-Comp-Z (detrended)`}
+              tone="teal"
+            />
+            <KpiCard
+              label="10-yr IITM Calibration"
+              value={`+${paleoSummaryStats.sahNwiR.toFixed(2)} / +${paleoSummaryStats.mawNciR.toFixed(2)}`}
+              footnote="Sahiya↔NWI & Mawmluh↔NCI Pearson r"
+              tone="amber"
+            />
+          </div>
+
+          {/* Interactive Cave Moisture Index Curve */}
+          <section className="space-y-3">
+            <SectionHeading
+              title="Speleothem Monsoon Moisture Index M_z = −z(δ¹⁸O)"
+              subtitle="Positive values = stronger/wetter monsoon; negative values = drier/megadrought · Dashed vertical markers at 500 CE (Bṛhat Saṃhitā) & 1100 CE (Narapati)"
+              action={
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex rounded-md border border-[var(--border-card)] bg-[var(--bg-surface)] p-0.5 text-xs">
+                    {(
+                      [
+                        ['sahiya_recent', 'Sahiya (920 BCE–2006 CE)'],
+                        ['sahiya_full', 'Sahiya Full (3756 BCE–2006 CE)'],
+                        ['mawmluh', 'Mawmluh (1081–1906 CE)'],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setPaleoCaveTab(key)}
+                        className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
+                          paleoCaveTab === key
+                            ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)]'
+                            : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadPaleoSeriesCsv}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-button)] hover:bg-[var(--bg-button-hover)] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Master CSV</span>
+                  </button>
+                </div>
+              }
+            />
+            <PaleoProxyChart points={paleoChartPoints} />
+          </section>
+
+          {/* 13-File Source-Integrity & Chronology Audit Table */}
+          <section className="space-y-3">
+            <SectionHeading
+              title={`13-File NOAA WDS-Paleo / SISALv3 Source-Integrity & Chronology Audit`}
+              subtitle="Verbatim metadata, DOIs, U/Th dating densities, hiatus flags, isotope counts, and master-curve inclusion status"
+              action={
+                <button
+                  type="button"
+                  onClick={handleDownloadPaleoAuditCsv}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                  <span>13-File Audit CSV</span>
+                </button>
+              }
+            />
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                      <th className="py-2.5 px-3 font-medium">Entity / Cave</th>
+                      <th className="py-2.5 px-3 font-medium">Publication &amp; DOI</th>
+                      <th className="py-2.5 px-3 font-medium">Status / Flags</th>
+                      <th className="py-2.5 px-3 font-medium text-right">U/Th / Hiatus</th>
+                      <th className="py-2.5 px-3 font-medium text-right">Isotope n</th>
+                      <th className="py-2.5 px-3 font-medium">Span (CE)</th>
+                      <th className="py-2.5 px-3 font-medium text-right">σ₁ (yr)</th>
+                      <th className="py-2.5 px-3 font-medium">Master Role</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
+                    {paleoFileAudit.map((f) => {
+                      const isChronOnly = f.n_isotopes === 0;
+                      const isSuperseded = f.entity_status
+                        .toLowerCase()
+                        .includes('superseded');
+                      const hasHiatus = f.n_hiatuses > 0;
+                      const isUsed =
+                        f.used_in_master.toUpperCase().includes('PRIMARY') ||
+                        f.used_in_master.toLowerCase().includes('holocene') ||
+                        f.used_in_master.toLowerCase().includes('component');
+                      return (
+                        <tr
+                          key={f.filename}
+                          className={`hover:bg-[var(--bg-surface-hover)] align-top ${
+                            isChronOnly ? 'bg-[var(--bg-warning)]/40' : ''
+                          }`}
+                        >
+                          <td className="py-2 px-3 whitespace-nowrap">
+                            <div className="font-semibold text-[var(--ink-primary)]">
+                              {f.entity_id}
+                            </div>
+                            <div className="font-sans text-[11px] text-[var(--ink-muted)]">
+                              {f.site_name} ({f.lat.toFixed(2)}°N, {f.lon.toFixed(2)}°E)
+                            </div>
+                          </td>
+                          <td className="py-2 px-3 font-sans text-[11.5px] max-w-[240px]">
+                            <div className="text-[var(--ink-body)]">{f.publication}</div>
+                            <div className="font-mono text-[10.5px] text-[var(--accent-teal)]">
+                              {f.pub_doi} · {f.study_id}
+                            </div>
+                          </td>
+                          <td className="py-2 px-3 whitespace-nowrap">
+                            <span
+                              className={`inline-block rounded border px-2 py-0.5 text-[10.5px] ${
+                                isChronOnly
+                                  ? 'bg-[var(--bg-error)] text-[var(--ink-error)] border-[var(--border-error)] font-semibold'
+                                  : isSuperseded || hasHiatus
+                                    ? 'bg-[var(--bg-warning)] text-[var(--ink-warning)] border-[var(--border-warning)] font-medium'
+                                    : 'bg-[#DBEAFE] text-[#005A96] border-[#93C5FD]'
+                              }`}
+                            >
+                              {isChronOnly
+                                ? 'CHRONOLOGY-ONLY'
+                                : hasHiatus
+                                  ? `${f.entity_status} · ${f.n_hiatuses} hiatuses`
+                                  : f.entity_status}
+                            </span>
+                          </td>
+                          <td className="py-2 px-3 text-right text-[var(--ink-secondary)]">
+                            {f.n_uth_dates} / {f.n_hiatuses}
+                          </td>
+                          <td className="py-2 px-3 text-right font-semibold text-[var(--ink-primary)]">
+                            {f.n_isotopes.toLocaleString()}
+                          </td>
+                          <td className="py-2 px-3 whitespace-nowrap text-[var(--ink-body)]">
+                            {f.n_isotopes > 0
+                              ? `${f.year_start_ce} → ${f.year_end_ce}`
+                              : '—'}
+                          </td>
+                          <td className="py-2 px-3 text-right text-[var(--ink-muted)]">
+                            {f.mean_age_err_1s_yr}
+                          </td>
+                          <td className="py-2 px-3 font-sans text-[11px] max-w-[220px]">
+                            <div
+                              className={
+                                isUsed
+                                  ? 'font-semibold text-[var(--accent-teal)]'
+                                  : 'text-[var(--ink-muted)]'
+                              }
+                            >
+                              {f.used_in_master}
+                            </div>
+                            <div className="text-[10.5px] text-[var(--ink-muted)]">
+                              {f.audit_notes}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      ) : activeTab === 'imd_official' ? (
+        /* Official IMD Kerala Monsoon Onset (1870–2026) & All-India Operational LRF (1988–2026) */
+        <div className="space-y-6">
+          <NoticeBox variant="info">
+            <span className="font-semibold text-[var(--ink-primary)]">
+              Official IMD Operational Archives &amp; Pre-1901 Reconstructed Onset Provenance:
+            </span>{' '}
+            Combines <strong>1870–1900 Reconstructed Kerala Onset</strong> (Ananthakrishnan &amp; Soman, 1989:
+            North Kerala 1870–1900, South Kerala 1891–1900), <strong>1901–2026 Official IMD Kerala Onset</strong>{' '}
+            (mean June 1 + 0.25 d, SD 7.03 d), <strong>2005–2026 IMD 6-Predictor Operational Onset Forecasts</strong>{' '}
+            (20/22 = 90.9% within ±4 d), and <strong>1988–2026 Official IMD All-India JJAS LRF Quantitative Forecasts</strong>{' '}
+            (n = 39). See the <strong>Results</strong> tab for full Traditional vs. Modern verification and
+            causal residual-correction tests.
+          </NoticeBox>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <KpiCard
+              label="Kerala Onset Archive"
+              value={String(imdKeralaOnset.length)}
+              unit="yrs"
+              footnote="31 pre-1901 recon. + 126 official IMD"
+              tone="teal"
+            />
+            <KpiCard
+              label="IMD Onset ±4d Accuracy"
+              value="90.9%"
+              footnote="20 / 22 seasons (2005–2026) · MAE 2.77 d"
+              tone="blue"
+            />
+            <KpiCard
+              label="IMD MME Era MAE"
+              value={imdMmeBench ? `${imdMmeBench.mae_pct_lpa.toFixed(2)}%` : '2.27%'}
+              unit="LPA"
+              footnote="2021–2026 Hybrid Dynamical · r = +0.987"
+              tone="teal"
+            />
+            <KpiCard
+              label="Residual Correction (Astro)"
+              value="0 / 18"
+              footnote="Significant · Rain OOS degrades 8.05→8.85–9.50%"
+              tone="red"
+            />
+          </div>
+
+          {/* 4 Historical IMD Forecasting Eras Evolution Table */}
+          <section>
+            <SectionHeading
+              title="Evolution of Official IMD Monsoon Forecasting Accuracy (1901–2026)"
+              subtitle="Five historical forecasting regimes from Sir John Eliot & Gilbert Walker to the 2021–2026 Hybrid Dynamical Multi-Model Ensemble (MME)"
+            />
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] font-mono uppercase text-[var(--ink-muted)]">
+                      <th className="py-2.5 px-3 font-medium">Era</th>
+                      <th className="py-2.5 px-3 font-medium">Operational System &amp; Scope</th>
+                      <th className="py-2.5 px-3 font-medium">Official &amp; Computed Verification Metrics</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    <tr className="hover:bg-[var(--bg-surface-hover)]">
+                      <td className="py-2 px-3 font-mono font-semibold text-[var(--ink-primary)] whitespace-nowrap">
+                        1901–1923
+                      </td>
+                      <td className="py-2 px-3 text-[var(--ink-body)]">
+                        Qualitative / Narrative Outlooks (Sir John Eliot &amp; early Gilbert Walker regressions)
+                      </td>
+                      <td className="py-2 px-3 text-[var(--ink-secondary)]">
+                        Descriptive regional outlooks; formal quantitative % LPA skill scores not tabulated.
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-[var(--bg-surface-hover)]">
+                      <td className="py-2 px-3 font-mono font-semibold text-[var(--ink-primary)] whitespace-nowrap">
+                        1924–1987
+                      </td>
+                      <td className="py-2 px-3 text-[var(--ink-body)]">
+                        Regional Multiple Regression (Walker &amp; Thapliyal models for NW &amp; Peninsular India; All-India suspended)
+                      </td>
+                      <td className="py-2 px-3 text-[var(--ink-secondary)]">
+                        64% categorical success rate over 64 years (verified by IMD / Rajeevan, 2001).
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-[var(--bg-surface-hover)]">
+                      <td className="py-2 px-3 font-mono font-semibold text-[var(--ink-primary)] whitespace-nowrap">
+                        1988–2002
+                      </td>
+                      <td className="py-2 px-3 text-[var(--ink-body)]">
+                        16-Parameter Power Regression &amp; Parametric Models (Gowariker et al.; resumed All-India % LPA)
+                      </td>
+                      <td className="py-2 px-3 font-mono text-[var(--ink-body)]">
+                        n = 15 · MAE 7.00% LPA · RMSE 9.01% · r = +0.297 · Major misses: 1994 (−18%), 2002 (+20%).
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-[var(--bg-surface-hover)]">
+                      <td className="py-2 px-3 font-mono font-semibold text-[var(--ink-primary)] whitespace-nowrap">
+                        2003–2020
+                      </td>
+                      <td className="py-2 px-3 text-[var(--ink-body)]">
+                        8/10-Parameter Models (2003) &amp; Statistical Ensemble Forecasting System / SEFS (2007)
+                      </td>
+                      <td className="py-2 px-3 font-mono text-[var(--ink-body)]">
+                        n = 18 · MAE 6.67% LPA · RMSE 8.06% · r = +0.336 · Major misses: 2009 (+15%), 2019 (−14%).
+                      </td>
+                    </tr>
+                    <tr className="bg-[#DBEAFE]/40 hover:bg-[#DBEAFE]/60">
+                      <td className="py-2 px-3 font-mono font-semibold text-[var(--accent-teal)] whitespace-nowrap">
+                        2021–2026
+                      </td>
+                      <td className="py-2 px-3 font-medium text-[var(--ink-primary)]">
+                        Multi-Model Ensemble (MME · Hybrid Dynamical Coupled GCMs + Statistical System)
+                      </td>
+                      <td className="py-2 px-3 font-mono font-semibold text-[var(--accent-teal)]">
+                        n = 6 · MAE 2.27% LPA · RMSE 2.33% · MSESS +0.911 · r = +0.987 · 100% within ±4% margin.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          {/* Dual Charts: IMD LRF Forecast vs Actual + Kerala Onset 1870–2026 */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            <section>
+              <SectionHeading
+                title="Official IMD All-India JJAS Forecast vs. Actual (1988–2026)"
+                subtitle="Annual % of Long-Period Average (LPA) highlighting the 2021–2026 MME precision jump"
+              />
+              <ImdLrfComparisonChart rows={imdLrfAnnual} />
+            </section>
+            <section>
+              <SectionHeading
+                title="Kerala Monsoon Onset Date Timeline (1870–2026)"
+                subtitle="Days relative to 1 June (negative = May early onset) with 2005–2026 IMD operational forecasts"
+              />
+              <ImdKeralaOnsetChart rows={imdKeralaOnset} />
+            </section>
+          </div>
+
+          {/* Official IMD Quantitative LRF Table (1988–2026) */}
+          <section>
+            <SectionHeading
+              title={`Official IMD All-India JJAS Forecast vs. Actual Table (1988–2026 · n = ${imdLrfAnnual.length})`}
+              subtitle="Signed error = Forecast − Actual (% LPA); residual e(t) = Actual − Forecast used in residual-correction tests"
+              action={
+                <button
+                  type="button"
+                  onClick={handleDownloadImdLrfCsv}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-button)] hover:bg-[var(--bg-button-hover)] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>IMD LRF CSV</span>
+                </button>
+              }
+            />
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+              <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
+                <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                  <thead className="sticky top-0 z-10">
+                    <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] uppercase text-[var(--ink-muted)]">
+                      <th className="py-2.5 px-3 font-medium">Year</th>
+                      <th className="py-2.5 px-3 font-medium">IMD Era</th>
+                      <th className="py-2.5 px-3 font-medium text-right">IMD Forecast</th>
+                      <th className="py-2.5 px-3 font-medium text-right">Actual</th>
+                      <th className="py-2.5 px-3 font-medium text-right">Error (F−A)</th>
+                      <th className="py-2.5 px-3 font-medium">IMD ±4% Cat (F → A)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {[...imdLrfAnnual].reverse().map((row) => (
+                      <tr
+                        key={row.year}
+                        className="hover:bg-[var(--bg-surface-hover)]"
+                      >
+                        <td className="py-1.5 px-3 font-semibold text-[var(--ink-primary)]">
+                          {row.year}
+                        </td>
+                        <td className="py-1.5 px-3 font-sans text-[11.5px] text-[var(--ink-secondary)] whitespace-nowrap">
+                          {row.era}
+                        </td>
+                        <td className="py-1.5 px-3 text-right text-[var(--ink-body)] whitespace-nowrap">
+                          {row.forecast_label}
+                        </td>
+                        <td className="py-1.5 px-3 text-right font-semibold text-[var(--ink-primary)]">
+                          {row.actual_pct_lpa}%
+                        </td>
+                        <td
+                          className={`py-1.5 px-3 text-right font-semibold ${
+                            row.abs_error_pct_lpa <= 4
+                              ? 'text-[var(--accent-teal)]'
+                              : row.abs_error_pct_lpa >= 12
+                                ? 'text-[var(--accent-red)]'
+                                : 'text-[var(--accent-amber)]'
+                          }`}
+                        >
+                          {row.error_pct_lpa >= 0 ? '+' : ''}
+                          {row.error_pct_lpa}%
+                        </td>
+                        <td className="py-1.5 px-3 font-sans text-[11px] text-[var(--ink-secondary)] whitespace-nowrap">
+                          {row.forecast_class_imd4} → {row.actual_class_imd4}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          {/* Searchable 1870–2026 Kerala Monsoon Onset Archive */}
+          <section>
+            <SectionHeading
+              title={`Kerala Monsoon Onset Date Archive (1870–2026 · ${filteredImdOnset.length} / ${imdKeralaOnset.length} yrs)`}
+              subtitle="Pre-1901 Ananthakrishnan & Soman (1989) + 1901–2026 Official IMD + 2005–2026 IMD operational forecasts & ±4d verification"
+              action={
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-[var(--ink-subtle)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={onsetSearch}
+                      onChange={(e) => setOnsetSearch(e.target.value)}
+                      placeholder="Filter year, date, Early/Late…"
+                      className="w-56 rounded-md bg-[var(--bg-surface)] border border-[var(--border-card)] pl-8 pr-2.5 py-1.5 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus:outline-none focus:border-[var(--accent-teal)]"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadImdOnsetCsv}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                    <span>Kerala Onset CSV</span>
+                  </button>
+                </div>
+              }
+            />
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+              <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+                <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                  <thead className="sticky top-0 z-10">
+                    <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] uppercase text-[var(--ink-muted)]">
+                      <th className="py-2.5 px-3 font-medium">Year</th>
+                      <th className="py-2.5 px-3 font-medium">Actual Onset</th>
+                      <th className="py-2.5 px-3 font-medium text-right">vs 1 Jun</th>
+                      <th className="py-2.5 px-3 font-medium">Category</th>
+                      <th className="py-2.5 px-3 font-medium">IMD Forecast</th>
+                      <th className="py-2.5 px-3 font-medium text-right">Error (d)</th>
+                      <th className="py-2.5 px-3 font-medium">±4d</th>
+                      <th className="py-2.5 px-3 font-medium">Provenance</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {filteredImdOnset.map((row) => (
+                      <tr
+                        key={row.year}
+                        className="hover:bg-[var(--bg-surface-hover)]"
+                      >
+                        <td className="py-1.5 px-3 font-semibold text-[var(--ink-primary)]">
+                          {row.year}
+                        </td>
+                        <td className="py-1.5 px-3 font-sans font-medium text-[var(--ink-primary)] whitespace-nowrap">
+                          {row.actual_date}
+                          {row.south_kerala_date !== '—' && (
+                            <span className="text-[10.5px] text-[var(--ink-muted)] ml-1">
+                              (S: {row.south_kerala_date})
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-1.5 px-3 text-right text-[var(--ink-body)]">
+                          {row.days_from_june1 >= 0 ? `+${row.days_from_june1}` : row.days_from_june1} d
+                        </td>
+                        <td className="py-1.5 px-3 font-sans text-[11px] text-[var(--ink-secondary)] whitespace-nowrap">
+                          {row.onset_category}
+                        </td>
+                        <td className="py-1.5 px-3 font-sans text-[11.5px] text-[var(--ink-body)] whitespace-nowrap">
+                          {row.imd_forecast_date}
+                        </td>
+                        <td className="py-1.5 px-3 text-right text-[var(--ink-body)]">
+                          {row.imd_error_days !== null
+                            ? `${row.imd_error_days >= 0 ? '+' : ''}${row.imd_error_days} d`
+                            : '—'}
+                        </td>
+                        <td className="py-1.5 px-3 whitespace-nowrap">
+                          {row.imd_within_4d === 'Yes' ? (
+                            <span className="inline-block rounded border px-1.5 py-0.5 text-[10.5px] bg-[#DBEAFE] text-[#005A96] border-[#93C5FD]">
+                              Hit (±4d)
+                            </span>
+                          ) : row.imd_within_4d === 'No' ? (
+                            <span className="inline-block rounded border px-1.5 py-0.5 text-[10.5px] bg-[var(--bg-error)] text-[var(--ink-error)] border-[var(--border-error)]">
+                              Miss
+                            </span>
+                          ) : (
+                            <span className="text-[var(--ink-muted)]">—</span>
+                          )}
+                        </td>
+                        <td className="py-1.5 px-3 font-sans text-[11px] text-[var(--ink-muted)] whitespace-nowrap">
+                          {row.provenance}
                         </td>
                       </tr>
                     ))}

@@ -1,0 +1,139 @@
+#    Sahiya Cave Geochemical Data from 2900 to -56 Cal Yr BP
+#----------------------------------------------------------------------------------------
+#               World Data Service for Paleoclimatology, Boulder
+#                                   and
+#                       NOAA Paleoclimatology Program
+#----------------------------------------------------------------------------------------
+# Template Version 4.0
+# Encoding: UTF-8
+# NOTE: Please cite original publication, NOAA Landing Page URL, dataset and publication DOIs (where available), and date accessed when using downloaded data.
+# If there is no publication information, please cite Investigator, Title, NOAA Landing Page URL, and date accessed.
+#   
+# Description/Documentation lines begin with #
+# Data lines have no #
+#   
+# NOAA_Landing_Page: https://www.ncei.noaa.gov/access/paleo-search/study/40780
+#   Landing_Page_Description: NOAA Landing Page of this data file's parent study, which includes all study metadata.
+#
+# Study_Level_JSON_Metadata: https://www.ncei.noaa.gov/pub/data/metadata/published/paleo/json/noaa-cave-40780.json
+#   Study_Level_JSON_Description: JSON metadata of this data file's parent study, which includes all study metadata.
+#
+# Data_Type: Speleothems
+#   
+# Dataset_DOI:
+#   
+# Science_Keywords:
+#-----------------------------------------
+# Resource_Links
+#   
+# Data_Download_Resource: https://www.ncei.noaa.gov/pub/data/paleo/speleothem/SISAL-v3/noaa_templates/Sinha2015-SAH-A.txt
+#   Data_Download_Description: NOAA Template File; SAH-A Speleothem Geochemical Data
+#   
+# Related_Online_Resource:  https://www.ncei.noaa.gov/access/paleo-search/study/39799
+#   Related_Online_Description: URL; SISAL v3 Database Landing Page
+#   
+#-----------------------------------------
+# Contribution_Date
+#   Date: 2024-09-02
+#-----------------------------------------
+# File_Last_Modified_Date
+#   Date: 2024-12-21
+#-----------------------------------------
+# Title
+#   Study_Name: Sahiya Cave Geochemical Data from 2900 to -56 Cal Yr BP
+#-----------------------------------------
+# Investigators
+#   Investigators: Sinha, A.; Kathayat, G.; Cheng, H.; Breitenbach, S. F. M.; Berkelhammer, M.; Mudelsee, M.; Biswas, J.; Edwards, R. L.
+#-----------------------------------------
+# Description_Notes_and_Keywords
+#   Description: Data contributed as part of SISAL v3 Global Speleothem Isotope and Trace Element Database (https://doi.org/10.25921/jajq-qg60). Notes from the SISAL database: SAH-AB_2023 (SISAL entity_id = 902 ): SAH-A_2023 (entity_id = 900 ) and SAH-B_2023 (entity_id = 901 ) used to construct the composite.
+#-----------------------------------------
+# Publication
+#   Authors: Sinha, Ashish; Gayatri Kathayat; Hai Cheng; Sebastian F. M. Breitenbach; Max Berkelhammer; Manfred Mudelsee; Jayant Biswas; R. L. Edwards
+#   Published_Date_or_Year: 2015
+#   Published_Title: Trends and oscillations in the Indian summer monsoon rainfall over the last two millennia
+#   Journal_Name: Nature Communications
+#   Volume: 6
+#   Edition:
+#   Issue: 1
+#   Pages: 
+#   Report_Number:
+#   DOI: 10.1038/ncomms7309
+#   Online_Resource:
+#   Full_Citation: Sinha, A., Kathayat, G., Cheng, H., Breitenbach, S. F. M., Berkelhammer, M., Mudelsee, M., Biswas, J. and Edwards, R. L.: Trends and oscillations in the Indian summer monsoon rainfall over the last two millennia, Nat. Commun., 6(1), 2015.
+#   Abstract:
+#-----------------------------------------
+# Publication
+#   Authors: Kaushal, Nikita, Franziska A. Lechleitner, Micah Wilhelm, Khalil Azennoud, Janica C. Bühler, Kerstin Braun, Yassine Ait Brahim, Andy Baker, Yuval Burstyn, Laia Comas-Bru, Jens Fohlmeister, Yonaton Goldsmith, Sandy P. Harrison, István G. Hatvani, Kira Rehfeld, Magdalena Ritzau, Vanessa Skiba, Heather M. Stoll, József G. Szucs, Péter Tanos, Pauline C. Treble, Vitor Azevedo, Jonathan L. Baker, Andrea Borsato, Sakonvan Chawchai, Andrea Columbu, Laura Endres, Jun Hu, Zoltán Kern, Alena Kimbrough, Koray Koç, Monika Markowska, Belen Martrat, Syed Masood Ahmad, Carole Nehme, Valdir Felipe Novello, Carlos Pérez-Mejías, Jiaoyang Ruan, Natasha Sekhon, Nitesh Sinha, Carol V. Tadros, Benjamin H. Tiger, Sophie Warken, Annabel Wolf, Haiwei Zhang, and SISAL Working Group members
+#   Published_Date_or_Year: 2024
+#   Published_Title: SISALv3: a global speleothem stable isotope and trace element database
+#   Journal_Name: Earth System Science Data
+#   Volume: 16
+#   Edition:
+#   Issue:
+#   Pages: 1933-1963
+#   Report_Number:
+#   DOI: 10.5194/essd-16-1933-2024
+#   Online_Resource:
+#   Full_Citation:
+#   Abstract: Palaeoclimate information on multiple climate variables at different spatiotemporal scales is becoming increasingly important to understand environmental and societal responses to climate change. A lack of high-quality reconstructions of past hydroclimate has recently been identified as a critical research gap. Speleothems, with their precise chronologies, widespread distribution, and ability to record changes in local to regional hydroclimate variability, are an ideal source of such information. Here, we present a new version of the Speleothem Isotopes Synthesis and AnaLysis database (SISALv3), which has been expanded to include trace element ratios and Sr isotopes as additional, hydroclimate-sensitive geochemical proxies. The oxygen and carbon isotope data included in previous versions of the database have been substantially expanded. SISALv3 contains speleothem data from 365 sites from across the globe, including 95 , 85 , 52 , 25 , 29 , and 14 Sr-isotope records. The database also has increased spatiotemporal coverage for stable oxygen (892) and carbon (620) isotope records compared with SISALv2 (which consists of 673 and 430 stable oxygen and carbon records, respectively). Additional meta information has been added to improve the machine-readability and filtering of data. Standardized chronologies are included for all new entities along with the originally published chronologies. Thus, the SISALv3 database constitutes a unique resource of speleothem palaeoclimate information that allows regional to global palaeoclimate analyses based on multiple geochemical proxies, permitting more robust interpretations of past hydroclimate and comparisons with isotope-enabled climate models and other Earth system and hydrological models. The database can be accessed at https://doi.org/10.5287/ora-2nanwp4rk (Kaushal et al., 2024).
+#-----------------------------------------
+# Funding_Agency
+#   Funding_Agency_Name:
+#   Grant:
+#-----------------------------------------
+# Site_Information
+#   Site_Name:Sahiya Cave
+#   Location:India
+#   Northernmost_Latitude:30.6
+#   Southernmost_Latitude:30.6
+#   Easternmost_Longitude:77.8667
+#   Westernmost_Longitude:77.8667
+#   Elevation_m:1190
+#-----------------------------------------
+# Data_Collection
+#   Collection_Name: SAH-A isotopes Sinha2015 SISAL v3
+#   First_Year: 2870
+#   Last_Year: -56
+#   Time_Unit: Cal Yr BP
+#   Core_Length_m: 
+#    Parameter_Keywords: age control
+#    Notes:  Contact: Nikita Kaushal; Type: stalagmite; Dist. from entrance (m): NA; Entity Status: superseded; Depth Reference: from top; Overlying Bedrock Thickness (m): 30; Drip Type: unknown; Drip Height: NA; Drip Water Equilibrium Studies: yes; Trace Elements Measured: ; Organics Measured: no; Fluid Inclusions Measured: no; Fabric Studies: no; Clumped Isotopes Measured: no; Noble Gases Measured: no; C14 Measured: no; ODL Measurements: no; Mg/Ca Measured: no; Type from WOKAM: discontinuous carbonate; Vegetation Type: grassland; Land Use: limited or no use; Copernicus lcc: cultivated and managed vegetation / agriculture; Cover Type: thin; Host Rock Trace Elements: NA; Drip Water Trace Elements: NA; Trace Elements Datafile: no; Trace Elements Metadata File: NA; Cave Map: no; Entity Scan: yes
+#-----------------------------------------
+# Chronology_Information
+#   Chronology: Uranium-Thorium
+#   Chronology_Download_Resource:  https://www.ncei.noaa.gov/pub/data/paleo/templates/noaa-wds-paleo-uth-terms.csv
+#     Chronology_Download_Description: Uranium-Thorium terms and definitions.
+#   Chronology_Notes: Metadata and data from SISAL v3 database.
+#   Rejection_Rationale:
+#   238U_Decay_Constant: unknown
+#   234U_Decay_Constant: unknown
+#   230Th_Decay_Constant: unknown
+#   Initial_230Th/232Th:
+#   Initial_230Th/232Th_Method:
+#   Age_Model_Method:
+#   Missing_Values: NA
+#   Chronology_Table:
+#	date_type	depth_top_mm	thick_mm	samp_id	material_dated	weight_mg	age_uncorr_BM	age_uncorr_uncert_pos_yr	age_uncorr_uncert_neg_yr	date_used	238U_ppb	238U_uncert_ppb	232Th_ppt	232Th_uncert_ppb	230Th_ppt	230Th_uncert_ppb	230Th_232Th_act	230Th_232Th_act_uncert	230Th_238U_act	230Th_238U_act_uncert	234U_238U_act	234U_238U_act_uncert	230Th_232Th_act_init	230Th_232Th_act_init_uncert	age_corr_BP1950	age_corr_uncert_pos_yr	age_corr_uncert_neg_yr
+#	MC-ICP-MS U/Th	10	NA	2	calcite	NA	93	31	31	yes	1195.08	2	127	6	NA	NA	24.36791148	8.14430125	9e-04	0.00028	1.00339854	1.0023	0.81443012	0.40721506	29.518599	31	31
+#	MC-ICP-MS U/Th	14	NA	3	calcite	NA	165	2	2	yes	3056.47	7	2974	60	NA	NA	4.74077068	0.18509776	0.0015	1e-05	0.99827717	1.0025	0.81443012	0.40721506	76.844911	20	20
+#	MC-ICP-MS U/Th	26	NA	4	calcite	NA	248	3	3	yes	2529.51	4.6	1055	21	NA	NA	16.55444355	0.37019551	0.0023	2e-05	0.9954921	1.0022	0.81443012	0.40721506	176.017384	9	9
+#	MC-ICP-MS U/Th	40	NA	G2	calcite	NA	308	8	8	yes	3414.19	14	185	5	NA	NA	157.42960864	6.29332369	0.0028	8e-05	0.98950848	1.0024	0.81443012	0.40721506	244.589689	9	9
+#	MC-ICP-MS U/Th	46	NA	6	calcite	NA	382	3	3	yes	2824.81	4.4	1273	26	NA	NA	23.7040153	0.55529327	0.0035	3e-05	1.00010843	1.002	0.81443012	0.40721506	309.100221	10	10
+#	MC-ICP-MS U/Th	54	NA	7	calcite	NA	429	37	37	yes	1425.6	2	86	8	NA	NA	197.73421509	24.98819702	0.0039	0.00034	0.99880091	1.0027	0.81443012	0.40721506	367.177261	37	37
+#	MC-ICP-MS U/Th	64	NA	8	calcite	NA	590	31	31	yes	1275.85	2	231	7	NA	NA	90.93409525	5.55293267	0.0054	0.00028	1.00076634	1.0027	0.81443012	0.40721506	524.240133	31	31
+#	MC-ICP-MS U/Th	76	NA	9	calcite	NA	645	5	5	yes	3444.55	16	1341	28	NA	NA	46.19750138	0.92548878	0.0059	4e-05	0.99892617	1.0026	0.81443012	0.40721506	573.809824	9	9
+#	MC-ICP-MS U/Th	85	NA	10	calcite	NA	712	41	41	yes	932.39	1	85	6	NA	NA	218.21329985	19.43526435	0.0065	0.00037	0.99850752	1.0023	0.81443012	0.40721506	649.436039	41	41
+#	MC-ICP-MS U/Th	105	NA	G4	calcite	NA	735	12	12	yes	2933.17	12	449	10	NA	NA	132.31889783	3.51685736	0.0066	1e-04	0.9889117	1.0024	0.81443012	0.40721506	668.137606	12	12
+#	MC-ICP-MS U/Th	129	NA	13	calcite	NA	852	33	33	yes	1089.15	1	343	9	NA	NA	75.20705768	3.51685736	0.0078	3e-04	0.99845307	1.0022	0.81443012	0.40721506	782.893062	34	34
+#	MC-ICP-MS U/Th	143	NA	14	calcite	NA	906	4	4	yes	2918.25	5	995	20	NA	NA	74.07117997	1.48078205	0.0083	3e-05	0.99965345	1.0021	0.81443012	0.40721506	836.247292	8	8
+#	MC-ICP-MS U/Th	160	NA	15	calcite	NA	989	4	4	yes	2991.17	3.5	1546	31	NA	NA	53.30830088	1.11058653	0.009	3e-05	0.99947748	1.0014	0.81443012	0.40721506	914.383883	11	11
+#-----------------------------------------
+#  Variables
+#    PaST_Thesaurus_Download_Resource: https://www.ncei.noaa.gov/access/paleo-search/skos/past-thesaurus.rdf
+#    PaST_Thesaurus_Download_Description: Paleoenvironmental Standard Terms (PaST) Thesaurus terms, definitions, and relationships in SKOS format.
+#
+#-----------------------------------------
+# Data:
+# Missing_Values: NA
+# Note all data is in Chronology table above

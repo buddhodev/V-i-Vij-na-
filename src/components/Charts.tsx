@@ -1812,5 +1812,201 @@ export function PaleoProxyChart({
   );
 }
 
+/** 16. Official IMD Quantitative All-India JJAS LRF Forecast vs. Actual (% LPA, 1988–2026). */
+export function ImdLrfComparisonChart({
+  rows,
+}: {
+  rows: Array<{
+    year: number;
+    forecast_pct_lpa: number;
+    actual_pct_lpa: number;
+    error_pct_lpa: number;
+    era: string;
+  }>;
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[280px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={rows}
+            margin={{ top: 10, right: 16, left: 6, bottom: 6 }}
+          >
+            <CartesianGrid stroke={p.grid} strokeDasharray="3 3" />
+            <XAxis
+              dataKey="year"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              minTickGap={18}
+            />
+            <YAxis
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={48}
+              domain={[75, 125]}
+              tickFormatter={(v) => `${v}%`}
+            />
+            <ReferenceLine y={100} stroke={p.axisTick} strokeDasharray="4 4" />
+            <ReferenceLine
+              x={2021}
+              stroke={p.teal}
+              strokeDasharray="3 3"
+              label={{
+                value: 'MME Era (2021+)',
+                position: 'insideTopRight',
+                fill: p.teal,
+                fontSize: 10.5,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <Tooltip
+              contentStyle={tooltipStyle()}
+              labelFormatter={(yr) => `Year: ${yr}`}
+              formatter={(v, name) => [`${Number(v).toFixed(1)}% LPA`, String(name)]}
+            />
+            <Legend
+              wrapperStyle={{ fontSize: '11.5px', paddingTop: '6px' }}
+              iconType="plainline"
+            />
+            <Line
+              type="monotone"
+              dataKey="actual_pct_lpa"
+              name="Actual JJAS (% LPA)"
+              stroke={p.teal}
+              strokeWidth={2.2}
+              dot={{ r: 2.5 }}
+            />
+            <Line
+              type="monotone"
+              dataKey="forecast_pct_lpa"
+              name="IMD Operational Forecast (% LPA)"
+              stroke={p.amber}
+              strokeWidth={1.8}
+              strokeDasharray="4 3"
+              dot={{ r: 2 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}
+
+/** 17. Kerala Monsoon Onset Date Trend (1870–2026) in days relative to 1 June with 2005–2026 IMD Forecast overlay. */
+export function ImdKeralaOnsetChart({
+  rows,
+}: {
+  rows: Array<{
+    year: number;
+    days_from_june1: number;
+    actual_date: string;
+    imd_forecast_days_from_june1: number | null;
+    imd_forecast_date: string;
+  }>;
+}) {
+  const p = getPalette();
+  const axisTick = {
+    fill: p.axisTick,
+    fontSize: 11,
+    fontFamily: 'var(--font-mono)',
+  };
+
+  return (
+    <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-4">
+      <div className="h-[280px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={rows}
+            margin={{ top: 10, right: 16, left: 6, bottom: 6 }}
+          >
+            <CartesianGrid stroke={p.grid} strokeDasharray="3 3" />
+            <XAxis
+              dataKey="year"
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              minTickGap={22}
+            />
+            <YAxis
+              tick={axisTick}
+              axisLine={{ stroke: p.axisLine }}
+              tickLine={false}
+              width={48}
+              domain={[-22, 20]}
+              tickFormatter={(v) => (v === 0 ? 'Jun 1' : v > 0 ? `+${v}d` : `${v}d`)}
+            />
+            <ReferenceLine y={0} stroke={p.axisTick} strokeDasharray="4 4" />
+            <ReferenceLine
+              x={1901}
+              stroke={p.blue}
+              strokeDasharray="3 3"
+              label={{
+                value: 'Official IMD (1901+)',
+                position: 'insideTopLeft',
+                fill: p.blue,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <ReferenceLine
+              x={2005}
+              stroke={p.amber}
+              strokeDasharray="3 3"
+              label={{
+                value: 'Op. Forecasts (2005+)',
+                position: 'insideTopRight',
+                fill: p.amber,
+                fontSize: 10,
+                fontFamily: 'var(--font-mono)',
+              }}
+            />
+            <Tooltip
+              contentStyle={tooltipStyle()}
+              labelFormatter={(yr) => `Monsoon ${yr}`}
+              formatter={(v, name) => {
+                const n = Number(v);
+                return [
+                  `${n >= 0 ? '+' : ''}${n} days from 1 June`,
+                  String(name),
+                ];
+              }}
+            />
+            <Legend
+              wrapperStyle={{ fontSize: '11.5px', paddingTop: '6px' }}
+              iconType="plainline"
+            />
+            <Line
+              type="monotone"
+              dataKey="days_from_june1"
+              name="Actual Kerala Onset (days from 1 Jun)"
+              stroke={p.teal}
+              strokeWidth={1.6}
+              dot={false}
+            />
+            <Line
+              type="monotone"
+              dataKey="imd_forecast_days_from_june1"
+              name="IMD Operational Forecast (2005–2026)"
+              stroke={p.amber}
+              strokeWidth={2}
+              dot={{ r: 2.5 }}
+              connectNulls={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}
+
 
 
