@@ -13,6 +13,12 @@ const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
 
 const GRIDDED_DIR = path.resolve(__dirname, 'data', 'gridded_imd');
+const PERMANENT_ASSETS_DIR = path.resolve(
+  __dirname,
+  'public',
+  'assets',
+  'aistudio',
+);
 const ALLOWED_EXTENSIONS = new Set([
   '.csv',
   '.tsv',
@@ -27,6 +33,21 @@ const ALLOWED_EXTENSIONS = new Set([
   '.xlsx',
   '.xls',
   '.parquet',
+  '.grd',
+  '.ctl',
+  '.grib',
+  '.grib2',
+  '.grb',
+  '.h5',
+  '.hdf',
+  '.hdf5',
+  '.pdf',
+  '.xml',
+  '.md',
+  '.7z',
+  '.tar',
+  '.bz2',
+  '.xz',
 ]);
 const MAX_CHUNK_BYTES = 10 * 1024 * 1024; // 10 MB per chunk (well under Cloud Run 32 MB request limit)
 const MAX_SUMMARY_BYTES = 20 * 1024 * 1024; // 20 MB for pre-aggregated JSON/CSV summaries
@@ -45,9 +66,13 @@ interface UploadSession {
 
 const uploadSessions = new Map<string, UploadSession>();
 
-/** Ensures the dedicated gridded data folder exists on startup. */
+/** Ensures the dedicated gridded data folder and portal subfolders exist on startup. */
 async function ensureGriddedDir(): Promise<void> {
   await fsp.mkdir(GRIDDED_DIR, { recursive: true });
+  await fsp.mkdir(path.resolve(GRIDDED_DIR, 'imd_tmax'), { recursive: true });
+  await fsp.mkdir(path.resolve(GRIDDED_DIR, 'gridded_parts'), {
+    recursive: true,
+  });
 }
 
 /**
@@ -72,7 +97,7 @@ function resolveSafeGriddedPath(rawRelativePath: string): {
   }
 
   const rawSegments = normalized.split('/').filter((s) => s.length > 0);
-  if (rawSegments.length === 0 || rawSegments.length > 6) {
+  if (rawSegments.length === 0 || rawSegments.length > 12) {
     return null;
   }
 
@@ -94,7 +119,7 @@ function resolveSafeGriddedPath(rawRelativePath: string): {
   }
 
   const ext = path.extname(leaf).toLowerCase();
-  if (!ALLOWED_EXTENSIONS.has(ext)) {
+  if (!ALLOWED_EXTENSIONS.has(ext) && !/^\.\d{3}$/.test(ext)) {
     return null;
   }
 
@@ -107,8 +132,14 @@ function resolveSafeGriddedPath(rawRelativePath: string): {
   return { safeName, resolvedPath };
 }
 
+function normalizeHost(raw: string): string {
+  const first = raw.split(',')[0]?.trim().toLowerCase() ?? '';
+  return first.replace(/:(80|443)$/, '');
+}
+
 /**
  * Verifies same-origin or explicit X-Requested-With header on state-changing routes.
+ * Handles Cloud Run / Nginx forwarded host headers cleanly while keeping CORS/CSRF protection.
  */
 function requireSameOriginMutation(
   req: Request,
@@ -117,16 +148,34 @@ function requireSameOriginMutation(
 ): void {
   const xrw = req.header('x-requested-with');
   const origin = req.header('origin');
-  const host = req.header('x-forwarded-host') || req.header('host');
+  const forwardedHost = req.header('x-forwarded-host') || '';
+  const directHost = req.header('host') || '';
 
-  if (origin && host) {
+  if (origin) {
     try {
-      const originHost = new URL(origin).host;
-      if (originHost === host) {
+      const originHost = normalizeHost(new URL(origin).host);
+      const candidates = [forwardedHost, directHost]
+        .filter(Boolean)
+        .map(normalizeHost);
+      if (candidates.includes(originHost)) {
         next();
         return;
       }
-      res.status(403).json({ error: 'Cross-origin mutation rejected.' });
+      // Browsers cannot attach custom X-Requested-With cross-origin without CORS preflight
+      // (and this server sets no Access-Control-Allow-Origin), so XMLHttpRequest from
+      // Cloud Run / localhost preview hosts is safe even if a proxy rewrites Host.
+      if (
+        xrw === 'XMLHttpRequest' &&
+        (originHost.endsWith('.run.app') ||
+          originHost.startsWith('localhost') ||
+          originHost.startsWith('127.0.0.1'))
+      ) {
+        next();
+        return;
+      }
+      res.status(403).json({
+        error: `Cross-origin mutation rejected (origin=${originHost}, host=${candidates.join('|')}).`,
+      });
       return;
     } catch {
       res.status(403).json({ error: 'Invalid Origin header.' });
@@ -298,7 +347,7 @@ async function listGriddedFilesRecursive(
     relativePath: string;
   }>
 > {
-  if (depth > 6) return [];
+  if (depth > 12) return [];
   const entries = await fsp.readdir(dirPath, { withFileTypes: true });
   const results: Array<{
     name: string;
@@ -341,31 +390,158 @@ async function listGriddedFilesRecursive(
   return results;
 }
 
+async function listInProgressUploads(): Promise<
+  Array<{
+    name: string;
+    receivedBytes: number;
+    totalBytes: number;
+    modifiedAt: string;
+  }>
+> {
+  const inProgress: Array<{
+    name: string;
+    receivedBytes: number;
+    totalBytes: number;
+    modifiedAt: string;
+  }> = [];
+  try {
+    const entries = await fsp.readdir(GRIDDED_DIR, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile() || !entry.name.endsWith('.upload-meta.json')) continue;
+      const fullMeta = path.resolve(GRIDDED_DIR, entry.name);
+      if (!fullMeta.startsWith(GRIDDED_DIR + path.sep)) continue;
+      try {
+        const raw = await fsp.readFile(fullMeta, 'utf8');
+        const parsed = JSON.parse(raw) as UploadSession;
+        const resolvedPart = path.resolve(
+          GRIDDED_DIR,
+          path.basename(parsed.partPath),
+        );
+        if (!resolvedPart.startsWith(GRIDDED_DIR + path.sep)) continue;
+        const st = await fsp.stat(resolvedPart);
+        inProgress.push({
+          name: parsed.safeFilename,
+          receivedBytes: st.size,
+          totalBytes: parsed.totalBytes,
+          modifiedAt: st.mtime.toISOString(),
+        });
+      } catch {
+        // skip stale metadata
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return inProgress.sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
+}
+
+async function listPermanentDatasets(
+  dirPath = PERMANENT_ASSETS_DIR,
+  relPrefix = '',
+  depth = 0,
+): Promise<
+  Array<{
+    name: string;
+    sizeBytes: number;
+    modifiedAt: string;
+    relativePath: string;
+  }>
+> {
+  if (depth > 4) return [];
+  const out: Array<{
+    name: string;
+    sizeBytes: number;
+    modifiedAt: string;
+    relativePath: string;
+  }> = [];
+  try {
+    const entries = await fsp.readdir(dirPath, {
+      withFileTypes: true,
+    });
+    for (const entry of entries) {
+      if (entry.name.startsWith('.')) continue;
+      const fullPath = path.resolve(dirPath, entry.name);
+      if (!fullPath.startsWith(PERMANENT_ASSETS_DIR + path.sep)) continue;
+      if (entry.isDirectory()) {
+        const nextRel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+        const nested = await listPermanentDatasets(fullPath, nextRel, depth + 1);
+        out.push(...nested);
+      } else if (entry.isFile()) {
+        const ext = path.extname(entry.name).toLowerCase();
+        if (
+          ext !== '.csv' &&
+          ext !== '.json' &&
+          ext !== '.gz' &&
+          ext !== '.zip' &&
+          ext !== '.parquet' &&
+          !/^\.\d{3}$/.test(ext)
+        ) {
+          continue;
+        }
+        const st = await fsp.stat(fullPath);
+        const name = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+        out.push({
+          name,
+          sizeBytes: st.size,
+          modifiedAt: st.mtime.toISOString(),
+          relativePath: `public/assets/aistudio/${name}`,
+        });
+      }
+    }
+  } catch {
+    // ignore if folder missing
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function getFolderSnapshot() {
+  await ensureGriddedDir();
+  const [files, inProgress, permanentFiles] = await Promise.all([
+    listGriddedFilesRecursive(GRIDDED_DIR),
+    listInProgressUploads(),
+    listPermanentDatasets(),
+  ]);
+  files.sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
+
+  let freeBytes: number | null = null;
+  try {
+    const fsStat = await fsp.statfs(GRIDDED_DIR);
+    freeBytes = Number(fsStat.bavail) * Number(fsStat.bsize);
+  } catch {
+    freeBytes = null;
+  }
+
+  return {
+    folderPath: 'data/gridded_imd',
+    freeBytes,
+    files,
+    inProgress,
+    permanentFiles,
+  };
+}
+
 async function startServer(): Promise<void> {
   await ensureGriddedDir();
   const app = express();
   app.set('trust proxy', 1);
 
-  // 1. List files in /data/gridded_imd (including uploaded subfolders)
+  // Prevent browser or proxy caching on all gridded storage API endpoints
+  app.use('/api/gridded', (_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader(
+      'Cache-Control',
+      'no-store, no-cache, must-revalidate, proxy-revalidate',
+    );
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.setHeader('Surrogate-Control', 'no-store');
+    next();
+  });
+
+  // 1. List files in /data/gridded_imd (including uploaded subfolders & in-progress partials)
   app.get('/api/gridded/files', async (_req: Request, res: Response) => {
     try {
-      await ensureGriddedDir();
-      const files = await listGriddedFilesRecursive(GRIDDED_DIR);
-      files.sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
-
-      let freeBytes: number | null = null;
-      try {
-        const fsStat = await fsp.statfs(GRIDDED_DIR);
-        freeBytes = Number(fsStat.bavail) * Number(fsStat.bsize);
-      } catch {
-        freeBytes = null;
-      }
-
-      res.json({
-        folderPath: 'data/gridded_imd',
-        freeBytes,
-        files,
-      });
+      const snapshot = await getFolderSnapshot();
+      res.json(snapshot);
     } catch (err) {
       res.status(500).json({
         error:
@@ -619,15 +795,42 @@ async function startServer(): Promise<void> {
         }
 
         await fsp.mkdir(path.dirname(session.finalPath), { recursive: true });
-        await fsp.rename(session.partPath, session.finalPath);
+        try {
+          await fsp.rename(session.partPath, session.finalPath);
+        } catch (renameErr: unknown) {
+          const code =
+            renameErr && typeof renameErr === 'object' && 'code' in renameErr
+              ? String((renameErr as { code?: unknown }).code)
+              : '';
+          if (code === 'EXDEV') {
+            await fsp.copyFile(session.partPath, session.finalPath);
+            await fsp.unlink(session.partPath);
+          } else {
+            throw renameErr;
+          }
+        }
+
+        const verified = await fsp.stat(session.finalPath);
+        if (verified.size !== session.totalBytes) {
+          res.status(500).json({
+            error: `Disk verification mismatch: expected ${session.totalBytes} bytes, found ${verified.size} bytes.`,
+          });
+          return;
+        }
+
         uploadSessions.delete(uploadId);
         await removeSessionMeta(session.safeFilename);
 
+        const snapshot = await getFolderSnapshot();
         res.json({
           ok: true,
           name: session.safeFilename,
-          sizeBytes: stat.size,
+          sizeBytes: verified.size,
           relativePath: `data/gridded_imd/${session.safeFilename}`,
+          files: snapshot.files,
+          inProgress: snapshot.inProgress,
+          permanentFiles: snapshot.permanentFiles,
+          freeBytes: snapshot.freeBytes,
         });
       } catch (err) {
         res.status(500).json({

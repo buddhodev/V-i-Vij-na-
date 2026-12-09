@@ -387,7 +387,7 @@ export function buildJyotisaMarkdownReport(
     '| Authoritative text composition dates | PARTIAL (VS 1940 in Kādambinī; others UNVERIFIED) | Epoch ranges flagged (c) UNVERIFIED; evaluated across start/midpoint/end |',
     '',
     '## Executive Summary (b — Computed Here)',
-    `- **Corpus Scope**: ${totalCatalogRules.toLocaleString()} catalogued rules across 11 uploaded texts. Non-astronomical signals (wind, clouds, lightning, halos, animals, plants, rituals) were excluded or logged as dropped prior to operationalisation.`,
+    `- **Corpus Scope**: ${totalCatalogRules.toLocaleString()} catalogued rules across 12 uploaded texts. Non-astronomical signals (wind, clouds, lightning, halos, animals, plants, rituals) were excluded or logged as dropped prior to operationalisation.`,
     `- **Primary Homogeneous Sample (1871–2016)**: 20 strictly pre-31-May pure astronomical rules on All-India JJAS (Calibration 1871–1960 n=90 -> Held-Out 1961–2016 n=56): **${supported} supported**, **${weak} weak**, **${notSupp} not supported** (all BH-FDR q = 1.0000 across m = ${rules[0]?.fdr_m_total ?? 320}).`,
     ...(extSummaryLines.length > 0
       ? [

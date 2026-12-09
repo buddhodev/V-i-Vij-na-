@@ -56,6 +56,7 @@ export type CorpusName =
   | 'Nāradīya Mayūracitra'
   | 'Narapati Jayacaryā'
   | 'Gārgī Saṃhitā'
+  | 'Gurusaṃhitā'
   | 'Meghamālā'
   | 'Meghamahodaya'
   | 'Kādambinī'
@@ -69,6 +70,7 @@ export const CORPORA: readonly CorpusName[] = [
   'Nāradīya Mayūracitra',
   'Narapati Jayacaryā',
   'Gārgī Saṃhitā',
+  'Gurusaṃhitā',
   'Meghamālā',
   'Meghamahodaya',
   'Kādambinī',
@@ -1210,6 +1212,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     nmRulesText,
     njRulesText,
     gsRulesText,
+    guruRulesText,
     djRulesText,
     notesText,
     predsText,
@@ -1274,6 +1277,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Narapati_Jayacarya_3f2a5334.csv',
     ),
     fetchCsvText('/assets/aistudio/Astronomical_Rain_Rules_Gargi_Samhita.csv'),
+    fetchCsvText('/assets/aistudio/Book1_ebb622d1.csv'),
     fetchCsvText('/assets/aistudio/dj_4c2532d5.csv'),
     fetchCsvText(
       '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Notes_8094c7d7.csv',
@@ -1466,7 +1470,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       };
     });
 
-  // 2–5. Classical astronomical corpora: Bṛhat Saṃhitā (200), Nāradīya Mayūracitra (205), Narapati Jayacaryā (56), Gārgī Saṃhitā (95)
+  // 2–6. Classical astronomical corpora: Bṛhat Saṃhitā (200), Nāradīya Mayūracitra (205), Narapati Jayacaryā (56), Gārgī Saṃhitā (95), Gurusaṃhitā (252)
   const bsRules = normalizeClassicalRuleRows(
     parseCsvRows<Record<string, string>>(bsRulesText),
     'BS',
@@ -1487,8 +1491,13 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     'GS',
     'Gārgī Saṃhitā',
   );
+  const guruRules = normalizeClassicalRuleRows(
+    parseCsvRows<Record<string, string>>(guruRulesText),
+    'GRU',
+    'Gurusaṃhitā',
+  );
 
-  // 6–11. Newly uploaded 6-text concatenated astronomical corpus (1,774 rules)
+  // 7–12. Newly uploaded 6-text concatenated astronomical corpus (1,774 rules)
   const djRules = parseDjConcatenatedCsv(djRulesText);
 
   const rules: TraditionalRule[] = [
@@ -1497,6 +1506,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     ...nmRules,
     ...njRules,
     ...gsRules,
+    ...guruRules,
     ...djRules,
   ];
 
@@ -1515,8 +1525,8 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     .map((n) =>
       n.item === 'Row counts'
         ? {
-            item: 'Row counts (11-text astronomical corpus)',
-            note: `Total: ${rules.length} rules across 11 texts (${pureAstroCount} pure astronomical; ${mixedCount} mixed astronomical + atmospheric/omen whose non-astronomical terms are logged & dropped during falsification testing). Breakdown: KP ${kpRules.length}, BS ${bsRules.length}, NM ${nmRules.length}, NJ ${njRules.length}, GS ${gsRules.length}, Meghamālā / Meghamahodaya / Kādambinī / Rājasthānī Proverbs / Śārdūlakarṇāvadāna / ICAR-CRIDA ITK: ${djRules.length}.`,
+            item: `Row counts (${CORPORA.length}-text astronomical corpus)`,
+            note: `Total: ${rules.length} rules across ${CORPORA.length} texts (${pureAstroCount} pure astronomical; ${mixedCount} mixed astronomical + atmospheric/omen whose non-astronomical terms are logged & dropped during falsification testing). Breakdown: KP ${kpRules.length}, BS ${bsRules.length}, NM ${nmRules.length}, NJ ${njRules.length}, GS ${gsRules.length}, Gurusaṃhitā ${guruRules.length}, Meghamālā / Meghamahodaya / Kādambinī / Rājasthānī Proverbs / Śārdūlakarṇāvadāna / ICAR-CRIDA ITK: ${djRules.length}.`,
           }
         : n,
     );
@@ -1528,6 +1538,10 @@ export async function loadAllDatasets(): Promise<AppDataset> {
   editorialNotes.splice(6, 0, {
     item: 'Gārgī Saṃhitā (Pariśiṣṭa)',
     note: '95 astronomical rain/crop rules extracted from the Pariśiṣṭa appendix to Nāradīya Mayūracitra (ed. S. K. Jugnu & A. Chauhan, Parimal Sanskrit Series 133, PDF pp. 163–181).',
+  });
+  editorialNotes.splice(7, 0, {
+    item: 'Gurusaṃhitā',
+    note: '252 astronomical rain, crop, and grain-price prediction rules across 18 chapters (Kārtikamāsaphalam through Saṅkrāntiphalam and Anyasaṅkramaphalam), extracted from Gurusaṃhitā, ed. Lallanji Gopal, Monographs of the Dept. of Ancient Indian History, Culture & Archaeology No. 10, Banaras Hindu University, Varanasi (PDF pp. 69–113).',
   });
   editorialNotes.push({
     item: '6-Text Expansion (dj.csv)',

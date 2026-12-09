@@ -452,7 +452,7 @@ export function TraditionalKnowledgePage({
         <KpiCard
           label={t(lang, 'rules')}
           value={rules.length.toLocaleString()}
-          footnote={`11 texts · ${pureAstroCount.toLocaleString()} pure astro`}
+          footnote={`${CORPORA.length} texts · ${pureAstroCount.toLocaleString()} pure astro`}
         />
         <KpiCard
           label={t(lang, 'available')}

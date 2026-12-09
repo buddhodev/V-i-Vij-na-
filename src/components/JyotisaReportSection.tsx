@@ -522,7 +522,7 @@ export function JyotisaReportSection({
             </div>
             <p className="text-xs text-[var(--ink-muted)] mt-0.5 leading-relaxed">
               Strict astronomical-only scope across <strong>{totalCatalogRules.toLocaleString()}</strong> catalogued
-              rules (11 texts) tested against uploaded IITM empirical series (8 extended regional series{' '}
+              rules (12 texts) tested against uploaded IITM empirical series (8 extended regional series{' '}
               <span className="font-mono">1813–2006</span> up to 194 yrs + Homogeneous{' '}
               <span className="font-mono">1871–2016</span>). Active split: Cal{' '}
               <span className="font-mono">{activeTargetInfo.calLabel}</span> → Locked Held-Out{' '}
