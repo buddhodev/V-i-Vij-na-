@@ -14,11 +14,16 @@ import {
   RiskIndicator,
   SectionHeading,
 } from '../components/UiPrimitives';
+import { EnsoIodBaselineSection } from '../components/EnsoIodBaselineSection';
 import { ResidualAnalysisSection } from '../components/ResidualAnalysisSection';
 import { ValidationSuiteSection } from '../components/ValidationSuiteSection';
 import type {
   AstroFeatureRecord,
   BlockBootstrapRuleRow,
+  ClimateDriverAnnualRow,
+  ClimateDriverCorrRow,
+  ClimatePartialCorrTkRow,
+  ClimatePhysicalAblationRow,
   Holdout8020Row,
   HoldoutPrediction,
   ImdLrfAnnualRow,
@@ -58,6 +63,10 @@ export function AiModelLabPage({
   imdLrfBenchmark,
   imdOnsetVerification,
   imdResidualCorrection,
+  climateDriversAnnual,
+  climateDriverCorrs,
+  climatePhysicalAblation,
+  climatePartialCorrTk,
   region,
   lang,
 }: {
@@ -73,12 +82,16 @@ export function AiModelLabPage({
   imdLrfBenchmark: ImdLrfBenchmarkRow[];
   imdOnsetVerification: ImdOnsetVerificationRow[];
   imdResidualCorrection: ImdResidualCorrectionRow[];
+  climateDriversAnnual: ClimateDriverAnnualRow[];
+  climateDriverCorrs: ClimateDriverCorrRow[];
+  climatePhysicalAblation: ClimatePhysicalAblationRow[];
+  climatePartialCorrTk: ClimatePartialCorrTkRow[];
   region: RegionName;
   lang: Language;
 }) {
   const [activeTab, setActiveTab] = useState<
-    'residual' | 'validation' | 'holdout'
-  >('residual');
+    'climate' | 'residual' | 'validation' | 'holdout'
+  >('climate');
   const [selectedModels, setSelectedModels] = useState<ModelName[]>([
     'Climatology',
     'Ridge ML',
@@ -260,8 +273,23 @@ export function AiModelLabPage({
         ]}
       />
 
-      {/* View Switcher: Residual Analysis vs 5-Method Validation Suite vs Fixed Holdout Benchmark */}
+      {/* View Switcher: ENSO/IOD Physical Baseline vs Residual Analysis vs 5-Method Validation Suite vs Fixed Holdout Benchmark */}
       <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab('climate')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'climate'
+              ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)]'
+              : 'bg-[var(--bg-surface)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          {lang === 'hi'
+            ? 'ENSO (Niño 3.4) व IOD भौतिक आधार रेखा (1870–2026)'
+            : lang === 'sa'
+              ? 'ENSO (Niño 3.4) · IOD भौतिक-आधाररेखा (1870–2026)'
+              : 'ENSO & IOD Physical Baseline (1870–2026)'}
+        </button>
         <button
           type="button"
           onClick={() => setActiveTab('residual')}
@@ -301,7 +329,15 @@ export function AiModelLabPage({
         </button>
       </div>
 
-      {activeTab === 'residual' ? (
+      {activeTab === 'climate' ? (
+        <EnsoIodBaselineSection
+          driversAnnual={climateDriversAnnual}
+          correlations={climateDriverCorrs}
+          ablation={climatePhysicalAblation}
+          partialCorrTk={climatePartialCorrTk}
+          lang={lang}
+        />
+      ) : activeTab === 'residual' ? (
         <ResidualAnalysisSection
           imdLrfAnnual={imdLrfAnnual}
           imdLrfBenchmark={imdLrfBenchmark}

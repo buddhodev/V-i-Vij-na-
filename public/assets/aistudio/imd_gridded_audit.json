@@ -1,0 +1,57 @@
+{
+  "source_filename": "all_india_historical_rainfall_1901_2024.csv",
+  "source_size_bytes": 23848506563,
+  "processed_at": "2026-12-08T17:23:00.078Z",
+  "headers": [
+    "time",
+    "lat",
+    "lon",
+    "rain"
+  ],
+  "detected_columns": {
+    "dateIdx": 0,
+    "yearIdx": -1,
+    "monthIdx": -1,
+    "dayIdx": -1,
+    "latIdx": 1,
+    "lonIdx": 2,
+    "rainIdx": 3
+  },
+  "total_rows_scanned": 788742765,
+  "valid_rainfall_rows": 224824445,
+  "unique_days": 45291,
+  "years_detected": 124,
+  "year_min": 1901,
+  "year_max": 2024,
+  "unique_grid_cells": 4964,
+  "lat_bounds": [
+    8.25,
+    37.25
+  ],
+  "lon_bounds": [
+    68,
+    97.25
+  ],
+  "sample_lines": [
+    "time,lat,lon,rain",
+    "1901-01-01,6.5,66.5,-999.0",
+    "1901-01-01,6.5,66.75,-999.0",
+    "1901-01-01,6.5,67.0,-999.0",
+    "1901-01-01,6.5,67.25,-999.0",
+    "1901-01-01,6.5,67.5,-999.0"
+  ],
+  "all_india_jjas_mean_mm": 858.05,
+  "all_india_ann_mean_mm": 1141.98,
+  "jjas_days_analyzed": 15128,
+  "corr_with_iitm_whole_india_1901_2024": null,
+  "peak_all_india_day": {
+    "date": "1959-07-05",
+    "mm": 19.1277,
+    "maxCell": 319.37,
+    "heavyPct": 7.4537
+  },
+  "supported_astro_tests": 0,
+  "total_astro_tests": 16,
+  "central_india_heavy_post1950_sen": 0.0186,
+  "central_india_heavy_post1950_p": 0.0051
+}

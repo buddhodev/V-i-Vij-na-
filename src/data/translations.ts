@@ -81,7 +81,7 @@ export const TEXT: Record<Language, Record<string, string>> = {
     knowledge: 'Traditional Knowledge',
     insights: 'Insights & Reports',
     method: 'Methodology',
-    gridded: 'Gridded Data Folder',
+    gridded: 'Data Upload Folder',
     disclaimer:
       'Research prototype · Historical observations through 2016 (primary) & 1901–2024 Whole-India archive stored for examination · Not a live forecast or an official warning',
     hero_eyebrow: 'MISRI · MI FOR A SUSTAINABLE RURAL INDIA',

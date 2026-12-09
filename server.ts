@@ -13,7 +13,21 @@ const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
 
 const GRIDDED_DIR = path.resolve(__dirname, 'data', 'gridded_imd');
-const ALLOWED_EXTENSIONS = new Set(['.csv', '.tsv', '.txt', '.json', '.gz']);
+const ALLOWED_EXTENSIONS = new Set([
+  '.csv',
+  '.tsv',
+  '.txt',
+  '.json',
+  '.gz',
+  '.nc',
+  '.nc4',
+  '.zip',
+  '.dat',
+  '.asc',
+  '.xlsx',
+  '.xls',
+  '.parquet',
+]);
 const MAX_CHUNK_BYTES = 10 * 1024 * 1024; // 10 MB per chunk (well under Cloud Run 32 MB request limit)
 const MAX_SUMMARY_BYTES = 20 * 1024 * 1024; // 20 MB for pre-aggregated JSON/CSV summaries
 const MAX_ACTIVE_SESSIONS = 16;
@@ -37,41 +51,55 @@ async function ensureGriddedDir(): Promise<void> {
 }
 
 /**
- * Sanitizes a user-provided filename and verifies strict confinement inside GRIDDED_DIR.
- * Rejects path separators, traversal sequences, hidden files, and disallowed extensions.
+ * Sanitizes a user-provided filename or relative folder path (e.g. "folder/sub/data.csv")
+ * and verifies strict confinement inside GRIDDED_DIR.
+ * Rejects absolute paths, traversal sequences, hidden dotfiles/folders, excessive depth,
+ * and disallowed extensions.
  */
-function resolveSafeGriddedPath(rawFilename: string): {
+function resolveSafeGriddedPath(rawRelativePath: string): {
   safeName: string;
   resolvedPath: string;
 } | null {
-  const trimmed = rawFilename.trim();
+  const normalized = rawRelativePath.trim().replace(/\\/g, '/');
   if (
-    !trimmed ||
-    trimmed.length > 180 ||
-    trimmed.includes('/') ||
-    trimmed.includes('\\') ||
-    trimmed.includes('..')
+    !normalized ||
+    normalized.length > 260 ||
+    normalized.startsWith('/') ||
+    normalized.includes('\0') ||
+    normalized.includes('..')
   ) {
     return null;
   }
 
-  const base = path.basename(trimmed);
-  const safeName = base.replace(/[^a-zA-Z0-9._-]/g, '_');
-  if (
-    !safeName ||
-    safeName.startsWith('.') ||
-    safeName.includes('..') ||
-    safeName === 'README.md'
-  ) {
+  const rawSegments = normalized.split('/').filter((s) => s.length > 0);
+  if (rawSegments.length === 0 || rawSegments.length > 6) {
     return null;
   }
 
-  const ext = path.extname(safeName).toLowerCase();
+  const safeSegments: string[] = [];
+  for (const seg of rawSegments) {
+    if (seg === '.' || seg === '..' || seg.startsWith('.') || seg.length > 140) {
+      return null;
+    }
+    const clean = seg.replace(/[^a-zA-Z0-9._-]/g, '_');
+    if (!clean || clean.startsWith('.') || clean.includes('..')) {
+      return null;
+    }
+    safeSegments.push(clean);
+  }
+
+  const leaf = safeSegments[safeSegments.length - 1];
+  if (leaf === 'README.md') {
+    return null;
+  }
+
+  const ext = path.extname(leaf).toLowerCase();
   if (!ALLOWED_EXTENSIONS.has(ext)) {
     return null;
   }
 
-  const resolvedPath = path.resolve(GRIDDED_DIR, safeName);
+  const safeName = safeSegments.join('/');
+  const resolvedPath = path.resolve(GRIDDED_DIR, ...safeSegments);
   if (!resolvedPath.startsWith(GRIDDED_DIR + path.sep)) {
     return null;
   }
@@ -163,8 +191,18 @@ async function peekFileHead(
   };
 }
 
+function flatKeyFor(safeName: string): string {
+  const hash = crypto
+    .createHash('sha1')
+    .update(safeName)
+    .digest('hex')
+    .slice(0, 12);
+  const leaf = path.basename(safeName).replace(/[^a-zA-Z0-9._-]/g, '_');
+  return `${leaf}.${hash}`;
+}
+
 function metaPathFor(safeFilename: string): string {
-  return path.resolve(GRIDDED_DIR, `${safeFilename}.upload-meta.json`);
+  return path.resolve(GRIDDED_DIR, `${flatKeyFor(safeFilename)}.upload-meta.json`);
 }
 
 async function saveSessionMeta(session: UploadSession): Promise<void> {
@@ -196,9 +234,11 @@ async function recoverSessionFromDisk(
     }
     const resolvedPart = path.resolve(GRIDDED_DIR, path.basename(parsed.partPath));
     if (!resolvedPart.startsWith(GRIDDED_DIR + path.sep)) return null;
+    const targetResolved = resolveSafeGriddedPath(safeFilename);
+    if (!targetResolved) return null;
     const st = await fsp.stat(resolvedPart);
     parsed.partPath = resolvedPart;
-    parsed.finalPath = path.resolve(GRIDDED_DIR, safeFilename);
+    parsed.finalPath = targetResolved.resolvedPath;
     parsed.receivedBytes = st.size;
     parsed.updatedAt = Date.now();
     uploadSessions.set(parsed.uploadId, parsed);
@@ -208,38 +248,109 @@ async function recoverSessionFromDisk(
   }
 }
 
+async function recoverSessionByIdFromDisk(
+  uploadId: string,
+): Promise<UploadSession | null> {
+  if (!uploadId) return null;
+  try {
+    const entries = await fsp.readdir(GRIDDED_DIR, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile() || !entry.name.endsWith('.upload-meta.json')) continue;
+      const fullMeta = path.resolve(GRIDDED_DIR, entry.name);
+      if (!fullMeta.startsWith(GRIDDED_DIR + path.sep)) continue;
+      try {
+        const raw = await fsp.readFile(fullMeta, 'utf8');
+        const parsed = JSON.parse(raw) as UploadSession;
+        if (parsed.uploadId !== uploadId) continue;
+        const resolvedPart = path.resolve(
+          GRIDDED_DIR,
+          path.basename(parsed.partPath),
+        );
+        if (!resolvedPart.startsWith(GRIDDED_DIR + path.sep)) return null;
+        const targetResolved = resolveSafeGriddedPath(parsed.safeFilename);
+        if (!targetResolved) return null;
+        const st = await fsp.stat(resolvedPart);
+        parsed.partPath = resolvedPart;
+        parsed.finalPath = targetResolved.resolvedPath;
+        parsed.receivedBytes = st.size;
+        parsed.updatedAt = Date.now();
+        uploadSessions.set(parsed.uploadId, parsed);
+        return parsed;
+      } catch {
+        // skip corrupted or stale meta
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+async function listGriddedFilesRecursive(
+  dirPath: string,
+  relPrefix = '',
+  depth = 0,
+): Promise<
+  Array<{
+    name: string;
+    sizeBytes: number;
+    modifiedAt: string;
+    relativePath: string;
+  }>
+> {
+  if (depth > 6) return [];
+  const entries = await fsp.readdir(dirPath, { withFileTypes: true });
+  const results: Array<{
+    name: string;
+    sizeBytes: number;
+    modifiedAt: string;
+    relativePath: string;
+  }> = [];
+
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const fullPath = path.resolve(dirPath, entry.name);
+    if (!fullPath.startsWith(GRIDDED_DIR + path.sep)) continue;
+
+    if (entry.isDirectory()) {
+      const nextRel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+      const nested = await listGriddedFilesRecursive(
+        fullPath,
+        nextRel,
+        depth + 1,
+      );
+      results.push(...nested);
+    } else if (entry.isFile()) {
+      if (
+        entry.name === 'README.md' ||
+        entry.name.endsWith('.part') ||
+        entry.name.endsWith('.upload-meta.json')
+      ) {
+        continue;
+      }
+      const stat = await fsp.stat(fullPath);
+      const name = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+      results.push({
+        name,
+        sizeBytes: stat.size,
+        modifiedAt: stat.mtime.toISOString(),
+        relativePath: `data/gridded_imd/${name}`,
+      });
+    }
+  }
+  return results;
+}
+
 async function startServer(): Promise<void> {
   await ensureGriddedDir();
   const app = express();
   app.set('trust proxy', 1);
 
-  // 1. List files in /data/gridded_imd
+  // 1. List files in /data/gridded_imd (including uploaded subfolders)
   app.get('/api/gridded/files', async (_req: Request, res: Response) => {
     try {
       await ensureGriddedDir();
-      const entries = await fsp.readdir(GRIDDED_DIR, { withFileTypes: true });
-      const files = [];
-
-      for (const entry of entries) {
-        if (!entry.isFile()) continue;
-        if (
-          entry.name === 'README.md' ||
-          entry.name.endsWith('.part') ||
-          entry.name.endsWith('.upload-meta.json')
-        ) {
-          continue;
-        }
-        const fullPath = path.resolve(GRIDDED_DIR, entry.name);
-        if (!fullPath.startsWith(GRIDDED_DIR + path.sep)) continue;
-        const stat = await fsp.stat(fullPath);
-        files.push({
-          name: entry.name,
-          sizeBytes: stat.size,
-          modifiedAt: stat.mtime.toISOString(),
-          relativePath: `data/gridded_imd/${entry.name}`,
-        });
-      }
-
+      const files = await listGriddedFilesRecursive(GRIDDED_DIR);
       files.sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
 
       let freeBytes: number | null = null;
@@ -372,7 +483,7 @@ async function startServer(): Promise<void> {
         const uploadId = crypto.randomUUID();
         const partPath = path.resolve(
           GRIDDED_DIR,
-          `${resolved.safeName}.${uploadId}.part`,
+          `${flatKeyFor(resolved.safeName)}.${uploadId}.part`,
         );
         if (!partPath.startsWith(GRIDDED_DIR + path.sep)) {
           res.status(400).json({ error: 'Invalid upload target path.' });
@@ -423,7 +534,9 @@ async function startServer(): Promise<void> {
       try {
         const uploadId = String(req.header('x-upload-id') || '');
         const offset = Number(req.header('x-chunk-offset') ?? -1);
-        const session = uploadSessions.get(uploadId);
+        const session =
+          uploadSessions.get(uploadId) ??
+          (await recoverSessionByIdFromDisk(uploadId));
 
         if (!session) {
           res.status(404).json({ error: 'Upload session not found.' });
@@ -489,7 +602,9 @@ async function startServer(): Promise<void> {
       try {
         const uploadId =
           typeof req.body?.uploadId === 'string' ? req.body.uploadId : '';
-        const session = uploadSessions.get(uploadId);
+        const session =
+          uploadSessions.get(uploadId) ??
+          (await recoverSessionByIdFromDisk(uploadId));
         if (!session) {
           res.status(404).json({ error: 'Upload session not found.' });
           return;
@@ -503,6 +618,7 @@ async function startServer(): Promise<void> {
           return;
         }
 
+        await fsp.mkdir(path.dirname(session.finalPath), { recursive: true });
         await fsp.rename(session.partPath, session.finalPath);
         uploadSessions.delete(uploadId);
         await removeSessionMeta(session.safeFilename);
@@ -582,7 +698,29 @@ async function startServer(): Promise<void> {
     },
   );
 
-  // 8. Delete a file inside /data/gridded_imd
+  // 8. Delete a file inside /data/gridded_imd (supports nested folder paths via ?path=...)
+  app.delete(
+    '/api/gridded/file',
+    requireSameOriginMutation,
+    async (req: Request, res: Response) => {
+      try {
+        const rawName = typeof req.query.path === 'string' ? req.query.path : '';
+        const resolved = resolveSafeGriddedPath(rawName);
+        if (!resolved) {
+          res.status(400).json({ error: 'Invalid filename.' });
+          return;
+        }
+        await fsp.unlink(resolved.resolvedPath);
+        res.json({ ok: true, deleted: resolved.safeName });
+      } catch (err) {
+        res.status(404).json({
+          error: err instanceof Error ? err.message : 'File not found.',
+        });
+      }
+    },
+  );
+
+  // Backwards-compatible flat delete route
   app.delete(
     '/api/gridded/files/:name',
     requireSameOriginMutation,

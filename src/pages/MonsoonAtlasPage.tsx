@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { RegionalAnomalyBars, YearComparisonChart } from '../components/Charts';
+import { ImdGriddedSection } from '../components/ImdGriddedSection';
 import { IndiaReferenceMap } from '../components/IndiaReferenceMap';
 import {
   Footnote,
@@ -8,7 +9,15 @@ import {
   RiskIndicator,
   SectionHeading,
 } from '../components/UiPrimitives';
-import type { RainfallRecord } from '../data/loaders';
+import type {
+  ImdGriddedAstroTestRow,
+  ImdGriddedAudit,
+  ImdGriddedCellRow,
+  ImdGriddedRegionalAnnualRow,
+  ImdGriddedSolarNaksRow,
+  ImdGriddedTrendRow,
+  RainfallRecord,
+} from '../data/loaders';
 import {
   NON_ALL_INDIA_REGIONS,
   regionName,
@@ -21,11 +30,23 @@ type AnchorRegion = Exclude<RegionName, 'All India'>;
 
 export function MonsoonAtlasPage({
   rainfall,
+  imdGriddedAudit,
+  imdGriddedRegionalAnnual,
+  imdGriddedCells,
+  imdGriddedTrends,
+  imdGriddedSolarNaksatras,
+  imdGriddedAstroTests,
   year,
   region,
   lang,
 }: {
   rainfall: RainfallRecord[];
+  imdGriddedAudit?: ImdGriddedAudit;
+  imdGriddedRegionalAnnual?: ImdGriddedRegionalAnnualRow[];
+  imdGriddedCells?: ImdGriddedCellRow[];
+  imdGriddedTrends?: ImdGriddedTrendRow[];
+  imdGriddedSolarNaksatras?: ImdGriddedSolarNaksRow[];
+  imdGriddedAstroTests?: ImdGriddedAstroTestRow[];
   year: number;
   region: RegionName;
   lang: Language;
@@ -202,6 +223,22 @@ export function MonsoonAtlasPage({
           />
         </section>
       </div>
+
+      {/* High-Resolution 0.25° IMD Gridded Rainfall Map (4,964 Grid Cells, 1901–2024) */}
+      {imdGriddedAudit && imdGriddedCells && imdGriddedCells.length > 0 && (
+        <div className="mt-8 pt-7 border-t border-[var(--border-subtle)]">
+          <ImdGriddedSection
+            audit={imdGriddedAudit}
+            regionalAnnual={imdGriddedRegionalAnnual ?? []}
+            cells={imdGriddedCells}
+            trends={imdGriddedTrends ?? []}
+            solarNaksatras={imdGriddedSolarNaksatras ?? []}
+            astroTests={imdGriddedAstroTests ?? []}
+            mode="atlas"
+            lang={lang}
+          />
+        </div>
+      )}
 
       <Footnote lang={lang} extra={t(lang, 'outline_notice')} />
     </div>

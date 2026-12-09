@@ -1,0 +1,41 @@
+target,span,driver,timing,n_years,pearson_r,spearman_rho,r_squared_pct,p_value,significant_005
+IITM All-India JJAS,1871–2016,Niño 3.4 (JJAS),Concurrent (JJAS),146,-0.5786,-0.5675,33.48,0,Yes
+IITM All-India JJAS,1871–2016,Niño 3.4 (May),Pre-Monsoon (Causal),146,-0.2754,-0.2598,7.58,0.000725,Yes
+IITM All-India JJAS,1871–2016,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),146,-0.2646,-0.2667,7,0.001191,Yes
+IITM All-India JJAS,1871–2016,IOD DMI (JJAS),Concurrent (JJAS),146,-0.181,-0.1793,3.28,0.028653,Yes
+IITM All-India JJAS,1871–2016,IOD DMI (May),Pre-Monsoon (Causal),146,-0.0443,-0.0578,0.2,0.595862,No
+IMD 0.25° Gridded All India,1901–2024,Niño 3.4 (JJAS),Concurrent (JJAS),124,-0.5507,-0.5394,30.32,0,Yes
+IMD 0.25° Gridded All India,1901–2024,Niño 3.4 (May),Pre-Monsoon (Causal),124,-0.2162,-0.1945,4.68,0.015663,Yes
+IMD 0.25° Gridded All India,1901–2024,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),124,-0.2772,-0.2976,7.68,0.001742,Yes
+IMD 0.25° Gridded All India,1901–2024,IOD DMI (JJAS),Concurrent (JJAS),124,-0.1274,-0.1196,1.62,0.158761,No
+IMD 0.25° Gridded All India,1901–2024,IOD DMI (May),Pre-Monsoon (Causal),124,0.0032,0.0202,0,0.972141,No
+IMD 0.25° Gridded Northwest India,1901–2024,Niño 3.4 (JJAS),Concurrent (JJAS),124,-0.4546,-0.4358,20.66,0,Yes
+IMD 0.25° Gridded Northwest India,1901–2024,Niño 3.4 (May),Pre-Monsoon (Causal),124,-0.2449,-0.2241,6,0.005958,Yes
+IMD 0.25° Gridded Northwest India,1901–2024,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),124,-0.1806,-0.194,3.26,0.044518,Yes
+IMD 0.25° Gridded Northwest India,1901–2024,IOD DMI (JJAS),Concurrent (JJAS),124,-0.1093,-0.1087,1.19,0.227399,No
+IMD 0.25° Gridded Northwest India,1901–2024,IOD DMI (May),Pre-Monsoon (Causal),124,-0.1262,-0.1453,1.59,0.162853,No
+IMD 0.25° Gridded Central India,1901–2024,Niño 3.4 (JJAS),Concurrent (JJAS),124,-0.3934,-0.3759,15.48,0.000005,Yes
+IMD 0.25° Gridded Central India,1901–2024,Niño 3.4 (May),Pre-Monsoon (Causal),124,-0.1247,-0.1193,1.56,0.167851,No
+IMD 0.25° Gridded Central India,1901–2024,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),124,-0.2431,-0.2699,5.91,0.006369,Yes
+IMD 0.25° Gridded Central India,1901–2024,IOD DMI (JJAS),Concurrent (JJAS),124,-0.0422,-0.0628,0.18,0.642293,No
+IMD 0.25° Gridded Central India,1901–2024,IOD DMI (May),Pre-Monsoon (Causal),124,0.049,0.0332,0.24,0.589947,No
+IMD 0.25° Gridded East & Northeast India,1901–2024,Niño 3.4 (JJAS),Concurrent (JJAS),124,-0.1669,-0.2169,2.79,0.063808,No
+IMD 0.25° Gridded East & Northeast India,1901–2024,Niño 3.4 (May),Pre-Monsoon (Causal),124,-0.039,-0.0517,0.15,0.667637,No
+IMD 0.25° Gridded East & Northeast India,1901–2024,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),124,-0.0872,-0.0906,0.76,0.336178,No
+IMD 0.25° Gridded East & Northeast India,1901–2024,IOD DMI (JJAS),Concurrent (JJAS),124,-0.1546,-0.1202,2.39,0.086543,No
+IMD 0.25° Gridded East & Northeast India,1901–2024,IOD DMI (May),Pre-Monsoon (Causal),124,0.023,0.0409,0.05,0.800182,No
+IMD 0.25° Gridded South Peninsula,1901–2024,Niño 3.4 (JJAS),Concurrent (JJAS),124,-0.4021,-0.4054,16.17,0.000003,Yes
+IMD 0.25° Gridded South Peninsula,1901–2024,Niño 3.4 (May),Pre-Monsoon (Causal),124,-0.1133,-0.1019,1.28,0.210738,No
+IMD 0.25° Gridded South Peninsula,1901–2024,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),124,-0.212,-0.192,4.5,0.01787,Yes
+IMD 0.25° Gridded South Peninsula,1901–2024,IOD DMI (JJAS),Concurrent (JJAS),124,-0.0108,-0.0702,0.01,0.905337,No
+IMD 0.25° Gridded South Peninsula,1901–2024,IOD DMI (May),Pre-Monsoon (Causal),124,0.0699,0.0282,0.49,0.441076,No
+IMD Operational Forecast Residual,1988–2026,Niño 3.4 (JJAS),Concurrent (JJAS),39,-0.1323,-0.2237,1.75,0.424431,No
+IMD Operational Forecast Residual,1988–2026,Niño 3.4 (May),Pre-Monsoon (Causal),39,-0.0052,-0.0338,0,0.975012,No
+IMD Operational Forecast Residual,1988–2026,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),39,-0.2425,-0.2936,5.88,0.137679,No
+IMD Operational Forecast Residual,1988–2026,IOD DMI (JJAS),Concurrent (JJAS),38,0.2329,0.08,5.42,0.160436,No
+IMD Operational Forecast Residual,1988–2026,IOD DMI (May),Pre-Monsoon (Causal),39,0.2009,0.0878,4.04,0.221737,No
+IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (JJAS),Concurrent (JJAS),157,0.2361,0.2579,5.58,0.002821,Yes
+IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (May),Pre-Monsoon (Causal),157,0.234,0.2599,5.47,0.003093,Yes
+IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),156,-0.1624,-0.1831,2.64,0.042744,Yes
+IMD Kerala Monsoon Onset,1870–2026,IOD DMI (JJAS),Concurrent (JJAS),156,0.0597,0.0543,0.36,0.459899,No
+IMD Kerala Monsoon Onset,1870–2026,IOD DMI (May),Pre-Monsoon (Causal),157,0.0971,0.0571,0.94,0.226524,No

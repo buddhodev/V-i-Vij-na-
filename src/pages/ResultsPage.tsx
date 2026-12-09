@@ -4,6 +4,8 @@ import {
   AssociationEffectChart,
   LaggedCorrelationChart,
 } from '../components/Charts';
+import { EnsoIodBaselineSection } from '../components/EnsoIodBaselineSection';
+import { ImdGriddedSection } from '../components/ImdGriddedSection';
 import { JyotisaReportSection } from '../components/JyotisaReportSection';
 import {
   Footnote,
@@ -17,6 +19,16 @@ import {
   type CustomTkAnalysisOutput,
 } from '../data/liveTkAnalyzer';
 import type {
+  ClimateDriverAnnualRow,
+  ClimateDriverCorrRow,
+  ClimatePartialCorrTkRow,
+  ClimatePhysicalAblationRow,
+  ImdGriddedAstroTestRow,
+  ImdGriddedAudit,
+  ImdGriddedCellRow,
+  ImdGriddedRegionalAnnualRow,
+  ImdGriddedSolarNaksRow,
+  ImdGriddedTrendRow,
   ImdKeralaOnsetRow,
   ImdLrfAnnualRow,
   ImdLrfBenchmarkRow,
@@ -81,6 +93,16 @@ export function ResultsPage({
   imdLrfBenchmark = [],
   imdOnsetVerification = [],
   imdResidualCorrection = [],
+  imdGriddedAudit,
+  imdGriddedRegionalAnnual = [],
+  imdGriddedCells = [],
+  imdGriddedTrends = [],
+  imdGriddedSolarNaksatras = [],
+  imdGriddedAstroTests = [],
+  climateDriversAnnual = [],
+  climateDriverCorrs = [],
+  climatePhysicalAblation = [],
+  climatePartialCorrTk = [],
   totalCatalogRules,
   region,
   lang,
@@ -113,11 +135,23 @@ export function ResultsPage({
   imdLrfBenchmark?: ImdLrfBenchmarkRow[];
   imdOnsetVerification?: ImdOnsetVerificationRow[];
   imdResidualCorrection?: ImdResidualCorrectionRow[];
+  imdGriddedAudit?: ImdGriddedAudit;
+  imdGriddedRegionalAnnual?: ImdGriddedRegionalAnnualRow[];
+  imdGriddedCells?: ImdGriddedCellRow[];
+  imdGriddedTrends?: ImdGriddedTrendRow[];
+  imdGriddedSolarNaksatras?: ImdGriddedSolarNaksRow[];
+  imdGriddedAstroTests?: ImdGriddedAstroTestRow[];
+  climateDriversAnnual?: ClimateDriverAnnualRow[];
+  climateDriverCorrs?: ClimateDriverCorrRow[];
+  climatePhysicalAblation?: ClimatePhysicalAblationRow[];
+  climatePartialCorrTk?: ClimatePartialCorrTkRow[];
   totalCatalogRules: number;
   region: RegionName;
   lang: Language;
 }) {
-  const [activeTab, setActiveTab] = useState<'jyotisa' | 'parts_ab'>('jyotisa');
+  const [activeTab, setActiveTab] = useState<
+    'jyotisa' | 'climate' | 'gridded' | 'parts_ab'
+  >('jyotisa');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [customTk, setCustomTk] = useState<CustomTkAnalysisOutput | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -406,6 +440,32 @@ export function ResultsPage({
         >
           Jyotiṣa Falsification Report (Steps 1–6 · Formulas A–H)
         </button>
+        {climateDriversAnnual.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('climate')}
+            className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+              activeTab === 'climate'
+                ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+                : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            ENSO (Niño 3.4) &amp; IOD Physical Control (1870–2026)
+          </button>
+        )}
+        {imdGriddedAudit && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('gridded')}
+            className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+              activeTab === 'gridded'
+                ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+                : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            IMD 0.25° Gridded (23.85 GB · 1901–2024 · 4,964 Cells)
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setActiveTab('parts_ab')}
@@ -419,7 +479,26 @@ export function ResultsPage({
         </button>
       </div>
 
-      {activeTab === 'jyotisa' ? (
+      {activeTab === 'climate' && climateDriversAnnual.length > 0 ? (
+        <EnsoIodBaselineSection
+          driversAnnual={climateDriversAnnual}
+          correlations={climateDriverCorrs}
+          ablation={climatePhysicalAblation}
+          partialCorrTk={climatePartialCorrTk}
+          lang={lang}
+        />
+      ) : activeTab === 'gridded' && imdGriddedAudit ? (
+        <ImdGriddedSection
+          audit={imdGriddedAudit}
+          regionalAnnual={imdGriddedRegionalAnnual}
+          cells={imdGriddedCells}
+          trends={imdGriddedTrends}
+          solarNaksatras={imdGriddedSolarNaksatras}
+          astroTests={imdGriddedAstroTests}
+          mode="full"
+          lang={lang}
+        />
+      ) : activeTab === 'jyotisa' ? (
         <JyotisaReportSection
           ruleReport={jyotisaRuleReport}
           sensitivity={jyotisaSensitivity}

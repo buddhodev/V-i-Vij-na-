@@ -10,7 +10,7 @@ import {
 } from './data/translations';
 import { AiModelLabPage } from './pages/AiModelLabPage';
 import { DashboardPage } from './pages/DashboardPage';
-import { GriddedDataFolderPage } from './pages/GriddedDataFolderPage';
+import { DataUploadFolderPage } from './pages/DataUploadFolderPage';
 import { HistoricalAnalysisPage } from './pages/HistoricalAnalysisPage';
 import { InsightsReportsPage } from './pages/InsightsReportsPage';
 import { MethodologyPage } from './pages/MethodologyPage';
@@ -143,6 +143,12 @@ export default function App() {
               {activePage === 'atlas' && (
                 <MonsoonAtlasPage
                   rainfall={dataset.rainfall}
+                  imdGriddedAudit={dataset.imdGriddedAudit}
+                  imdGriddedRegionalAnnual={dataset.imdGriddedRegionalAnnual}
+                  imdGriddedCells={dataset.imdGriddedCells}
+                  imdGriddedTrends={dataset.imdGriddedTrends}
+                  imdGriddedSolarNaksatras={dataset.imdGriddedSolarNaksatras}
+                  imdGriddedAstroTests={dataset.imdGriddedAstroTests}
                   year={year}
                   region={region}
                   lang={lang}
@@ -183,6 +189,10 @@ export default function App() {
                   imdLrfBenchmark={dataset.imdLrfBenchmark}
                   imdOnsetVerification={dataset.imdOnsetVerification}
                   imdResidualCorrection={dataset.imdResidualCorrection}
+                  climateDriversAnnual={dataset.climateDriversAnnual}
+                  climateDriverCorrs={dataset.climateDriverCorrs}
+                  climatePhysicalAblation={dataset.climatePhysicalAblation}
+                  climatePartialCorrTk={dataset.climatePartialCorrTk}
                   region={region}
                   lang={lang}
                 />
@@ -217,6 +227,16 @@ export default function App() {
                   imdLrfBenchmark={dataset.imdLrfBenchmark}
                   imdOnsetVerification={dataset.imdOnsetVerification}
                   imdResidualCorrection={dataset.imdResidualCorrection}
+                  imdGriddedAudit={dataset.imdGriddedAudit}
+                  imdGriddedRegionalAnnual={dataset.imdGriddedRegionalAnnual}
+                  imdGriddedCells={dataset.imdGriddedCells}
+                  imdGriddedTrends={dataset.imdGriddedTrends}
+                  imdGriddedSolarNaksatras={dataset.imdGriddedSolarNaksatras}
+                  imdGriddedAstroTests={dataset.imdGriddedAstroTests}
+                  climateDriversAnnual={dataset.climateDriversAnnual}
+                  climateDriverCorrs={dataset.climateDriverCorrs}
+                  climatePhysicalAblation={dataset.climatePhysicalAblation}
+                  climatePartialCorrTk={dataset.climatePartialCorrTk}
                   totalCatalogRules={dataset.rules.length}
                   region={region}
                   lang={lang}
@@ -258,7 +278,7 @@ export default function App() {
                 />
               )}
               {activePage === 'gridded' && (
-                <GriddedDataFolderPage lang={lang} />
+                <DataUploadFolderPage lang={lang} />
               )}
             </>
           )}

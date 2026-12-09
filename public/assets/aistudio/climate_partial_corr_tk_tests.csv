@@ -1,0 +1,15 @@
+feature_id,feature_label,n_years,phys_enso_iod_r2_pct,raw_pearson_r,raw_p_value,partial_r_after_enso_iod,partial_r2_pct,partial_p_value,bh_fdr_q,verdict
+caitra_benefic_score,Caitra Śukla Pratipadā Benefic Score,146,40.71,-0.1017,0.2224,-0.0946,0.9,0.2631,0.6632,not supported
+mesa_time_score,Meṣa Saṅkrānti Time-of-Day Score,146,40.71,-0.0509,0.5423,0.0245,0.06,0.7729,0.9018,not supported
+mesa_weekday_benefic,Meṣa Saṅkrānti Weekday Ruler,146,40.71,0.2345,0.0043,0.0973,0.95,0.2499,0.6632,not supported
+samudra_cakra_score,Samudra Cakra Lunar-Solar Score,146,40.71,0.0902,0.2793,0.0417,0.17,0.6231,0.8214,not supported
+makara_weekday_benefic,Makara Saṅkrānti Weekday Ruler,146,40.71,-0.061,0.4652,-0.1138,1.29,0.1779,0.6632,not supported
+saptanadi_water_balance,Saptanāḍī Water Balance (31 May),146,40.71,0.0539,0.5186,0.1017,1.03,0.229,0.6632,not supported
+mars_ahead_of_sun,Mars Ahead of Sun (KP 75–78),146,40.71,0.0564,0.4993,0.0578,0.33,0.4951,0.8214,not supported
+jupiter_sidereal_sin,Jupiter Sidereal Cycle (sin λ),146,40.71,0.0021,0.9799,0.039,0.15,0.6453,0.8214,not supported
+jupiter_sidereal_cos,Jupiter Sidereal Cycle (cos λ),146,40.71,-0.0688,0.4102,-0.1124,1.26,0.1833,0.6632,not supported
+saturn_mars_dry_naks,Saturn / Mars in Dry Nakṣatras,146,40.71,-0.1079,0.195,-0.0906,0.82,0.2842,0.6632,not supported
+venus_jupiter_sep_cos,Venus–Jupiter Separation (cos Δλ),146,40.71,-0.0544,0.5151,-0.0151,0.02,0.859,0.9251,not supported
+phalguna_rohini_yoga,Phālguna Rohiṇī Yoga,146,40.71,-0.052,0.5338,-0.0423,0.18,0.6181,0.8214,not supported
+gs_karttika_purnima_score,Gārgī Saṃhitā Kārttika Pūrṇimā,146,40.71,0.0083,0.9211,-0.0032,0,0.97,0.97,not supported
+gs_jyestha_pratipada_score,Gārgī Saṃhitā Jyeṣṭha Pratipadā,146,40.71,0.0373,0.6552,0.072,0.52,0.3948,0.7897,not supported

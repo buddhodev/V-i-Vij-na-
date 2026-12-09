@@ -791,6 +791,180 @@ export interface ImdResidualCorrectionRow {
   verdict: string;
 }
 
+export interface ImdGriddedAudit {
+  source_filename: string;
+  source_size_bytes: number;
+  processed_at: string;
+  total_rows_scanned: number;
+  valid_rainfall_rows: number;
+  unique_days: number;
+  years_detected: number;
+  year_min: number;
+  year_max: number;
+  unique_grid_cells: number;
+  lat_bounds: [number, number] | null;
+  lon_bounds: [number, number] | null;
+  all_india_jjas_mean_mm: number | null;
+  all_india_ann_mean_mm: number | null;
+  jjas_days_analyzed: number;
+  peak_all_india_day: {
+    date: string;
+    mm: number;
+    maxCell: number;
+    heavyPct: number;
+  };
+  supported_astro_tests: number;
+  total_astro_tests: number;
+  central_india_heavy_post1950_sen: number | null;
+  central_india_heavy_post1950_p: number | null;
+}
+
+export interface ImdGriddedRegionalAnnualRow {
+  region: string;
+  year: number;
+  n_valid_obs: number;
+  mean_daily_ann_mm: number;
+  ann_mm: number;
+  jjas_obs: number;
+  mean_daily_jjas_mm: number;
+  jjas_mm: number;
+  rainy_obs_pct: number;
+  heavy_obs_pct: number;
+  reference_jjas_mm: number;
+  reference_ann_mm: number;
+  anomaly_pct: number;
+  rainfall_class: string;
+}
+
+export interface ImdGriddedCellRow {
+  lat: number;
+  lon: number;
+  region: string;
+  n_valid_days: number;
+  mean_daily_ann_mm: number;
+  est_ann_mm: number;
+  jjas_days: number;
+  mean_daily_jjas_mm: number;
+  est_jjas_mm: number;
+  rainy_day_pct: number;
+  heavy_day_pct: number;
+  peak_day_mm: number;
+}
+
+export interface ImdGriddedTrendRow {
+  region: string;
+  n_years: number;
+  mean_jjas_mm: number;
+  mean_ann_mm: number;
+  jjas_sen_mm_per_decade: number;
+  jjas_mk_z: number;
+  jjas_mk_p: number;
+  rainy_pct_early: number;
+  rainy_pct_late: number;
+  rainy_sen_pct_per_decade: number;
+  rainy_mk_p: number;
+  heavy_pct_early: number;
+  heavy_pct_late: number;
+  heavy_sen_pct_per_decade: number;
+  heavy_mk_z: number;
+  heavy_mk_p: number;
+  heavy_post1950_sen_per_decade: number;
+  heavy_post1950_mk_p: number;
+}
+
+export interface ImdGriddedSolarNaksRow {
+  naks_idx: number;
+  solar_naksatra: string;
+  n_days_1901_2024: number;
+  mean_daily_mm: number;
+  mean_per_season_mm: number;
+  mean_rainy_cells_pct: number;
+  mean_heavy_cells_pct: number;
+  peak_all_india_day_mm: number;
+}
+
+export interface ImdGriddedAstroTestRow {
+  test_id: string;
+  scale: string;
+  target_metric: string;
+  hypothesis: string;
+  source_basis: string;
+  claimed_direction: string;
+  n_active: number;
+  n_inactive: number;
+  mean_active: number;
+  mean_inactive: number;
+  diff: number;
+  boot_ci_lo: number;
+  boot_ci_hi: number;
+  perm_p: number;
+  bh_fdr_q: number;
+  verdict: string;
+}
+
+export interface ClimateDriverAnnualRow {
+  year: number;
+  nino34_djf: number | null;
+  nino34_mam: number | null;
+  nino34_may: number | null;
+  nino34_tendency: number | null;
+  nino34_jjas: number | null;
+  dmi_djf: number | null;
+  dmi_mam: number | null;
+  dmi_may: number | null;
+  dmi_tendency: number | null;
+  dmi_jjas: number | null;
+  dmi_son: number | null;
+  enso_phase_jjas: string;
+  iod_phase_jjas: string;
+  iitm_all_india_anom_pct: number | null;
+  gridded_all_india_anom_pct: number | null;
+  imd_lrf_residual_pct: number | null;
+  kerala_onset_days_june1: number | null;
+}
+
+export interface ClimateDriverCorrRow {
+  target: string;
+  span: string;
+  driver: string;
+  timing: string;
+  n_years: number;
+  pearson_r: number;
+  spearman_rho: number;
+  r_squared_pct: number;
+  p_value: number;
+  significant_005: string;
+}
+
+export interface ClimatePhysicalAblationRow {
+  region: string;
+  eval_window: string;
+  model_id: string;
+  model_label: string;
+  category: string;
+  n_test_years: number;
+  mae_pct_lpa: number;
+  rmse_pct_lpa: number;
+  pearson_r: number;
+  msess_vs_clim: number;
+  delta_rmse_vs_phys_pre: number;
+  prob_beats_phys_pre_pct: number;
+}
+
+export interface ClimatePartialCorrTkRow {
+  feature_id: string;
+  feature_label: string;
+  n_years: number;
+  phys_enso_iod_r2_pct: number;
+  raw_pearson_r: number;
+  raw_p_value: number;
+  partial_r_after_enso_iod: number;
+  partial_r2_pct: number;
+  partial_p_value: number;
+  bh_fdr_q: number;
+  verdict: string;
+}
+
 export interface AppDataset {
   rainfall: RainfallRecord[];
   wholeIndiaArchive: WholeIndiaArchiveRecord[];
@@ -812,6 +986,16 @@ export interface AppDataset {
   imdLrfBenchmark: ImdLrfBenchmarkRow[];
   imdOnsetVerification: ImdOnsetVerificationRow[];
   imdResidualCorrection: ImdResidualCorrectionRow[];
+  imdGriddedAudit: ImdGriddedAudit;
+  imdGriddedRegionalAnnual: ImdGriddedRegionalAnnualRow[];
+  imdGriddedCells: ImdGriddedCellRow[];
+  imdGriddedTrends: ImdGriddedTrendRow[];
+  imdGriddedSolarNaksatras: ImdGriddedSolarNaksRow[];
+  imdGriddedAstroTests: ImdGriddedAstroTestRow[];
+  climateDriversAnnual: ClimateDriverAnnualRow[];
+  climateDriverCorrs: ClimateDriverCorrRow[];
+  climatePhysicalAblation: ClimatePhysicalAblationRow[];
+  climatePartialCorrTk: ClimatePartialCorrTkRow[];
   rules: TraditionalRule[];
   editorialNotes: EditorialNote[];
   predictions: HoldoutPrediction[];
@@ -1064,6 +1248,16 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     imdLrfBenchText,
     imdOnsetVerifText,
     imdResidTestText,
+    imdGridAuditText,
+    imdGridRegText,
+    imdGridCellsText,
+    imdGridTrendsText,
+    imdGridNaksText,
+    imdGridAstroText,
+    climateAnnualText,
+    climateCorrText,
+    climateAblationText,
+    climatePartialText,
   ] = await Promise.all([
     fetchCsvText('/assets/aistudio/rainfall_clean_mm_6b4ab5ac.csv'),
     fetchCsvText(
@@ -1120,6 +1314,16 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     fetchCsvText('/assets/aistudio/imd_lrf_verification_benchmark.csv'),
     fetchCsvText('/assets/aistudio/imd_onset_verification_report.csv'),
     fetchCsvText('/assets/aistudio/imd_residual_correction_tests.csv'),
+    fetchCsvText('/assets/aistudio/imd_gridded_audit.json'),
+    fetchCsvText('/assets/aistudio/imd_gridded_regional_annual.csv'),
+    fetchCsvText('/assets/aistudio/imd_gridded_grid_climatology.csv'),
+    fetchCsvText('/assets/aistudio/imd_gridded_trends.csv'),
+    fetchCsvText('/assets/aistudio/imd_gridded_solar_naksatras.csv'),
+    fetchCsvText('/assets/aistudio/imd_gridded_daily_astro_tests.csv'),
+    fetchCsvText('/assets/aistudio/climate_drivers_annual_1870_2026.csv'),
+    fetchCsvText('/assets/aistudio/climate_drivers_correlations.csv'),
+    fetchCsvText('/assets/aistudio/climate_physical_vs_tk_ablation.csv'),
+    fetchCsvText('/assets/aistudio/climate_partial_corr_tk_tests.csv'),
   ]);
 
   const rawRain = parseCsvRows<Record<string, string>>(rainText);
@@ -2264,6 +2468,197 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       verdict: (r.verdict ?? '').trim(),
     }));
 
+  const imdGriddedAudit: ImdGriddedAudit = JSON.parse(imdGridAuditText);
+
+  const imdGriddedRegionalAnnual: ImdGriddedRegionalAnnualRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdGridRegText)
+    .filter((r) => (r.region ?? '').trim().length > 0 && Number(r.year) > 0)
+    .map((r) => ({
+      region: r.region.trim(),
+      year: Number(r.year),
+      n_valid_obs: Number(r.n_valid_obs),
+      mean_daily_ann_mm: Number(r.mean_daily_ann_mm),
+      ann_mm: Number(r.ann_mm),
+      jjas_obs: Number(r.jjas_obs),
+      mean_daily_jjas_mm: Number(r.mean_daily_jjas_mm),
+      jjas_mm: Number(r.jjas_mm),
+      rainy_obs_pct: Number(r.rainy_obs_pct),
+      heavy_obs_pct: Number(r.heavy_obs_pct),
+      reference_jjas_mm: Number(r.reference_jjas_mm),
+      reference_ann_mm: Number(r.reference_ann_mm),
+      anomaly_pct: Number(r.anomaly_pct),
+      rainfall_class: (r.rainfall_class ?? '').trim(),
+    }));
+
+  const imdGriddedCells: ImdGriddedCellRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdGridCellsText)
+    .filter((r) => Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lon)))
+    .map((r) => ({
+      lat: Number(r.lat),
+      lon: Number(r.lon),
+      region: (r.region ?? '').trim(),
+      n_valid_days: Number(r.n_valid_days),
+      mean_daily_ann_mm: Number(r.mean_daily_ann_mm),
+      est_ann_mm: Number(r.est_ann_mm),
+      jjas_days: Number(r.jjas_days),
+      mean_daily_jjas_mm: Number(r.mean_daily_jjas_mm),
+      est_jjas_mm: Number(r.est_jjas_mm),
+      rainy_day_pct: Number(r.rainy_day_pct),
+      heavy_day_pct: Number(r.heavy_day_pct),
+      peak_day_mm: Number(r.peak_day_mm),
+    }));
+
+  const imdGriddedTrends: ImdGriddedTrendRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdGridTrendsText)
+    .filter((r) => (r.region ?? '').trim().length > 0)
+    .map((r) => ({
+      region: r.region.trim(),
+      n_years: Number(r.n_years),
+      mean_jjas_mm: Number(r.mean_jjas_mm),
+      mean_ann_mm: Number(r.mean_ann_mm),
+      jjas_sen_mm_per_decade: Number(r.jjas_sen_mm_per_decade),
+      jjas_mk_z: Number(r.jjas_mk_z),
+      jjas_mk_p: Number(r.jjas_mk_p),
+      rainy_pct_early: Number(r.rainy_pct_early),
+      rainy_pct_late: Number(r.rainy_pct_late),
+      rainy_sen_pct_per_decade: Number(r.rainy_sen_pct_per_decade),
+      rainy_mk_p: Number(r.rainy_mk_p),
+      heavy_pct_early: Number(r.heavy_pct_early),
+      heavy_pct_late: Number(r.heavy_pct_late),
+      heavy_sen_pct_per_decade: Number(r.heavy_sen_pct_per_decade),
+      heavy_mk_z: Number(r.heavy_mk_z),
+      heavy_mk_p: Number(r.heavy_mk_p),
+      heavy_post1950_sen_per_decade: Number(r.heavy_post1950_sen_per_decade),
+      heavy_post1950_mk_p: Number(r.heavy_post1950_mk_p),
+    }));
+
+  const imdGriddedSolarNaksatras: ImdGriddedSolarNaksRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdGridNaksText)
+    .filter((r) => Number(r.naks_idx) > 0)
+    .map((r) => ({
+      naks_idx: Number(r.naks_idx),
+      solar_naksatra: (r.solar_naksatra ?? '').trim(),
+      n_days_1901_2024: Number(r.n_days_1901_2024),
+      mean_daily_mm: Number(r.mean_daily_mm),
+      mean_per_season_mm: Number(r.mean_per_season_mm),
+      mean_rainy_cells_pct: Number(r.mean_rainy_cells_pct),
+      mean_heavy_cells_pct: Number(r.mean_heavy_cells_pct),
+      peak_all_india_day_mm: Number(r.peak_all_india_day_mm),
+    }));
+
+  const imdGriddedAstroTests: ImdGriddedAstroTestRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdGridAstroText)
+    .filter((r) => (r.test_id ?? '').trim().length > 0)
+    .map((r) => ({
+      test_id: r.test_id.trim(),
+      scale: (r.scale ?? '').trim(),
+      target_metric: (r.target_metric ?? '').trim(),
+      hypothesis: (r.hypothesis ?? '').trim(),
+      source_basis: (r.source_basis ?? '').trim(),
+      claimed_direction: (r.claimed_direction ?? '').trim(),
+      n_active: Number(r.n_active),
+      n_inactive: Number(r.n_inactive),
+      mean_active: Number(r.mean_active),
+      mean_inactive: Number(r.mean_inactive),
+      diff: Number(r.diff),
+      boot_ci_lo: Number(r.boot_ci_lo),
+      boot_ci_hi: Number(r.boot_ci_hi),
+      perm_p: Number(r.perm_p),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      verdict: (r.verdict ?? '').trim(),
+    }));
+
+  const parseOptNum = (v: string | undefined): number | null => {
+    const s = (v ?? '').trim();
+    if (!s) return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  };
+
+  const climateDriversAnnual: ClimateDriverAnnualRow[] = parseCsvRows<
+    Record<string, string>
+  >(climateAnnualText)
+    .filter((r) => Number(r.year) > 0)
+    .map((r) => ({
+      year: Number(r.year),
+      nino34_djf: parseOptNum(r.nino34_djf),
+      nino34_mam: parseOptNum(r.nino34_mam),
+      nino34_may: parseOptNum(r.nino34_may),
+      nino34_tendency: parseOptNum(r.nino34_tendency),
+      nino34_jjas: parseOptNum(r.nino34_jjas),
+      dmi_djf: parseOptNum(r.dmi_djf),
+      dmi_mam: parseOptNum(r.dmi_mam),
+      dmi_may: parseOptNum(r.dmi_may),
+      dmi_tendency: parseOptNum(r.dmi_tendency),
+      dmi_jjas: parseOptNum(r.dmi_jjas),
+      dmi_son: parseOptNum(r.dmi_son),
+      enso_phase_jjas: (r.enso_phase_jjas ?? '').trim(),
+      iod_phase_jjas: (r.iod_phase_jjas ?? '').trim(),
+      iitm_all_india_anom_pct: parseOptNum(r.iitm_all_india_anom_pct),
+      gridded_all_india_anom_pct: parseOptNum(r.gridded_all_india_anom_pct),
+      imd_lrf_residual_pct: parseOptNum(r.imd_lrf_residual_pct),
+      kerala_onset_days_june1: parseOptNum(r.kerala_onset_days_june1),
+    }));
+
+  const climateDriverCorrs: ClimateDriverCorrRow[] = parseCsvRows<
+    Record<string, string>
+  >(climateCorrText)
+    .filter((r) => (r.target ?? '').trim().length > 0)
+    .map((r) => ({
+      target: r.target.trim(),
+      span: (r.span ?? '').trim(),
+      driver: (r.driver ?? '').trim(),
+      timing: (r.timing ?? '').trim(),
+      n_years: Number(r.n_years),
+      pearson_r: Number(r.pearson_r),
+      spearman_rho: Number(r.spearman_rho),
+      r_squared_pct: Number(r.r_squared_pct),
+      p_value: Number(r.p_value),
+      significant_005: (r.significant_005 ?? '').trim(),
+    }));
+
+  const climatePhysicalAblation: ClimatePhysicalAblationRow[] = parseCsvRows<
+    Record<string, string>
+  >(climateAblationText)
+    .filter((r) => (r.region ?? '').trim().length > 0 && (r.model_id ?? '').trim().length > 0)
+    .map((r) => ({
+      region: r.region.trim(),
+      eval_window: (r.eval_window ?? '').trim(),
+      model_id: r.model_id.trim(),
+      model_label: (r.model_label ?? '').trim(),
+      category: (r.category ?? '').trim(),
+      n_test_years: Number(r.n_test_years),
+      mae_pct_lpa: Number(r.mae_pct_lpa),
+      rmse_pct_lpa: Number(r.rmse_pct_lpa),
+      pearson_r: Number(r.pearson_r),
+      msess_vs_clim: Number(r.msess_vs_clim),
+      delta_rmse_vs_phys_pre: Number(r.delta_rmse_vs_phys_pre),
+      prob_beats_phys_pre_pct: Number(r.prob_beats_phys_pre_pct),
+    }));
+
+  const climatePartialCorrTk: ClimatePartialCorrTkRow[] = parseCsvRows<
+    Record<string, string>
+  >(climatePartialText)
+    .filter((r) => (r.feature_id ?? '').trim().length > 0)
+    .map((r) => ({
+      feature_id: r.feature_id.trim(),
+      feature_label: (r.feature_label ?? '').trim(),
+      n_years: Number(r.n_years),
+      phys_enso_iod_r2_pct: Number(r.phys_enso_iod_r2_pct),
+      raw_pearson_r: Number(r.raw_pearson_r),
+      raw_p_value: Number(r.raw_p_value),
+      partial_r_after_enso_iod: Number(r.partial_r_after_enso_iod),
+      partial_r2_pct: Number(r.partial_r2_pct),
+      partial_p_value: Number(r.partial_p_value),
+      bh_fdr_q: Number(r.bh_fdr_q),
+      verdict: (r.verdict ?? '').trim(),
+    }));
+
   return {
     rainfall,
     wholeIndiaArchive,
@@ -2285,6 +2680,16 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     imdLrfBenchmark,
     imdOnsetVerification,
     imdResidualCorrection,
+    imdGriddedAudit,
+    imdGriddedRegionalAnnual,
+    imdGriddedCells,
+    imdGriddedTrends,
+    imdGriddedSolarNaksatras,
+    imdGriddedAstroTests,
+    climateDriversAnnual,
+    climateDriverCorrs,
+    climatePhysicalAblation,
+    climatePartialCorrTk,
     rules,
     editorialNotes,
     predictions,
