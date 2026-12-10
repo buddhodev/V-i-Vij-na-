@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Plus Jakarta Sans", "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", "Tiro Bangla", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", "Tiro Bangla", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", "Tiro Bangla", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
@@ -46,6 +46,40 @@
   --scroll-track: #e1ecf5;
   --scroll-thumb: #8db3d1;
   --scroll-thumb-hover: #5b8cb5;
+}
+
+/* Bhāratīya Bhāṣā Tiro series language-specific OpenType shaping */
+html[lang="hi"] {
+  --font-display: "Tiro Devanagari Hindi", "Plus Jakarta Sans", "Tiro Devanagari Sanskrit", "Tiro Bangla", serif;
+  --font-sans: "Tiro Devanagari Hindi", "DM Sans", "Tiro Devanagari Sanskrit", "Tiro Bangla", serif;
+  --font-mono: "JetBrains Mono", "Tiro Devanagari Hindi", "Tiro Devanagari Sanskrit", ui-monospace, monospace;
+}
+
+html[lang="sa"] {
+  --font-display: "Tiro Devanagari Sanskrit", "Plus Jakarta Sans", "Tiro Devanagari Hindi", "Tiro Bangla", serif;
+  --font-sans: "Tiro Devanagari Sanskrit", "DM Sans", "Tiro Devanagari Hindi", "Tiro Bangla", serif;
+  --font-mono: "JetBrains Mono", "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", ui-monospace, monospace;
+}
+
+html[lang="hi"] body,
+html[lang="sa"] body {
+  line-height: 1.65;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-indic-sa {
+  font-family: "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", "Tiro Bangla", serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-indic-hi {
+  font-family: "Tiro Devanagari Hindi", "Tiro Devanagari Sanskrit", "Tiro Bangla", serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-indic-bn {
+  font-family: "Tiro Bangla", "Tiro Devanagari Sanskrit", serif;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 @layer base {

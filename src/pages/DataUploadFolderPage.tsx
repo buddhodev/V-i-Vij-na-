@@ -2,22 +2,22 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  CloudDownload,
   Database,
   Eye,
   FileSpreadsheet,
   FolderOpen,
   FolderUp,
   HardDrive,
-  Layers,
   Pause,
   Play,
   RefreshCw,
-  Thermometer,
   Trash2,
   UploadCloud,
   X,
   XCircle,
 } from 'lucide-react';
+import { GoogleDriveFetchPanel } from '../components/GoogleDriveFetchPanel';
 import {
   KpiCard,
   NoticeBox,
@@ -25,6 +25,13 @@ import {
   SectionHeading,
 } from '../components/UiPrimitives';
 import type { Language } from '../data/translations';
+import {
+  classifyDataCategory,
+  DATA_CATEGORY_LABELS,
+  getDesignatedDriveFolder,
+  type DataCategory,
+  type DesignatedDriveFolder,
+} from '../services/googleDriveAuth';
 
 interface FolderFileItem {
   name: string;
@@ -83,63 +90,9 @@ interface FileSystemEntryLike {
   };
 }
 
-const CHUNK_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB chunks — reliable across proxy timeouts
-const GITHUB_MAX_FILE_BYTES = 100 * 1024 * 1024; // 100 MB GitHub per-file hard limit
+const CHUNK_SIZE_BYTES = 4 * 1024 * 1024;
+const GITHUB_MAX_FILE_BYTES = 100 * 1024 * 1024;
 const MAX_CHUNK_RETRIES = 12;
-
-type UploadPortalId = 'imd_tmax' | 'gridded_parts' | 'general';
-
-interface PortalConfig {
-  id: UploadPortalId;
-  label: string;
-  shortLabel: string;
-  subfolder: string;
-  subtitle: string;
-  dropHeadline: string;
-  acceptAttr: string;
-  formatHint: string;
-}
-
-const PORTAL_CONFIGS: Record<UploadPortalId, PortalConfig> = {
-  imd_tmax: {
-    id: 'imd_tmax',
-    label: 'IMD Tmax (.csv) Portal',
-    shortLabel: 'IMD Tmax (.csv)',
-    subfolder: 'imd_tmax',
-    subtitle:
-      'Upload IMD maximum temperature (.csv) files or an entire Tmax folder directly into /data/gridded_imd/imd_tmax. Files ≤ 100 MB are flagged GitHub-ready and auto-inspected upon upload.',
-    dropHeadline: 'Drop IMD Tmax .csv files (or a full Tmax folder) here',
-    acceptAttr: '.csv,.tsv,.txt,.gz,.zip,.xlsx,.xls,.json',
-    formatHint:
-      'Recommended: IMD Tmax .csv / .csv.gz / .zip (individual files ≤ 100 MB stay GitHub-safe)',
-  },
-  gridded_parts: {
-    id: 'gridded_parts',
-    label: 'Gridded Rainfall Parts (≤ 100 MB)',
-    shortLabel: 'Gridded Parts (≤ 100 MB)',
-    subfolder: 'gridded_parts',
-    subtitle:
-      'Upload split gridded rainfall chunks (≤ 100 MB each) into /data/gridded_imd/gridded_parts. Every chunk is checked against GitHub’s 100 MB per-file limit before & after disk verification.',
-    dropHeadline: 'Drop split gridded data parts (≤ 100 MB each) or a parts folder here',
-    acceptAttr:
-      '.csv,.tsv,.txt,.gz,.zip,.7z,.tar,.bz2,.xz,.nc,.nc4,.parquet,.grd,.ctl,.dat,.001,.002,.003,.004,.005,.006,.007,.008,.009,.010',
-    formatHint:
-      'Supported: .csv, .gz, .zip, .7z, .nc/.nc4, .parquet, .grd, .001/.002 split parts (keep each file ≤ 100 MB for GitHub)',
-  },
-  general: {
-    id: 'general',
-    label: 'Full Folder / All Formats',
-    shortLabel: 'Other / General',
-    subfolder: '',
-    subtitle:
-      'Choose an entire folder, select multiple files at once, or drag-and-drop any supported meteorological/astronomical dataset directly into /data/gridded_imd.',
-    dropHeadline: 'Drop an entire folder or multiple data files here',
-    acceptAttr:
-      '.csv,.tsv,.txt,.json,.gz,.nc,.nc4,.zip,.7z,.tar,.bz2,.xz,.dat,.asc,.xlsx,.xls,.parquet,.grd,.ctl,.grib,.grib2,.grb,.h5,.hdf,.hdf5,.pdf,.xml,.md',
-    formatHint:
-      'Supported: .csv, .tsv, .txt, .json, .gz, .nc/.nc4, .zip, .7z, .parquet, .grd, .ctl, .grib/.grib2, .h5/.hdf5, .xlsx, .pdf, .001+ parts',
-  },
-};
 
 const ALLOWED_EXTS = new Set([
   '.csv',
@@ -172,18 +125,15 @@ const ALLOWED_EXTS = new Set([
   '.md',
 ]);
 
+const ACCEPT_ALL_ATTR =
+  '.csv,.tsv,.txt,.json,.gz,.nc,.nc4,.zip,.7z,.tar,.bz2,.xz,.dat,.asc,.xlsx,.xls,.parquet,.grd,.ctl,.grib,.grib2,.grb,.h5,.hdf,.hdf5,.pdf,.xml,.md,.001,.002,.003,.004,.005,.006,.007,.008,.009,.010';
+
 function hasAllowedExtension(filename: string): boolean {
   const lower = filename.toLowerCase();
   const dot = lower.lastIndexOf('.');
   if (dot < 0) return false;
   const ext = lower.slice(dot);
   return ALLOWED_EXTS.has(ext) || /^\.\d{3}$/.test(ext);
-}
-
-function getFilePortal(name: string): UploadPortalId {
-  if (name.startsWith('imd_tmax/')) return 'imd_tmax';
-  if (name.startsWith('gridded_parts/')) return 'gridded_parts';
-  return 'general';
 }
 
 function isHiddenPath(relPath: string): boolean {
@@ -285,10 +235,12 @@ async function readDroppedEntries(
 }
 
 export function DataUploadFolderPage({ lang }: { lang: Language }) {
-  const [activePortal, setActivePortal] = useState<UploadPortalId>('imd_tmax');
-  const [stagedFilter, setStagedFilter] = useState<'all' | UploadPortalId>(
-    'all',
-  );
+  const [sourceMode, setSourceMode] = useState<'drive' | 'local'>('drive');
+  const [designatedDriveFolder, setDesignatedDriveFolder] =
+    useState<DesignatedDriveFolder | null>(() => getDesignatedDriveFolder());
+  const [stagedCategoryFilter, setStagedCategoryFilter] = useState<
+    'all' | DataCategory
+  >('all');
   const [folderPath, setFolderPath] = useState<string>('data/gridded_imd');
   const [freeBytes, setFreeBytes] = useState<number | null>(null);
   const [files, setFiles] = useState<FolderFileItem[]>([]);
@@ -301,7 +253,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
   const [loadingList, setLoadingList] = useState<boolean>(true);
   const [listError, setListError] = useState<string | null>(null);
 
-  // Batch upload queue state
+  // Batch upload queue state (local fallback)
   const [queue, setQueue] = useState<UploadQueueItem[]>([]);
   const [overwrite, setOverwrite] = useState<boolean>(false);
   const [autoStart, setAutoStart] = useState<boolean>(true);
@@ -332,14 +284,13 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
   const pauseRequestedRef = useRef<boolean>(false);
   const abortRequestedRef = useRef<boolean>(false);
 
-  // Set webkitdirectory / directory attributes on folder input safely for React/TS
   useEffect(() => {
     const el = folderInputRef.current;
     if (el) {
       el.setAttribute('webkitdirectory', '');
       el.setAttribute('directory', '');
     }
-  }, []);
+  }, [sourceMode]);
 
   useEffect(() => {
     queueRef.current = queue;
@@ -652,7 +603,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
       if (!pauseRequestedRef.current && !abortRequestedRef.current) {
         if (failedInRun === 0 && completedInRun > 0) {
           setBatchMessage(
-            `Verified ${completedInRun} file(s) stored verbatim on disk in /${folderPath}. Reply "Done" in chat now so I can process and save them permanently.`,
+            `Verified ${completedInRun} file(s) stored verbatim on disk in /${folderPath}.`,
           );
         } else if (failedInRun > 0) {
           setBatchMessage(
@@ -668,23 +619,18 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
     (incoming: Array<{ file: File; relativePath: string }>) => {
       let skipped = 0;
       const accepted: UploadQueueItem[] = [];
-      const prefix = PORTAL_CONFIGS[activePortal].subfolder;
 
       for (const { file, relativePath } of incoming) {
-        const cleanRaw = relativePath.replace(/^\/+/, '').replace(/\\/g, '/');
+        const cleanRel = relativePath.replace(/^\/+/, '').replace(/\\/g, '/');
         if (
-          !cleanRaw ||
+          !cleanRel ||
           file.size <= 0 ||
-          isHiddenPath(cleanRaw) ||
+          isHiddenPath(cleanRel) ||
           !hasAllowedExtension(file.name)
         ) {
           skipped += 1;
           continue;
         }
-        const cleanRel =
-          prefix && !cleanRaw.startsWith(`${prefix}/`)
-            ? `${prefix}/${cleanRaw}`
-            : cleanRaw;
         accepted.push({
           id: `${cleanRel}::${file.size}::${file.lastModified}`,
           file,
@@ -706,7 +652,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
 
       if (skipped > 0) {
         setSkippedNote(
-          `Queued ${accepted.length} data file(s) into ${prefix ? `/${folderPath}/${prefix}` : `/${folderPath}`}. Skipped ${skipped} hidden/empty/unsupported item(s).`,
+          `Queued ${accepted.length} data file(s) into /${folderPath}. Skipped ${skipped} hidden/empty/unsupported item(s).`,
         );
       } else if (accepted.length > 0) {
         setSkippedNote(null);
@@ -716,7 +662,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
         void runBatchUpload(mergedQueue);
       }
     },
-    [activePortal, autoStart, folderPath, runBatchUpload],
+    [autoStart, folderPath, runBatchUpload],
   );
 
   const handleFileListSelect = (fileList: FileList | null) => {
@@ -750,17 +696,9 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
     setTestingUpload(true);
     setBatchErrorBanner(null);
     try {
-      const prefix = PORTAL_CONFIGS[activePortal].subfolder;
-      const relName = prefix
-        ? `${prefix}/connection_test.csv`
-        : 'connection_test.csv';
-      const content =
-        activePortal === 'imd_tmax'
-          ? `date,lat,lon,tmax_c\n2025-05-15,22.5,75.5,41.8\n2026-05-15,22.5,75.5,42.1\n`
-          : `year,value\n2025,104.2\n2026,101.8\n`;
-      const testFile = new File([content], 'connection_test.csv', {
-        type: 'text/csv',
-      });
+      const relName = 'connection_test.csv';
+      const content = `date,lat,lon,tmax_c,rain_mm\n2025-05-15,22.5,75.5,41.8,0.0\n2026-07-15,22.5,75.5,31.2,24.6\n`;
+      const testFile = new File([content], relName, { type: 'text/csv' });
       const testItem: UploadQueueItem = {
         id: `selftest::${Date.now()}`,
         file: testFile,
@@ -772,7 +710,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
       const outcome = await uploadSingleItem(testItem, true);
       if (outcome === 'completed') {
         setBatchMessage(
-          `Upload self-test passed: ${relName} was written and verified on disk in /data/gridded_imd.`,
+          `Connection test passed: ${relName} verified on disk in /${folderPath}.`,
         );
       }
     } finally {
@@ -869,21 +807,24 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
       )
     : permanentFiles;
 
-  const activePortalCfg = PORTAL_CONFIGS[activePortal];
-  const activeTargetPath = activePortalCfg.subfolder
-    ? `${folderPath}/${activePortalCfg.subfolder}`
-    : folderPath;
-  const tmaxStoredCount = files.filter(
-    (f) => getFilePortal(f.name) === 'imd_tmax',
-  ).length;
-  const partsStoredCount = files.filter(
-    (f) => getFilePortal(f.name) === 'gridded_parts',
-  ).length;
-  const otherStoredCount = files.length - tmaxStoredCount - partsStoredCount;
+  const stagedCategoryCounts: Record<'all' | DataCategory, number> = {
+    all: files.length,
+    imd_tmax: 0,
+    gridded_rain: 0,
+    climate_index: 0,
+    traditional_knowledge: 0,
+    general: 0,
+  };
+  for (const f of files) {
+    stagedCategoryCounts[classifyDataCategory(f.name)] += 1;
+  }
+
   const filteredStagedFiles =
-    stagedFilter === 'all'
+    stagedCategoryFilter === 'all'
       ? files
-      : files.filter((f) => getFilePortal(f.name) === stagedFilter);
+      : files.filter(
+          (f) => classifyDataCategory(f.name) === stagedCategoryFilter,
+        );
   const queueOverLimitCount = queue.filter(
     (q) => q.sizeBytes > GITHUB_MAX_FILE_BYTES,
   ).length;
@@ -891,18 +832,20 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="IMD TMAX & ≤100 MB GRIDDED DATA INGESTION PORTAL"
+        eyebrow="UNIFIED DESIGNATED DATA FOLDER HUB"
         title={
           lang === 'hi'
-            ? 'डेटा अपलोड पोर्टल (IMD Tmax .csv व ≤100 MB ग्रिडेड भाग)'
+            ? 'एकीकृत डेटा फ़ोल्डर हब (Google Drive व लोकल)'
             : lang === 'sa'
-              ? 'दत्तांश-उत्क्षेपण-द्वारम्'
-              : 'Data Upload Portal (IMD Tmax .csv & ≤100 MB Gridded Parts)'
+              ? 'एकीकृत-दत्तांश-कोशः'
+              : 'Designated Data Folder Hub (All Datasets in One Place)'
         }
-        description="Dedicated ingestion portals for IMD Tmax (.csv) files and ≤ 100 MB split gridded rainfall chunks. Every file is streamed in 4 MB resumable chunks, checked against GitHub’s 100 MB per-file limit, and verified byte-for-byte on disk."
+        description="Designate one master Google Drive folder (and unified /data/gridded_imd workspace directory) from which every kind of data—IMD Tmax .csv, gridded rainfall parts, climate indices, station series, and traditional knowledge tables—is auto-categorized, previewed, and synced in one click."
         metaItems={[
-          `Active portal: /${activeTargetPath}`,
-          `Staged: ${tmaxStoredCount} Tmax · ${partsStoredCount} gridded parts`,
+          `Workspace hub: /${folderPath}`,
+          designatedDriveFolder
+            ? `Designated Drive folder: ${designatedDriveFolder.name}`
+            : 'Designated Drive folder: Not linked yet',
           `Permanent GitHub archive: ${permanentFiles.length} datasets (${formatBytes(totalPermanentBytes)})`,
         ]}
       />
@@ -910,15 +853,19 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
       {/* Top KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
         <KpiCard
-          label="IMD Tmax (.csv) Staged"
-          value={String(tmaxStoredCount)}
-          footnote={`Folder: /${folderPath}/imd_tmax`}
+          label="Designated Drive Folder"
+          value={designatedDriveFolder ? designatedDriveFolder.name : 'Not Set'}
+          footnote={
+            designatedDriveFolder
+              ? 'Auto-opens after Google sign-in'
+              : 'Link 1 Drive folder below'
+          }
           tone="teal"
         />
         <KpiCard
-          label="Gridded Parts (≤ 100 MB)"
-          value={String(partsStoredCount)}
-          footnote={`Folder: /${folderPath}/gridded_parts`}
+          label="Active Hub Files Ready"
+          value={String(files.length)}
+          footnote={`/${folderPath} (${formatBytes(totalStoredBytes)})`}
           tone="blue"
         />
         <KpiCard
@@ -933,417 +880,405 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
           footnote={
             inProgressDisk.length > 0
               ? `In-progress partials: ${inProgressDisk.length} (${formatBytes(totalInProgressBytes)})`
-              : `Total staged: ${formatBytes(totalStoredBytes)}`
+              : `Read API: /api/gridded/read?path=...`
           }
           tone="default"
         />
       </div>
 
-      {/* Dedicated Portal Selector */}
+      {/* Section 1: Single Unified Data Hub (Designated Google Drive Folder or Computer Drop) */}
       <section className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-card)] p-5">
-        <div className="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b border-[var(--border-subtle)]">
-          {(
-            [
-              {
-                id: 'imd_tmax' as const,
-                icon: Thermometer,
-                count: tmaxStoredCount,
-              },
-              {
-                id: 'gridded_parts' as const,
-                icon: Layers,
-                count: partsStoredCount,
-              },
-              {
-                id: 'general' as const,
-                icon: FolderUp,
-                count: otherStoredCount,
-              },
-            ] as const
-          ).map(({ id, icon: Icon, count }) => {
-            const cfg = PORTAL_CONFIGS[id];
-            const isActive = activePortal === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                disabled={isRunningBatch}
-                onClick={() => setActivePortal(id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold border transition-colors ${
-                  isActive
-                    ? 'bg-[var(--accent-teal)] text-white border-[var(--accent-teal)]'
-                    : 'bg-[var(--bg-inset)] text-[var(--ink-primary)] border-[var(--border-card)] hover:bg-[var(--bg-surface-hover)]'
-                } disabled:opacity-60`}
-              >
-                <Icon
-                  className={`w-3.5 h-3.5 ${
-                    isActive ? 'text-white' : 'text-[var(--accent-teal)]'
-                  }`}
-                />
-                <span>{cfg.label}</span>
-                <span
-                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
-                    isActive
-                      ? 'bg-white/20 text-white'
-                      : 'bg-[var(--bg-surface)] text-[var(--ink-muted)] border border-[var(--border-subtle)]'
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div className="inline-flex rounded-md border border-[var(--border-card)] bg-[var(--bg-inset)] p-1">
+            <button
+              type="button"
+              onClick={() => setSourceMode('drive')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-xs font-semibold transition-colors ${
+                sourceMode === 'drive'
+                  ? 'bg-[var(--accent-teal)] text-white'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <CloudDownload className="w-3.5 h-3.5" />
+              <span>Designated Google Drive Folder</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSourceMode('local')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-xs font-semibold transition-colors ${
+                sourceMode === 'local'
+                  ? 'bg-[var(--accent-teal)] text-white'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <UploadCloud className="w-3.5 h-3.5" />
+              <span>Upload from Computer</span>
+            </button>
+          </div>
+          <span className="text-[11px] font-mono text-[var(--ink-muted)]">
+            Unified target: /{folderPath} (subfolders preserved verbatim)
+          </span>
         </div>
 
         <SectionHeading
-          title={`1. ${activePortalCfg.label} — Direct Drop into /${activeTargetPath}`}
-          subtitle={activePortalCfg.subtitle}
+          title={
+            sourceMode === 'drive'
+              ? `1. Sync Every Dataset from One Designated Google Drive Folder → /${folderPath}`
+              : `1. Direct Drop Any Folder or Data Files into /${folderPath}`
+          }
+          subtitle={
+            sourceMode === 'drive'
+              ? 'Put all your IMD Tmax (.csv), gridded rainfall parts, NOAA indices, or traditional knowledge files (in any subfolder structure) inside one Google Drive folder. Every file is auto-detected by type and synced straight into the unified hub.'
+              : 'Drop any data files or an entire local folder here. Subfolder structure is preserved verbatim inside /data/gridded_imd and automatically tagged by data category.'
+          }
         />
 
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragActive(true);
-          }}
-          onDragLeave={() => setDragActive(false)}
-          onDrop={(e) => void handleDrop(e)}
-          className={`rounded-lg border-2 border-dashed p-6 text-center transition-colors ${
-            dragActive
-              ? 'border-[var(--accent-teal)] bg-sky-50/80'
-              : 'border-[var(--border-strong)] bg-[var(--bg-inset)]'
-          }`}
-        >
-          <UploadCloud className="w-9 h-9 mx-auto text-[var(--accent-teal)] mb-2.5" />
-          <p className="text-sm font-medium text-[var(--ink-primary)]">
-            {activePortalCfg.dropHeadline}
-          </p>
-          <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            {activePortalCfg.formatHint}
-          </p>
-
-          {/* Hidden inputs: Multi-File & Full-Folder */}
-          <input
-            ref={multiFileInputRef}
-            type="file"
-            multiple
-            accept={activePortalCfg.acceptAttr}
-            className="hidden"
-            onChange={(e) => {
-              handleFileListSelect(e.target.files);
-              e.target.value = '';
-            }}
+        {sourceMode === 'drive' ? (
+          <GoogleDriveFetchPanel
+            stagedFiles={files}
+            onServerSnapshot={applyServerSnapshot}
+            onRefreshDisk={refreshFiles}
+            onDesignatedFolderChange={setDesignatedDriveFolder}
           />
-          <input
-            ref={folderInputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => {
-              handleFileListSelect(e.target.files);
-              e.target.value = '';
-            }}
-          />
-
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              type="button"
-              disabled={isRunningBatch}
-              onClick={() => multiFileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-[var(--accent-teal)] hover:opacity-95 text-white disabled:opacity-50 transition-opacity"
+        ) : (
+          <>
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragActive(true);
+              }}
+              onDragLeave={() => setDragActive(false)}
+              onDrop={(e) => void handleDrop(e)}
+              className={`rounded-lg border-2 border-dashed p-6 text-center transition-colors ${
+                dragActive
+                  ? 'border-[var(--accent-teal)] bg-sky-50/80'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-inset)]'
+              }`}
             >
-              <FolderUp className="w-3.5 h-3.5" />
-              <span>
-                {activePortal === 'imd_tmax'
-                  ? 'Select IMD Tmax .csv File(s)'
-                  : activePortal === 'gridded_parts'
-                    ? 'Select Gridded Part File(s) (≤ 100 MB)'
-                    : 'Select Multiple Files'}
-              </span>
-            </button>
+              <UploadCloud className="w-9 h-9 mx-auto text-[var(--accent-teal)] mb-2.5" />
+              <p className="text-sm font-medium text-[var(--ink-primary)]">
+                Drop any data files or your full master data folder here
+              </p>
+              <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                All formats supported in one folder: .csv, .tsv, .txt, .json,
+                .gz, .zip, .7z, .nc/.nc4, .parquet, .grd, .grib/.grib2, .h5,
+                .xlsx, .pdf, .001+ split parts
+              </p>
 
-            <button
-              type="button"
-              disabled={isRunningBatch}
-              onClick={() => folderInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] text-[var(--ink-primary)] disabled:opacity-50 transition-colors"
-            >
-              <FolderOpen className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
-              <span>
-                {activePortal === 'imd_tmax'
-                  ? 'Select Tmax Folder'
-                  : activePortal === 'gridded_parts'
-                    ? 'Select Parts Folder'
-                    : 'Select Full Folder'}
-              </span>
-            </button>
-
-            {queuePendingCount > 0 && !isRunningBatch && (
-              <button
-                type="button"
-                onClick={() => void runBatchUpload()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-sky-700 hover:bg-sky-800 text-white transition-colors"
-              >
-                <Play className="w-3.5 h-3.5" />
-                <span>
-                  {queueUploadedBytes > 0
-                    ? `Resume / Retry (${queuePendingCount} left)`
-                    : `Upload All ${queuePendingCount} File${queuePendingCount === 1 ? '' : 's'}`}
-                </span>
-              </button>
-            )}
-
-            {isRunningBatch && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    pauseRequestedRef.current = true;
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--ink-primary)]"
-                >
-                  <Pause className="w-3.5 h-3.5" />
-                  <span>Pause</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    abortRequestedRef.current = true;
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium bg-red-50 border border-red-200 text-red-700 hover:bg-red-100"
-                >
-                  <XCircle className="w-3.5 h-3.5" />
-                  <span>Cancel</span>
-                </button>
-              </>
-            )}
-
-            {queue.length > 0 && !isRunningBatch && (
-              <button
-                type="button"
-                onClick={() => {
-                  queueRef.current = [];
-                  setQueue([]);
-                  setBatchMessage('');
-                  setBatchErrorBanner(null);
-                  setSkippedNote(null);
-                  setRetryNote(null);
+              <input
+                ref={multiFileInputRef}
+                type="file"
+                multiple
+                accept={ACCEPT_ALL_ATTR}
+                className="hidden"
+                onChange={(e) => {
+                  handleFileListSelect(e.target.files);
+                  e.target.value = '';
                 }}
-                className="px-3 py-2 rounded-md text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-[var(--border-card)] bg-[var(--bg-surface)]"
-              >
-                Clear Queue
-              </button>
-            )}
-          </div>
-
-          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-5 text-xs text-[var(--ink-secondary)]">
-            <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={autoStart}
-                disabled={isRunningBatch}
-                onChange={(e) => setAutoStart(e.target.checked)}
-                className="rounded border-[var(--border-strong)]"
               />
-              <span>Auto-start upload immediately when files/folder are picked</span>
-            </label>
-            <label className="inline-flex items-center gap-2 cursor-pointer select-none">
               <input
-                type="checkbox"
-                checked={overwrite}
-                disabled={isRunningBatch}
-                onChange={(e) => setOverwrite(e.target.checked)}
-                className="rounded border-[var(--border-strong)]"
+                ref={folderInputRef}
+                type="file"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  handleFileListSelect(e.target.files);
+                  e.target.value = '';
+                }}
               />
-              <span>Force restart from byte 0</span>
-            </label>
-          </div>
-        </div>
 
-        {batchErrorBanner && (
-          <div className="mt-3 rounded-md bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-800 font-mono">
-            Upload error: {batchErrorBanner}
-          </div>
-        )}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  disabled={isRunningBatch}
+                  onClick={() => folderInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-[var(--accent-teal)] hover:opacity-95 text-white disabled:opacity-50 transition-opacity"
+                >
+                  <FolderOpen className="w-3.5 h-3.5" />
+                  <span>Select Master Data Folder</span>
+                </button>
 
-        {skippedNote && (
-          <p className="mt-3 text-xs text-[var(--ink-secondary)] font-mono">
-            {skippedNote}
-          </p>
-        )}
+                <button
+                  type="button"
+                  disabled={isRunningBatch}
+                  onClick={() => multiFileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] text-[var(--ink-primary)] disabled:opacity-50 transition-colors"
+                >
+                  <FolderUp className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
+                  <span>Select Multiple Files</span>
+                </button>
 
-        {batchMessage && queue.length === 0 && (
-          <div className="mt-3 rounded-md border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 text-xs text-sky-900">
-            {batchMessage}
-          </div>
-        )}
+                {queuePendingCount > 0 && !isRunningBatch && (
+                  <button
+                    type="button"
+                    onClick={() => void runBatchUpload()}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-sky-700 hover:bg-sky-800 text-white transition-colors"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    <span>
+                      {queueUploadedBytes > 0
+                        ? `Resume / Retry (${queuePendingCount} left)`
+                        : `Upload All ${queuePendingCount} File${queuePendingCount === 1 ? '' : 's'}`}
+                    </span>
+                  </button>
+                )}
 
-        {queueOverLimitCount > 0 && (
-          <div className="mt-3 rounded-md bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-            <span>
-              <strong>
-                {queueOverLimitCount} queued file
-                {queueOverLimitCount === 1 ? '' : 's'} exceed 100 MB
-              </strong>{' '}
-              (GitHub&rsquo;s per-file limit). They can still upload here for
-              analysis, or split them into ≤ 95 MB parts if you want every raw
-              part pushed directly to GitHub.
-            </span>
-          </div>
-        )}
+                {isRunningBatch && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        pauseRequestedRef.current = true;
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--ink-primary)]"
+                    >
+                      <Pause className="w-3.5 h-3.5" />
+                      <span>Pause</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        abortRequestedRef.current = true;
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium bg-red-50 border border-red-200 text-red-700 hover:bg-red-100"
+                    >
+                      <XCircle className="w-3.5 h-3.5" />
+                      <span>Cancel</span>
+                    </button>
+                  </>
+                )}
 
-        {/* Batch Overall Progress & File Queue */}
-        {queue.length > 0 && (
-          <div className="mt-4 space-y-3">
-            <div className="rounded-md border border-[var(--border-card)] bg-[var(--bg-inset)] p-4 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2 font-medium text-[var(--ink-primary)]">
-                  {queueCompletedCount === queue.length && !isRunningBatch ? (
-                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-teal)] shrink-0" />
-                  ) : (
-                    <FolderUp className="w-4 h-4 text-[var(--accent-teal)] shrink-0" />
-                  )}
+                {queue.length > 0 && !isRunningBatch && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      queueRef.current = [];
+                      setQueue([]);
+                      setBatchMessage('');
+                      setBatchErrorBanner(null);
+                      setSkippedNote(null);
+                      setRetryNote(null);
+                    }}
+                    className="px-3 py-2 rounded-md text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-[var(--border-card)] bg-[var(--bg-surface)]"
+                  >
+                    Clear Queue
+                  </button>
+                )}
+              </div>
+
+              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-5 text-xs text-[var(--ink-secondary)]">
+                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={autoStart}
+                    disabled={isRunningBatch}
+                    onChange={(e) => setAutoStart(e.target.checked)}
+                    className="rounded border-[var(--border-strong)]"
+                  />
                   <span>
-                    {batchMessage ||
-                      `Queued ${queue.length} file(s) (${formatBytes(queueTotalBytes)}) — click Upload All to stream to disk.`}
+                    Auto-start upload immediately when files/folder are picked
                   </span>
-                </div>
-                <span className="font-mono text-[var(--ink-secondary)] tabular-nums">
-                  {queueCompletedCount}/{queue.length} files ·{' '}
-                  {formatBytes(queueUploadedBytes)} /{' '}
-                  {formatBytes(queueTotalBytes)} ({overallPct.toFixed(1)}%)
-                  {isRunningBatch && speedBps > 0
-                    ? ` · ${formatBytes(speedBps)}/s · ETA ${formatEta(etaSeconds)}`
-                    : ''}
+                </label>
+                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={overwrite}
+                    disabled={isRunningBatch}
+                    onChange={(e) => setOverwrite(e.target.checked)}
+                    className="rounded border-[var(--border-strong)]"
+                  />
+                  <span>Force restart from byte 0</span>
+                </label>
+              </div>
+            </div>
+
+            {batchErrorBanner && (
+              <div className="mt-3 rounded-md bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-800 font-mono">
+                Upload error: {batchErrorBanner}
+              </div>
+            )}
+
+            {skippedNote && (
+              <p className="mt-3 text-xs text-[var(--ink-secondary)] font-mono">
+                {skippedNote}
+              </p>
+            )}
+
+            {batchMessage && queue.length === 0 && (
+              <div className="mt-3 rounded-md border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 text-xs text-sky-900">
+                {batchMessage}
+              </div>
+            )}
+
+            {queueOverLimitCount > 0 && (
+              <div className="mt-3 rounded-md bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <span>
+                  <strong>
+                    {queueOverLimitCount} queued file
+                    {queueOverLimitCount === 1 ? '' : 's'} exceed 100 MB
+                  </strong>{' '}
+                  (GitHub&rsquo;s per-file limit). They can still upload here
+                  for live session analysis, or split into ≤ 95 MB parts for
+                  GitHub storage.
                 </span>
               </div>
+            )}
 
-              <div className="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
-                <div
-                  className="h-full bg-[var(--accent-teal)] transition-all duration-200"
-                  style={{ width: `${overallPct}%` }}
-                />
-              </div>
+            {queue.length > 0 && (
+              <div className="mt-4 space-y-3">
+                <div className="rounded-md border border-[var(--border-card)] bg-[var(--bg-inset)] p-4 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 font-medium text-[var(--ink-primary)]">
+                      {queueCompletedCount === queue.length &&
+                      !isRunningBatch ? (
+                        <CheckCircle2 className="w-4 h-4 text-[var(--accent-teal)] shrink-0" />
+                      ) : (
+                        <FolderUp className="w-4 h-4 text-[var(--accent-teal)] shrink-0" />
+                      )}
+                      <span>
+                        {batchMessage ||
+                          `Queued ${queue.length} file(s) (${formatBytes(queueTotalBytes)}).`}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[var(--ink-secondary)] tabular-nums">
+                      {queueCompletedCount}/{queue.length} files ·{' '}
+                      {formatBytes(queueUploadedBytes)} /{' '}
+                      {formatBytes(queueTotalBytes)} ({overallPct.toFixed(1)}%)
+                      {isRunningBatch && speedBps > 0
+                        ? ` · ${formatBytes(speedBps)}/s · ETA ${formatEta(etaSeconds)}`
+                        : ''}
+                    </span>
+                  </div>
 
-              {retryNote && (
-                <p className="text-[11px] font-mono text-[var(--accent-amber)]">
-                  {retryNote}
-                </p>
-              )}
-            </div>
+                  <div className="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                    <div
+                      className="h-full bg-[var(--accent-teal)] transition-all duration-200"
+                      style={{ width: `${overallPct}%` }}
+                    />
+                  </div>
 
-            {/* Individual Queued Files Table */}
-            <div className="max-h-[280px] overflow-y-auto rounded-md border border-[var(--border-card)]">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead className="sticky top-0 z-10">
-                  <tr className="bg-[var(--bg-inset)] border-b border-[var(--border-card)] text-[var(--ink-secondary)] font-mono uppercase tracking-wider text-[10px]">
-                    <th className="py-2 px-3">Queued File / Folder Path</th>
-                    <th className="py-2 px-3 text-right">Size / GitHub</th>
-                    <th className="py-2 px-3 w-44">Progress</th>
-                    <th className="py-2 px-3">Status</th>
-                    <th className="py-2 px-2 text-right" />
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">
-                  {queue.map((item) => {
-                    const pct =
-                      item.sizeBytes > 0
-                        ? Math.min(
-                            100,
-                            (item.uploadedBytes / item.sizeBytes) * 100,
-                          )
-                        : 0;
-                    const overGithub = item.sizeBytes > GITHUB_MAX_FILE_BYTES;
-                    return (
-                      <tr
-                        key={item.id}
-                        className="hover:bg-[var(--bg-surface-hover)]"
-                      >
-                        <td className="py-2 px-3 font-mono text-[var(--ink-primary)] break-all">
-                          {item.relativePath}
-                          {item.errorMsg && (
-                            <div className="text-[10px] text-[var(--accent-red)] mt-0.5">
-                              {item.errorMsg}
-                            </div>
-                          )}
-                        </td>
-                        <td className="py-2 px-3 text-right font-mono text-[var(--ink-secondary)] whitespace-nowrap">
-                          <div>{formatBytes(item.sizeBytes)}</div>
-                          <div
-                            className={`text-[10px] ${
-                              overGithub
-                                ? 'text-amber-700 font-semibold'
-                                : 'text-sky-700'
-                            }`}
-                          >
-                            {overGithub ? '> 100 MB' : '≤ 100 MB OK'}
-                          </div>
-                        </td>
-                        <td className="py-2 px-3">
-                          <div className="flex items-center gap-2">
-                            <div className="flex-1 h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                              <div
-                                className={`h-full transition-all ${
-                                  item.status === 'error'
-                                    ? 'bg-[var(--accent-red)]'
-                                    : 'bg-[var(--accent-teal)]'
-                                }`}
-                                style={{ width: `${pct}%` }}
-                              />
-                            </div>
-                            <span className="font-mono text-[10px] text-[var(--ink-muted)] w-9 text-right">
-                              {pct.toFixed(0)}%
-                            </span>
-                          </div>
-                        </td>
-                        <td className="py-2 px-3 whitespace-nowrap">
-                          <span
-                            className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono uppercase border ${
-                              item.status === 'completed'
-                                ? 'bg-sky-100 text-sky-900 border-sky-300 font-semibold'
-                                : item.status === 'uploading'
-                                  ? 'bg-blue-50 text-blue-800 border-blue-200 font-semibold'
-                                  : item.status === 'error'
-                                    ? 'bg-red-50 text-red-700 border-red-200 font-semibold'
-                                    : item.status === 'paused'
-                                      ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                      : 'bg-slate-100 text-slate-600 border-slate-200'
-                            }`}
-                          >
-                            {item.status}
-                          </span>
-                        </td>
-                        <td className="py-2 px-2 text-right">
-                          {!isRunningBatch && (
-                            <button
-                              type="button"
-                              aria-label={`Remove ${item.relativePath} from queue`}
-                              onClick={() =>
-                                setQueue((prev) =>
-                                  prev.filter((q) => q.id !== item.id),
-                                )
-                              }
-                              className="p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                        </td>
+                  {retryNote && (
+                    <p className="text-[11px] font-mono text-[var(--accent-amber)]">
+                      {retryNote}
+                    </p>
+                  )}
+                </div>
+
+                <div className="max-h-[280px] overflow-y-auto rounded-md border border-[var(--border-card)]">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 z-10">
+                      <tr className="bg-[var(--bg-inset)] border-b border-[var(--border-card)] text-[var(--ink-secondary)] font-mono uppercase tracking-wider text-[10px]">
+                        <th className="py-2 px-3">Queued File / Path</th>
+                        <th className="py-2 px-3 text-right">Size / GitHub</th>
+                        <th className="py-2 px-3 w-44">Progress</th>
+                        <th className="py-2 px-3">Status</th>
+                        <th className="py-2 px-2 text-right" />
                       </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">
+                      {queue.map((item) => {
+                        const pct =
+                          item.sizeBytes > 0
+                            ? Math.min(
+                                100,
+                                (item.uploadedBytes / item.sizeBytes) * 100,
+                              )
+                            : 0;
+                        const overGithub =
+                          item.sizeBytes > GITHUB_MAX_FILE_BYTES;
+                        return (
+                          <tr
+                            key={item.id}
+                            className="hover:bg-[var(--bg-surface-hover)]"
+                          >
+                            <td className="py-2 px-3 font-mono text-[var(--ink-primary)] break-all">
+                              {item.relativePath}
+                              {item.errorMsg && (
+                                <div className="text-[10px] text-[var(--accent-red)] mt-0.5">
+                                  {item.errorMsg}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono text-[var(--ink-secondary)] whitespace-nowrap">
+                              <div>{formatBytes(item.sizeBytes)}</div>
+                              <div
+                                className={`text-[10px] ${
+                                  overGithub
+                                    ? 'text-amber-700 font-semibold'
+                                    : 'text-sky-700'
+                                }`}
+                              >
+                                {overGithub ? '> 100 MB' : '≤ 100 MB OK'}
+                              </div>
+                            </td>
+                            <td className="py-2 px-3">
+                              <div className="flex items-center gap-2">
+                                <div className="flex-1 h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                                  <div
+                                    className={`h-full transition-all ${
+                                      item.status === 'error'
+                                        ? 'bg-[var(--accent-red)]'
+                                        : 'bg-[var(--accent-teal)]'
+                                    }`}
+                                    style={{ width: `${pct}%` }}
+                                  />
+                                </div>
+                                <span className="font-mono text-[10px] text-[var(--ink-muted)] w-9 text-right">
+                                  {pct.toFixed(0)}%
+                                </span>
+                              </div>
+                            </td>
+                            <td className="py-2 px-3 whitespace-nowrap">
+                              <span
+                                className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono uppercase border ${
+                                  item.status === 'completed'
+                                    ? 'bg-sky-100 text-sky-900 border-sky-300 font-semibold'
+                                    : item.status === 'uploading'
+                                      ? 'bg-blue-50 text-blue-800 border-blue-200 font-semibold'
+                                      : item.status === 'error'
+                                        ? 'bg-red-50 text-red-700 border-red-200 font-semibold'
+                                        : item.status === 'paused'
+                                          ? 'bg-amber-50 text-amber-800 border-amber-200'
+                                          : 'bg-slate-100 text-slate-600 border-slate-200'
+                                }`}
+                              >
+                                {item.status}
+                              </span>
+                            </td>
+                            <td className="py-2 px-2 text-right">
+                              {!isRunningBatch && (
+                                <button
+                                  type="button"
+                                  aria-label={`Remove ${item.relativePath} from queue`}
+                                  onClick={() =>
+                                    setQueue((prev) =>
+                                      prev.filter((q) => q.id !== item.id),
+                                    )
+                                  }
+                                  className="p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </section>
 
-      {/* Section 2: Active Session Upload Staging Folder */}
+      {/* Section 2: Active Unified Hub Directory (/data/gridded_imd) */}
       <section className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-card)] p-5">
         <SectionHeading
-          title={`2. Live Session Upload Staging (/${folderPath})`}
-          subtitle="Newly uploaded files in this active server session appear here immediately after disk verification. Reply 'Done' in chat as soon as your files appear here so I can commit them permanently."
+          title={`2. Active Data Hub Directory (/${folderPath})`}
+          subtitle="Every dataset synced from your designated Google Drive folder or uploaded locally is stored here with its subfolders intact, auto-categorized by type, and directly readable at /api/gridded/read?path=<file>."
           action={
             <div className="flex items-center gap-2">
               <button
@@ -1354,7 +1289,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
               >
                 <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
                 <span>
-                  {testingUpload ? 'Testing…' : 'Test Upload Connection'}
+                  {testingUpload ? 'Testing…' : 'Test Hub Write'}
                 </span>
               </button>
               <button
@@ -1378,7 +1313,6 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
           </div>
         )}
 
-        {/* Partial / In-Progress Uploads on Disk */}
         {inProgressDisk.length > 0 && (
           <div className="mb-4 rounded-md border border-amber-200 bg-amber-50/70 p-3.5 space-y-2">
             <div className="text-xs font-semibold text-amber-900">
@@ -1409,58 +1343,71 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
           </div>
         )}
 
-        {/* Portal Filter Strip for Section 2 */}
+        {/* Auto-Detected Data Category Filter Strip */}
         {files.length > 0 && (
           <div className="mb-3 flex flex-wrap items-center gap-1.5">
             {(
               [
-                { id: 'all' as const, label: `All (${files.length})` },
+                { id: 'all' as const, label: 'All Data' },
                 {
                   id: 'imd_tmax' as const,
-                  label: `IMD Tmax (${tmaxStoredCount})`,
+                  label: DATA_CATEGORY_LABELS.imd_tmax,
                 },
                 {
-                  id: 'gridded_parts' as const,
-                  label: `Gridded Parts (${partsStoredCount})`,
+                  id: 'gridded_rain' as const,
+                  label: DATA_CATEGORY_LABELS.gridded_rain,
+                },
+                {
+                  id: 'climate_index' as const,
+                  label: DATA_CATEGORY_LABELS.climate_index,
+                },
+                {
+                  id: 'traditional_knowledge' as const,
+                  label: DATA_CATEGORY_LABELS.traditional_knowledge,
                 },
                 {
                   id: 'general' as const,
-                  label: `Other (${otherStoredCount})`,
+                  label: DATA_CATEGORY_LABELS.general,
                 },
               ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStagedFilter(tab.id)}
-                className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-colors ${
-                  stagedFilter === tab.id
-                    ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)] font-semibold'
-                    : 'bg-[var(--bg-inset)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+            ).map((tab) => {
+              const count = stagedCategoryCounts[tab.id];
+              if (tab.id !== 'all' && count === 0) return null;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStagedCategoryFilter(tab.id)}
+                  className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-colors ${
+                    stagedCategoryFilter === tab.id
+                      ? 'bg-[var(--bg-surface-active)] border-[var(--border-strong)] text-[var(--ink-primary)] font-semibold'
+                      : 'bg-[var(--bg-inset)] border-[var(--border-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  {tab.label} ({count})
+                </button>
+              );
+            })}
           </div>
         )}
 
         {loadingList && files.length === 0 ? (
           <p className="text-xs text-[var(--ink-muted)] py-4">
-            Listing live upload folder…
+            Listing active data hub directory…
           </p>
         ) : filteredStagedFiles.length === 0 ? (
           <div className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-5 text-center text-xs text-[var(--ink-muted)]">
             <HardDrive className="w-6 h-6 mx-auto mb-2 text-[var(--ink-subtle)]" />
             {files.length === 0 ? (
               <>
-                No new files staged in{' '}
-                <span className="font-mono">/{folderPath}</span> in this server
-                session yet. (Your {permanentFiles.length} previously integrated
-                datasets are already permanently stored in Section 3 below.)
+                No files synced into{' '}
+                <span className="font-mono">/{folderPath}</span> in this live
+                session yet. Sign in to your designated Google Drive folder
+                above and click <strong>Sync</strong> to pull all datasets in
+                one click.
               </>
             ) : (
-              <>No staged files match the selected portal filter.</>
+              <>No synced files match this data category filter.</>
             )}
           </div>
         ) : (
@@ -1468,7 +1415,8 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-[var(--bg-inset)] border-b border-[var(--border-card)] text-[var(--ink-secondary)] font-mono uppercase tracking-wider text-[10px]">
-                  <th className="py-2.5 px-3">Path in Folder</th>
+                  <th className="py-2.5 px-3">Path in Hub</th>
+                  <th className="py-2.5 px-3">Data Type</th>
                   <th className="py-2.5 px-3 text-right">Size / GitHub</th>
                   <th className="py-2.5 px-3">Modified</th>
                   <th className="py-2.5 px-3 text-right">Actions</th>
@@ -1477,6 +1425,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
               <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">
                 {filteredStagedFiles.map((item) => {
                   const overGithub = item.sizeBytes > GITHUB_MAX_FILE_BYTES;
+                  const category = classifyDataCategory(item.name);
                   return (
                     <tr
                       key={item.name}
@@ -1487,6 +1436,11 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
                           <FileSpreadsheet className="w-3.5 h-3.5 text-[var(--accent-teal)] shrink-0" />
                           <span className="break-all">{item.name}</span>
                         </div>
+                      </td>
+                      <td className="py-2.5 px-3 whitespace-nowrap">
+                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--bg-inset)] border border-[var(--border-card)] text-[var(--ink-secondary)]">
+                          {DATA_CATEGORY_LABELS[category]}
+                        </span>
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono text-[var(--ink-secondary)] whitespace-nowrap">
                         <div>{formatBytes(item.sizeBytes)}</div>
@@ -1503,50 +1457,50 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
                       <td className="py-2.5 px-3 font-mono text-[var(--ink-muted)] whitespace-nowrap">
                         {new Date(item.modifiedAt).toLocaleString()}
                       </td>
-                    <td className="py-2.5 px-3 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => void handleInspect(item.name)}
-                          disabled={inspectingFile === item.name}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--border-card)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-active)] text-[var(--ink-primary)] text-[11px] font-medium"
-                        >
-                          <Eye className="w-3 h-3 text-[var(--accent-teal)]" />
-                          <span>
-                            {inspectingFile === item.name
-                              ? 'Reading…'
-                              : 'Inspect'}
-                          </span>
-                        </button>
-                        {confirmDeleteName === item.name ? (
-                          <>
-                            <button
-                              type="button"
-                              disabled={deletingName === item.name}
-                              onClick={() => void handleDelete(item.name)}
-                              className="px-2 py-1 rounded bg-red-600 text-white text-[11px] font-medium hover:bg-red-700"
-                            >
-                              Confirm
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteName(null)}
-                              className="px-2 py-1 rounded border border-[var(--border-card)] text-[var(--ink-secondary)] text-[11px]"
-                            >
-                              Cancel
-                            </button>
-                          </>
-                        ) : (
+                      <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5">
                           <button
                             type="button"
-                            onClick={() => setConfirmDeleteName(item.name)}
-                            aria-label={`Delete ${item.name}`}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[var(--border-card)] bg-[var(--bg-surface)] hover:border-red-300 hover:text-red-700 text-[var(--ink-muted)] text-[11px]"
+                            onClick={() => void handleInspect(item.name)}
+                            disabled={inspectingFile === item.name}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--border-card)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-active)] text-[var(--ink-primary)] text-[11px] font-medium"
                           >
-                            <Trash2 className="w-3 h-3" />
+                            <Eye className="w-3 h-3 text-[var(--accent-teal)]" />
+                            <span>
+                              {inspectingFile === item.name
+                                ? 'Reading…'
+                                : 'Inspect'}
+                            </span>
                           </button>
-                        )}
-                      </div>
+                          {confirmDeleteName === item.name ? (
+                            <>
+                              <button
+                                type="button"
+                                disabled={deletingName === item.name}
+                                onClick={() => void handleDelete(item.name)}
+                                className="px-2 py-1 rounded bg-red-600 text-white text-[11px] font-medium hover:bg-red-700"
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteName(null)}
+                                className="px-2 py-1 rounded border border-[var(--border-card)] text-[var(--ink-secondary)] text-[11px]"
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteName(item.name)}
+                              aria-label={`Delete ${item.name}`}
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[var(--border-card)] bg-[var(--bg-surface)] hover:border-red-300 hover:text-red-700 text-[var(--ink-muted)] text-[11px]"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   );
@@ -1556,7 +1510,6 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
           </div>
         )}
 
-        {/* Constant-memory Head Inspector Panel */}
         {inspectError && (
           <div className="mt-4 rounded-md bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700">
             {inspectError}
@@ -1601,7 +1554,7 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
       <section className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-card)] p-5">
         <SectionHeading
           title={`3. Permanently Stored App & GitHub Datasets (${permanentFiles.length} files · ${formatBytes(totalPermanentBytes)})`}
-          subtitle="All CSV and JSON datasets permanently stored in /public/assets/aistudio (survive container restarts and push directly to GitHub), including the IMD 0.25° gridded extracts and NOAA ENSO/IOD indices."
+          subtitle="All CSV and JSON datasets permanently committed inside /public/assets/aistudio (survive container restarts and push directly to GitHub)."
           action={
             <button
               type="button"
@@ -1609,7 +1562,9 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--bg-inset)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-card)] text-[var(--ink-primary)]"
             >
               <Database className="w-3.5 h-3.5 text-[var(--accent-teal)]" />
-              <span>{showPermanentList ? 'Hide File List' : 'View All Stored Files'}</span>
+              <span>
+                {showPermanentList ? 'Hide File List' : 'View All Stored Files'}
+              </span>
             </button>
           }
         />
@@ -1627,7 +1582,9 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
               <table className="w-full text-left border-collapse text-xs">
                 <thead className="sticky top-0 z-10">
                   <tr className="bg-[var(--bg-inset)] border-b border-[var(--border-card)] text-[var(--ink-secondary)] font-mono uppercase tracking-wider text-[10px]">
-                    <th className="py-2 px-3">Dataset File (/public/assets/aistudio)</th>
+                    <th className="py-2 px-3">
+                      Dataset File (/public/assets/aistudio)
+                    </th>
                     <th className="py-2 px-3 text-right">Size</th>
                   </tr>
                 </thead>
@@ -1652,21 +1609,19 @@ export function DataUploadFolderPage({ lang }: { lang: Language }) {
         )}
       </section>
 
-      <NoticeBox variant="warning">
+      <NoticeBox variant="info">
         <strong className="block text-[var(--ink-primary)] mb-1">
-          Why /data/gridded_imd Resets After Preview Restarts
+          One Designated Folder Workflow Across Restarts
         </strong>
-        AI Studio runs the live preview inside a Cloud Run container whose
-        runtime disk resets whenever the preview restarts or goes idle (every
-        ~10–15 min of inactivity). Only files saved into the workspace snapshot
-        by an agent turn (such as the {permanentFiles.length} datasets in
-        Section 3) stay permanently across restarts and push to GitHub.{' '}
-        <strong>
-          After uploading files into Section 2, immediately reply &ldquo;Done&rdquo;
-          in chat
-        </strong>{' '}
-        before refreshing or waiting so I can read them straight from disk and
-        save the integrated results permanently.
+        Keep all your datasets—IMD Tmax `.csv`, gridded rainfall parts, NOAA
+        climate indices, and traditional knowledge tables—inside your single
+        designated Google Drive folder. Whenever a preview session restarts,
+        click <strong>Sign in with Google</strong> and{' '}
+        <strong>Sync Unstaged Files</strong> to repopulate{' '}
+        <span className="font-mono">/{folderPath}</span> immediately, or reply{' '}
+        <strong>&ldquo;Done&rdquo;</strong> in chat to commit selected datasets
+        permanently into <span className="font-mono">/public/assets/aistudio</span>{' '}
+        for GitHub sync.
       </NoticeBox>
     </div>
   );

@@ -3,6 +3,9 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import fs from 'fs';
 import fsp from 'fs/promises';
 import path from 'path';
+import { Readable } from 'stream';
+import { pipeline } from 'stream/promises';
+import type { ReadableStream as NodeWebReadableStream } from 'stream/web';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 
@@ -525,17 +528,20 @@ async function startServer(): Promise<void> {
   const app = express();
   app.set('trust proxy', 1);
 
-  // Prevent browser or proxy caching on all gridded storage API endpoints
-  app.use('/api/gridded', (_req: Request, res: Response, next: NextFunction) => {
-    res.setHeader(
-      'Cache-Control',
-      'no-store, no-cache, must-revalidate, proxy-revalidate',
-    );
-    res.setHeader('Pragma', 'no-cache');
-    res.setHeader('Expires', '0');
-    res.setHeader('Surrogate-Control', 'no-store');
-    next();
-  });
+  // Prevent browser or proxy caching on all gridded & Google Drive storage API endpoints
+  app.use(
+    ['/api/gridded', '/api/drive'],
+    (_req: Request, res: Response, next: NextFunction) => {
+      res.setHeader(
+        'Cache-Control',
+        'no-store, no-cache, must-revalidate, proxy-revalidate',
+      );
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      res.setHeader('Surrogate-Control', 'no-store');
+      next();
+    },
+  );
 
   // 1. List files in /data/gridded_imd (including uploaded subfolders & in-progress partials)
   app.get('/api/gridded/files', async (_req: Request, res: Response) => {
@@ -944,6 +950,183 @@ async function startServer(): Promise<void> {
       }
     },
   );
+
+  // 9. Stream a file directly from Google Drive into the unified /data/gridded_imd folder using client Bearer token
+  app.post(
+    '/api/drive/pull',
+    express.json({ limit: '64kb' }),
+    requireSameOriginMutation,
+    async (req: Request, res: Response) => {
+      const authHeader = req.header('authorization') || '';
+      if (!authHeader.startsWith('Bearer ') || authHeader.length < 20) {
+        res
+          .status(401)
+          .json({ error: 'Missing Google Drive Bearer access token.' });
+        return;
+      }
+
+      const fileId = typeof req.body?.fileId === 'string' ? req.body.fileId.trim() : '';
+      const rawFilename =
+        typeof req.body?.filename === 'string' ? req.body.filename.trim() : '';
+      const rawRelativePath =
+        typeof req.body?.relativePath === 'string'
+          ? req.body.relativePath.trim()
+          : '';
+      const mimeType =
+        typeof req.body?.mimeType === 'string' ? req.body.mimeType.trim() : '';
+      const rawSubfolder =
+        typeof req.body?.subfolder === 'string' ? req.body.subfolder.trim() : '';
+
+      if (!/^[a-zA-Z0-9_-]{8,128}$/.test(fileId)) {
+        res.status(400).json({ error: 'Invalid Google Drive fileId.' });
+        return;
+      }
+
+      const isGoogleSheet =
+        mimeType === 'application/vnd.google-apps.spreadsheet';
+
+      let combinedRel = '';
+      if (rawRelativePath) {
+        combinedRel = rawRelativePath;
+      } else {
+        const targetFilename = path.basename(rawFilename || `drive_${fileId}.csv`);
+        const allowedSubfolders = new Set(['', 'imd_tmax', 'gridded_parts']);
+        if (!allowedSubfolders.has(rawSubfolder)) {
+          res.status(400).json({ error: 'Invalid target subfolder.' });
+          return;
+        }
+        combinedRel = rawSubfolder
+          ? `${rawSubfolder}/${targetFilename}`
+          : targetFilename;
+      }
+
+      if (isGoogleSheet && !combinedRel.toLowerCase().endsWith('.csv')) {
+        combinedRel = `${combinedRel}.csv`;
+      }
+
+      const resolved = resolveSafeGriddedPath(combinedRel);
+      if (!resolved) {
+        res.status(400).json({
+          error: `Unsupported or unsafe path "${combinedRel}". Allowed data formats: .csv, .tsv, .txt, .json, .gz, .zip, .nc, .parquet, .grd, .001+ parts.`,
+        });
+        return;
+      }
+
+      await ensureGriddedDir();
+      const tempPartPath = path.resolve(
+        GRIDDED_DIR,
+        `${flatKeyFor(resolved.safeName)}.${crypto.randomUUID()}.part`,
+      );
+      if (!tempPartPath.startsWith(GRIDDED_DIR + path.sep)) {
+        res.status(400).json({ error: 'Invalid staging path.' });
+        return;
+      }
+
+      try {
+        const driveUrl = isGoogleSheet
+          ? `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}/export?mimeType=text%2Fcsv`
+          : `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&supportsAllDrives=true`;
+
+        const driveRes = await fetch(driveUrl, {
+          headers: { Authorization: authHeader },
+        });
+
+        if (driveRes.status === 401) {
+          res.status(401).json({
+            error:
+              'Google Drive session expired (401). Please click Sign in with Google again.',
+          });
+          return;
+        }
+
+        if (!driveRes.ok || !driveRes.body) {
+          const errText = await driveRes.text().catch(() => '');
+          res.status(driveRes.status >= 400 ? driveRes.status : 502).json({
+            error: `Google Drive download failed (HTTP ${driveRes.status})${errText ? `: ${errText.slice(0, 180)}` : ''}`,
+          });
+          return;
+        }
+
+        await fsp.mkdir(path.dirname(resolved.resolvedPath), {
+          recursive: true,
+        });
+        const nodeStream = Readable.fromWeb(
+          driveRes.body as unknown as NodeWebReadableStream,
+        );
+        await pipeline(nodeStream, fs.createWriteStream(tempPartPath));
+
+        try {
+          await fsp.rename(tempPartPath, resolved.resolvedPath);
+        } catch (renameErr: unknown) {
+          const code =
+            renameErr && typeof renameErr === 'object' && 'code' in renameErr
+              ? String((renameErr as { code?: unknown }).code)
+              : '';
+          if (code === 'EXDEV') {
+            await fsp.copyFile(tempPartPath, resolved.resolvedPath);
+            await fsp.unlink(tempPartPath);
+          } else {
+            throw renameErr;
+          }
+        }
+
+        const verified = await fsp.stat(resolved.resolvedPath);
+        const snapshot = await getFolderSnapshot();
+        res.json({
+          ok: true,
+          name: resolved.safeName,
+          sizeBytes: verified.size,
+          relativePath: `data/gridded_imd/${resolved.safeName}`,
+          files: snapshot.files,
+          inProgress: snapshot.inProgress,
+          permanentFiles: snapshot.permanentFiles,
+          freeBytes: snapshot.freeBytes,
+        });
+      } catch (err) {
+        try {
+          await fsp.unlink(tempPartPath);
+        } catch {
+          // ignore cleanup errors
+        }
+        res.status(500).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Failed to stream file from Google Drive.',
+        });
+      }
+    },
+  );
+
+  // 10. Read/stream any file from the designated /data/gridded_imd folder so any page or analysis module can use it directly
+  app.get('/api/gridded/read', async (req: Request, res: Response) => {
+    try {
+      const rawPath = typeof req.query.path === 'string' ? req.query.path : '';
+      const resolved = resolveSafeGriddedPath(rawPath);
+      if (!resolved) {
+        res.status(400).json({ error: 'Invalid data path.' });
+        return;
+      }
+      const st = await fsp.stat(resolved.resolvedPath);
+      if (!st.isFile()) {
+        res.status(404).json({ error: 'File not found.' });
+        return;
+      }
+      const ext = path.extname(resolved.resolvedPath).toLowerCase();
+      if (ext === '.json') res.type('application/json; charset=utf-8');
+      else if (ext === '.csv') res.type('text/csv; charset=utf-8');
+      else if (ext === '.tsv' || ext === '.txt' || ext === '.md')
+        res.type('text/plain; charset=utf-8');
+      else res.type('application/octet-stream');
+
+      res.setHeader('Content-Length', String(st.size));
+      fs.createReadStream(resolved.resolvedPath).pipe(res);
+    } catch (err) {
+      res.status(404).json({
+        error: err instanceof Error ? err.message : 'File not found.',
+      });
+    }
+  });
 
   if (!IS_PROD) {
     const vite = await createViteServer({

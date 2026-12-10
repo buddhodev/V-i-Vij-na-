@@ -172,8 +172,15 @@ export function Sidebar({
               <button
                 key={code}
                 type="button"
+                lang={code}
                 onClick={() => onChangeLang(code)}
                 className={`py-1.5 px-1.5 rounded text-xs font-medium whitespace-nowrap transition-colors ${
+                  code === 'hi'
+                    ? 'font-indic-hi text-[13px]'
+                    : code === 'sa'
+                      ? 'font-indic-sa text-[13px]'
+                      : ''
+                } ${
                   lang === code
                     ? 'bg-[var(--bg-surface-active)] text-[var(--ink-primary)] border border-[var(--border-strong)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent'

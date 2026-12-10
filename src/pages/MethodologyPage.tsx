@@ -95,10 +95,10 @@ export function MethodologyPage({
       evaluated: true,
       description:
         lang === 'hi'
-          ? '12 ग्रंथों (2,600 नियम; गैर-खगोलीय संकेत बाहर) से 20 शुद्ध खगोलीय नियम IITM 1813–2006 के 8 क्षेत्रों (160 परीक्षण), 1871–2016, IMD इंदौर के 610 दैनिक JJAS दिनों (7 परीक्षण), तथा मावलुह (1081–1906 CE) व सहिया (500–2006 CE) पुराजलवायु δ¹⁸O श्रृंखलाओं (14 पूर्व-वाद्य दीर्घकालीन परीक्षण, U/Th आयु-त्रुटि संवेदनशीलता सहित) पर जाँचे गए।'
+          ? '13 ग्रंथों (2,619 नियम; गैर-खगोलीय संकेत बाहर) से 20 शुद्ध खगोलीय नियम IITM 1813–2006 के 8 क्षेत्रों (160 परीक्षण), 1871–2016, IMD इंदौर के 610 दैनिक JJAS दिनों (7 परीक्षण), तथा मावलुह (1081–1906 CE) व सहिया (500–2006 CE) पुराजलवायु δ¹⁸O श्रृंखलाओं (14 पूर्व-वाद्य दीर्घकालीन परीक्षण, U/Th आयु-त्रुटि संवेदनशीलता सहित) पर जाँचे गए।'
           : lang === 'sa'
-            ? 'द्वादशभ्यः ग्रन्थेभ्यः (2,600 नियमाः) २० शुद्धखगोलनियमाः IITM 1813–2006 अष्टक्षेत्रेषु (160 परीक्षणानि), IMD इन्दौर-६१० JJAS दिनेषु (7 परीक्षणानि), तथा मावलुह-सहिया-पुराजलवायु-श्रृङ्खलासु (14 दीर्घकालीन-परीक्षणानि) परीक्षिताः।'
-            : '20 strictly pre-31-May pure astronomical rules across 12 corpora (2,600 catalogued rules; non-astro terms strictly excluded/logged) evaluated on all 8 IITM 1813–2006 regions (160 locked tests, m_global = 2,560) and Homogeneous All-India (1871–2016), plus 7 daily rules on 610 IMD Indore JJAS days (2020–2024) and 14 long-horizon pre-instrumental tests on Mawmluh (1081–1906 CE) & Sahiya (500–2006 CE) speleothem δ¹⁸O records (with 1,000-rep circular shift, 10-yr block bootstrap, 200-rep U/Th age-jitter sensitivity, and BH-FDR).',
+            ? 'त्रयोदशभ्यः ग्रन्थेभ्यः (2,619 नियमाः) २० शुद्धखगोलनियमाः IITM 1813–2006 अष्टक्षेत्रेषु (160 परीक्षणानि), IMD इन्दौर-६१० JJAS दिनेषु (7 परीक्षणानि), तथा मावलुह-सहिया-पुराजलवायु-श्रृङ्खलासु (14 दीर्घकालीन-परीक्षणानि) परीक्षिताः।'
+            : '20 strictly pre-31-May pure astronomical rules across 13 corpora (2,619 catalogued rules; non-astro terms strictly excluded/logged) evaluated on all 8 IITM 1813–2006 regions (160 locked tests, m_global = 2,560) and Homogeneous All-India (1871–2016), plus 7 daily rules on 610 IMD Indore JJAS days (2020–2024) and 14 long-horizon pre-instrumental tests on Mawmluh (1081–1906 CE) & Sahiya (500–2006 CE) speleothem δ¹⁸O records (with 1,000-rep circular shift, 10-yr block bootstrap, 200-rep U/Th age-jitter sensitivity, and BH-FDR).',
     },
     {
       step: 6,
@@ -180,9 +180,9 @@ export function MethodologyPage({
       'खगोल-एब्लेशन-प्रतिरूपाः अधुना १६ पूर्व-३१-मई निरयणलक्षणानि ३०-बीज-यादृच्छिकनियन्त्रणेन सह परीक्षन्ते, यत्र जलवायुमाध्यात् सामान्यलाभः न दृष्टः; ENSO/IOD दत्तांशः अद्यापि न प्रदत्तः।',
     ],
     [
-      'The 2,600 astronomical rules span 12 uploaded corpora. Across 160 locked rule-region tests on all 8 IITM 1813–2006 regions (m_global = 2,560), 20 tests on Homogeneous All-India 1871–2016 (m = 320), 7 daily tests on IMD Indore District (610 JJAS days), 14 pre-instrumental speleothem tests, 8 Kerala onset timing tests (1870–2026), and 18 Traditional-to-Modern IMD residual-correction tests, 0 rules survive BH-FDR. Adding traditional indicators to modern IMD All-India LRF forecasts degrades OOS RMSE (8.05% → 8.85–9.50% LPA). Source audit: MANPUR(TAPPA) had 0 rows; SAH-A/SAH-B were chronology-only; pre-1901 Kerala onset (1870–1900) is reconstructed by Ananthakrishnan & Soman (1989).',
-      '2,600 खगोलीय नियम 12 ग्रंथों से हैं। IITM 1813–2006 (160), 1871–2016 (20), IMD इंदौर दैनिक (7), पुराजलवायु (14), केरल आगमन (8), और आधुनिक IMD अवशिष्ट-सुधार परीक्षणों (18) में 0 नियम BH-FDR में उत्तीर्ण हुए। आधुनिक IMD वर्षा पूर्वानुमान में पारंपरिक संकेतक जोड़ने से OOS RMSE बिगड़ता है (8.05% → 8.85–9.50%)।',
-      '2,600 खगोलनियमाः द्वादशभ्यः ग्रन्थेभ्यः गृहीताः। IITM 1813–2006 (160), 1871–2016 (20), IMD इन्दौर (7), पुराजलवायु (14), केरल-आगमन (8), तथा आधुनिक-IMD अवशिष्ट-संशोधनपरीक्षणेषु (18) ० नियमः BH-FDR प्राप्तवान्।',
+      'The 2,619 astronomical rules span 13 uploaded corpora. Across 160 locked rule-region tests on all 8 IITM 1813–2006 regions (m_global = 2,560), 20 tests on Homogeneous All-India 1871–2016 (m = 320), 7 daily tests on IMD Indore District (610 JJAS days), 14 pre-instrumental speleothem tests, 8 Kerala onset timing tests (1870–2026), and 18 Traditional-to-Modern IMD residual-correction tests, 0 rules survive BH-FDR. Adding traditional indicators to modern IMD All-India LRF forecasts degrades OOS RMSE (8.05% → 8.85–9.50% LPA). Source audit: MANPUR(TAPPA) had 0 rows; SAH-A/SAH-B were chronology-only; pre-1901 Kerala onset (1870–1900) is reconstructed by Ananthakrishnan & Soman (1989).',
+      '2,619 खगोलीय नियम 13 ग्रंथों से हैं। IITM 1813–2006 (160), 1871–2016 (20), IMD इंदौर दैनिक (7), पुराजलवायु (14), केरल आगमन (8), और आधुनिक IMD अवशिष्ट-सुधार परीक्षणों (18) में 0 नियम BH-FDR में उत्तीर्ण हुए। आधुनिक IMD वर्षा पूर्वानुमान में पारंपरिक संकेतक जोड़ने से OOS RMSE बिगड़ता है (8.05% → 8.85–9.50%)।',
+      '2,619 खगोलनियमाः त्रयोदशभ्यः ग्रन्थेभ्यः गृहीताः। IITM 1813–2006 (160), 1871–2016 (20), IMD इन्दौर (7), पुराजलवायु (14), केरल-आगमन (8), तथा आधुनिक-IMD अवशिष्ट-संशोधनपरीक्षणेषु (18) ० नियमः BH-FDR प्राप्तवान्।',
     ],
     [
       'Map marker positions are schematic; the India map uses a complete schematic reference outline (including Jammu & Kashmir and Ladakh).',
@@ -373,21 +373,21 @@ export function MethodologyPage({
           <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-semibold text-[var(--ink-primary)] text-[15px]">
-                Classical Astronomical Rule Corpus (12 Texts)
+                Classical Astronomical Rule Corpus (13 Texts)
               </span>
               <span className="font-mono text-xs text-[var(--accent-teal)] tabular-nums">
                 {ruleCount.toLocaleString()} rules
               </span>
             </div>
             <p className="text-sm text-[var(--ink-body)] leading-relaxed">
-              Astronomical monsoon &amp; crop rules across 12 uploaded texts:
+              Astronomical monsoon &amp; crop rules across 13 uploaded texts:
               Kṛṣi Parāśara (18), Bṛhat Saṃhitā (200), Nāradīya Mayūracitra
               (205), Narapati Jayacaryā (56), Gārgī Saṃhitā (95), Gurusaṃhitā
               (252), Meghamālā (387), Meghamahodaya (517), Kādambinī (735),
-              Rājasthānī Proverbs (73), Śārdūlakarṇāvadāna (35), and ICAR/CRIDA
-              ITK (27). Mixed rules have wind, cloud, lightning, halo, animal
-              &amp; plant clauses explicitly logged and excluded during
-              hypothesis testing.
+              Rājasthānī Proverbs (73), Khanār Bacan (19), Śārdūlakarṇāvadāna
+              (35), and ICAR/CRIDA ITK (27). Mixed rules have wind, cloud,
+              lightning, halo, animal &amp; plant clauses explicitly logged and
+              excluded during hypothesis testing.
             </p>
           </div>
           <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg p-5 space-y-2 md:col-span-2">

@@ -615,11 +615,33 @@ export function TraditionalKnowledgePage({
                     <ChevronDown className="w-4 h-4" />
                   )}
                 </button>
-                {verseOpen && (
-                  <pre className="mt-2.5 p-3.5 rounded-md bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[15px] leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap font-sans">
-                    {activeRule.verse || '—'}
-                  </pre>
-                )}
+                {verseOpen && (() => {
+                  const verseText = activeRule.verse || '—';
+                  const isBengali =
+                    /[\u0980-\u09FF]/.test(verseText) ||
+                    activeRule.corpus === 'Khanār Bacan';
+                  const isHindiFolk =
+                    !isBengali &&
+                    activeRule.corpus === 'Rājasthānī Proverbs';
+                  const verseLang = isBengali
+                    ? 'bn'
+                    : isHindiFolk
+                      ? 'hi'
+                      : 'sa';
+                  const verseFontClass = isBengali
+                    ? 'font-indic-bn'
+                    : isHindiFolk
+                      ? 'font-indic-hi'
+                      : 'font-indic-sa';
+                  return (
+                    <pre
+                      lang={verseLang}
+                      className={`mt-2.5 p-4 rounded-md bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[17px] leading-[1.9] tracking-[0.01em] text-[var(--ink-primary)] whitespace-pre-wrap ${verseFontClass}`}
+                    >
+                      {verseText}
+                    </pre>
+                  );
+                })()}
               </div>
 
               {activeRule.englishTranslation && (

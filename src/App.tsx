@@ -29,6 +29,10 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
     let active = true;
     loadAllDatasets()
       .then((data) => {
