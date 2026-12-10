@@ -5,6 +5,7 @@ import {
   LaggedCorrelationChart,
 } from '../components/Charts';
 import { EnsoIodBaselineSection } from '../components/EnsoIodBaselineSection';
+import { EquinooTmaxSection } from '../components/EquinooTmaxSection';
 import { ImdGriddedSection } from '../components/ImdGriddedSection';
 import { JyotisaReportSection } from '../components/JyotisaReportSection';
 import {
@@ -150,7 +151,7 @@ export function ResultsPage({
   lang: Language;
 }) {
   const [activeTab, setActiveTab] = useState<
-    'jyotisa' | 'climate' | 'gridded' | 'parts_ab'
+    'jyotisa' | 'climate' | 'equinoo_tmax' | 'gridded' | 'parts_ab'
   >('jyotisa');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [customTk, setCustomTk] = useState<CustomTkAnalysisOutput | null>(null);
@@ -423,7 +424,7 @@ export function ResultsPage({
         metaItems={[
           regionName(lang, region),
           'Jyotiṣa Falsification Report (Steps 1–6 · Formulas A–H)',
-          `${totalCatalogRules.toLocaleString()} Rules · 11 Corpora`,
+          `${totalCatalogRules.toLocaleString()} Rules · 13 Corpora`,
         ]}
       />
 
@@ -453,6 +454,17 @@ export function ResultsPage({
             ENSO (Niño 3.4) &amp; IOD Physical Control (1870–2026)
           </button>
         )}
+        <button
+          type="button"
+          onClick={() => setActiveTab('equinoo_tmax')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'equinoo_tmax'
+              ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+              : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          ERA5 EQUINOO &amp; IMD 1° Tmax (1951–2026 · 9.49M Obs)
+        </button>
         {imdGriddedAudit && (
           <button
             type="button"
@@ -487,6 +499,8 @@ export function ResultsPage({
           partialCorrTk={climatePartialCorrTk}
           lang={lang}
         />
+      ) : activeTab === 'equinoo_tmax' ? (
+        <EquinooTmaxSection />
       ) : activeTab === 'gridded' && imdGriddedAudit ? (
         <ImdGriddedSection
           audit={imdGriddedAudit}

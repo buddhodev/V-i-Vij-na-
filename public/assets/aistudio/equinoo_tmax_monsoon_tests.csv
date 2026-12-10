@@ -1,0 +1,37 @@
+test_group,predictor,target,span,n_years,pearson_r,spearman_rho,r_squared_pct,p_value,notes,bh_fdr_q,significant_fdr_005
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (MAM Mean),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,-0.0588,0.0447,0.35,0.619863,Pre-monsoon Central Equatorial Indian Ocean zonal wind index,0.85827,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (MAM Mean),IITM All-India JJAS (%),1951–2016,66,-0.0235,0.0071,0.06,0.852064,Pre-monsoon Central Equatorial Indian Ocean zonal wind index,0.96,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (MAM Mean),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,76,0.2076,0.2946,4.31,0.071858,Pre-monsoon Central Equatorial Indian Ocean zonal wind index,0.66038,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (May),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,-0.0545,-0.0207,0.3,0.64555,Immediate pre-onset equatorial Indian Ocean convection trigger,0.86073,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (May),IITM All-India JJAS (%),1951–2016,66,0.0329,0.0426,0.11,0.793974,Immediate pre-onset equatorial Indian Ocean convection trigger,0.95277,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (May),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,76,-0.0691,-0.1387,0.48,0.554551,Immediate pre-onset equatorial Indian Ocean convection trigger,0.81555,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (Apr–May),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,-0.033,0.0507,0.11,0.781171,Late pre-monsoon EQWIN build-up,0.95277,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (Apr–May),IITM All-India JJAS (%),1951–2016,66,0.0233,0.055,0.05,0.85333,Late pre-monsoon EQWIN build-up,0.96,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (Apr–May),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,76,0.0819,0.0973,0.67,0.482839,Late pre-monsoon EQWIN build-up,0.75575,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (MAM−DJF Tendency),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,-0.1317,-0.1678,1.74,0.264197,Spring EQUINOO transition from winter baseline,0.66038,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (MAM−DJF Tendency),IITM All-India JJAS (%),1951–2016,66,-0.0187,-0.0437,0.03,0.882001,Spring EQUINOO transition from winter baseline,0.96218,No
+ERA5 EQUINOO (Pre-Monsoon),EQWIN (MAM−DJF Tendency),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,76,-0.0068,-0.0452,0,0.953927,Spring EQUINOO transition from winter baseline,0.98118,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India MAM Tmax Anomaly (°C),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,0.1311,0.1475,1.72,0.266439,Tests pre-monsoon land heating / folklore heat-monsoon claim,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India MAM Tmax Anomaly (°C),IITM All-India JJAS (%),1951–2016,66,0.1342,0.1696,1.8,0.283708,Tests pre-monsoon land heating / folklore heat-monsoon claim,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India MAM Tmax Anomaly (°C),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,74,-0.1733,-0.2057,3,0.14022,Tests pre-monsoon land heating / folklore heat-monsoon claim,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),Northwest India MAM Tmax Anomaly (°C),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,0.1436,0.1119,2.06,0.223036,Heat-low region pre-monsoon thermal contrast,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),Northwest India MAM Tmax Anomaly (°C),IITM All-India JJAS (%),1951–2016,66,0.1864,0.1826,3.47,0.134458,Heat-low region pre-monsoon thermal contrast,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),Northwest India MAM Tmax Anomaly (°C),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,74,-0.3189,-0.388,10.17,0.005372,Heat-low region pre-monsoon thermal contrast,0.09669,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India MAM Heatwave Extent (≥40°C %),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,0.1963,0.1917,3.85,0.093745,Tests classical/folk claim that intense pre-monsoon heat brings abundant rain,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India MAM Heatwave Extent (≥40°C %),IITM All-India JJAS (%),1951–2016,66,0.1217,0.1205,1.48,0.3318,Tests classical/folk claim that intense pre-monsoon heat brings abundant rain,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India MAM Heatwave Extent (≥40°C %),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,74,-0.0679,-0.1114,0.46,0.566354,Tests classical/folk claim that intense pre-monsoon heat brings abundant rain,0.81555,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India May Tmax (°C),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,0.1322,0.1856,1.75,0.262524,Jyeṣṭha / May peak heat prior to monsoon onset,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India May Tmax (°C),IITM All-India JJAS (%),1951–2016,66,0.1108,0.1553,1.23,0.377307,Jyeṣṭha / May peak heat prior to monsoon onset,0.67915,No
+IMD 1°×1° Tmax (Pre-Monsoon),All-India May Tmax (°C),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,74,0.0018,0.0008,0,0.988232,Jyeṣṭha / May peak heat prior to monsoon onset,0.98823,No
+IMD 1°×1° Tmax (Pre-Monsoon),Central India MAM Tmax Anomaly (°C),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,0.1597,0.1599,2.55,0.174822,Core monsoon zone pre-monsoon surface warming,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),Central India MAM Tmax Anomaly (°C),IITM All-India JJAS (%),1951–2016,66,0.13,0.1405,1.69,0.29954,Core monsoon zone pre-monsoon surface warming,0.66038,No
+IMD 1°×1° Tmax (Pre-Monsoon),Central India MAM Tmax Anomaly (°C),IMD Kerala Monsoon Onset (days from 1 Jun),1951–2026,74,-0.1144,-0.1318,1.31,0.33304,Core monsoon zone pre-monsoon surface warming,0.66038,No
+IMD 1°×1° Tmax (Concurrent JJAS),All-India JJAS Tmax (°C),IMD 0.25° Gridded All-India JJAS (%),1951–2024,74,-0.5677,-0.526,32.23,0,Physical cloud-cover & soil-moisture evaporative cooling during wet monsoons,0,Yes
+ERA5 EQUINOO (Regional),EQWIN (May),IMD 0.25° Gridded Northwest India JJAS (%),1951–2024,74,-0.0454,-0.0027,0.21,0.70211,Regional monsoon rainfall sensitivity to May EQWIN,0.90271,No
+IMD 1°×1° Tmax (Regional),All-India MAM Tmax Anomaly (°C),IMD 0.25° Gridded Northwest India JJAS (%),1951–2024,74,0.1713,0.169,2.94,0.144838,Regional monsoon rainfall sensitivity to pre-monsoon Tmax,0.66038,No
+ERA5 EQUINOO (Regional),EQWIN (May),IMD 0.25° Gridded Central India JJAS (%),1951–2024,74,-0.01,-0.007,0.01,0.933148,Regional monsoon rainfall sensitivity to May EQWIN,0.98118,No
+IMD 1°×1° Tmax (Regional),All-India MAM Tmax Anomaly (°C),IMD 0.25° Gridded Central India JJAS (%),1951–2024,74,0.1403,0.1399,1.97,0.234008,Regional monsoon rainfall sensitivity to pre-monsoon Tmax,0.66038,No
+ERA5 EQUINOO (Regional),EQWIN (May),IMD 0.25° Gridded East & Northeast India JJAS (%),1951–2024,74,-0.0878,-0.0812,0.77,0.458316,Regional monsoon rainfall sensitivity to May EQWIN,0.75575,No
+IMD 1°×1° Tmax (Regional),All-India MAM Tmax Anomaly (°C),IMD 0.25° Gridded East & Northeast India JJAS (%),1951–2024,74,-0.1108,-0.1236,1.23,0.348534,Regional monsoon rainfall sensitivity to pre-monsoon Tmax,0.66038,No
+ERA5 EQUINOO (Regional),EQWIN (May),IMD 0.25° Gridded South Peninsula JJAS (%),1951–2024,74,-0.0864,-0.0992,0.75,0.465336,Regional monsoon rainfall sensitivity to May EQWIN,0.75575,No
+IMD 1°×1° Tmax (Regional),All-India MAM Tmax Anomaly (°C),IMD 0.25° Gridded South Peninsula JJAS (%),1951–2024,74,0.1211,0.1839,1.47,0.30518,Regional monsoon rainfall sensitivity to pre-monsoon Tmax,0.66038,No

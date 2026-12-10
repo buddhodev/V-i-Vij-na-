@@ -1,0 +1,262 @@
+{
+  "generated_at": "2026-12-10T14:10:51.898Z",
+  "era5_equinoo": {
+    "source_file": "ERA5_EQUINOO_EQWIN_1951_2026.csv",
+    "year_span": "1951–2026",
+    "n_years": 76,
+    "valid_monthly_rows": 455,
+    "dropped_empty_rows": 35,
+    "months_covered": [
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "timing": "100% Causal Pre-Monsoon (DJF + MAM + May)"
+  },
+  "imd_tmax": {
+    "source_files_count": 74,
+    "year_span": "1951–2024",
+    "total_daily_grid_observations": 9493540,
+    "unique_1deg_grid_cells": 362,
+    "peak_grid_tmax": {
+      "tmax": 48.77,
+      "date": "2016-05-19",
+      "lat": 28.5,
+      "lon": 70.5,
+      "region": "Northwest India"
+    },
+    "hottest_all_india_annual_year": 2009,
+    "hottest_all_india_annual_tmax_c": 31.55,
+    "hottest_all_india_mam_year": 2010,
+    "hottest_all_india_mam_tmax_c": 36.086,
+    "regional_trends": [
+      {
+        "region": "All India",
+        "n_years": 74,
+        "ref_1961_1990_ann_c": 30.58,
+        "ref_1961_1990_mam_c": 34.07,
+        "ref_1961_1990_jjas_c": 32.05,
+        "ann_sen_c_per_decade": 0.0394,
+        "ann_mk_z": 1.951,
+        "ann_mk_p": 0.051093,
+        "mam_sen_c_per_decade": 0.0132,
+        "mam_mk_z": 0.364,
+        "mam_mk_p": 0.715854,
+        "jjas_sen_c_per_decade": 0.0808,
+        "jjas_mk_p": 0.001282,
+        "mam_ge40_sen_pct_per_decade": 0.4,
+        "mam_ge40_mk_p": 0.100447
+      },
+      {
+        "region": "Northwest India",
+        "n_years": 74,
+        "ref_1961_1990_ann_c": 28.48,
+        "ref_1961_1990_mam_c": 31.38,
+        "ref_1961_1990_jjas_c": 32.78,
+        "ann_sen_c_per_decade": -0.1098,
+        "ann_mk_z": -2.707,
+        "ann_mk_p": 0.006796,
+        "mam_sen_c_per_decade": -0.1364,
+        "mam_mk_z": -1.988,
+        "mam_mk_p": 0.046808,
+        "jjas_sen_c_per_decade": -0.0339,
+        "jjas_mk_p": 0.266705,
+        "mam_ge40_sen_pct_per_decade": 0.307,
+        "mam_ge40_mk_p": 0.365282
+      },
+      {
+        "region": "Central India",
+        "n_years": 74,
+        "ref_1961_1990_ann_c": 32.37,
+        "ref_1961_1990_mam_c": 37.17,
+        "ref_1961_1990_jjas_c": 32.53,
+        "ann_sen_c_per_decade": 0.0626,
+        "ann_mk_z": 2.949,
+        "ann_mk_p": 0.003184,
+        "mam_sen_c_per_decade": 0.0858,
+        "mam_mk_z": 1.969,
+        "mam_mk_p": 0.048911,
+        "jjas_sen_c_per_decade": 0.0776,
+        "jjas_mk_p": 0.023327,
+        "mam_ge40_sen_pct_per_decade": 0.702,
+        "mam_ge40_mk_p": 0.082559
+      },
+      {
+        "region": "East & Northeast India",
+        "n_years": 74,
+        "ref_1961_1990_ann_c": 29.61,
+        "ref_1961_1990_mam_c": 32.07,
+        "ref_1961_1990_jjas_c": 31.58,
+        "ann_sen_c_per_decade": 0.0852,
+        "ann_mk_z": 4.06,
+        "ann_mk_p": 0.000049,
+        "mam_sen_c_per_decade": -0.0211,
+        "mam_mk_z": -0.737,
+        "mam_mk_p": 0.460913,
+        "jjas_sen_c_per_decade": 0.1521,
+        "jjas_mk_p": 0,
+        "mam_ge40_sen_pct_per_decade": -0.227,
+        "mam_ge40_mk_p": 0.178942
+      },
+      {
+        "region": "South Peninsula",
+        "n_years": 74,
+        "ref_1961_1990_ann_c": 32.48,
+        "ref_1961_1990_mam_c": 36.02,
+        "ref_1961_1990_jjas_c": 32.69,
+        "ann_sen_c_per_decade": 0.1566,
+        "ann_mk_z": 7.411,
+        "ann_mk_p": 0,
+        "mam_sen_c_per_decade": 0.1613,
+        "mam_mk_z": 4.937,
+        "mam_mk_p": 0.000001,
+        "jjas_sen_c_per_decade": 0.1258,
+        "jjas_mk_p": 0.000014,
+        "mam_ge40_sen_pct_per_decade": 0.977,
+        "mam_ge40_mk_p": 0.000288
+      },
+      {
+        "region": "West Coast & Ghats",
+        "n_years": 74,
+        "ref_1961_1990_ann_c": 30.7,
+        "ref_1961_1990_mam_c": 34.22,
+        "ref_1961_1990_jjas_c": 28.76,
+        "ann_sen_c_per_decade": 0.1727,
+        "ann_mk_z": 8.223,
+        "ann_mk_p": 0,
+        "mam_sen_c_per_decade": 0.1888,
+        "mam_mk_z": 5.927,
+        "mam_mk_p": 0,
+        "jjas_sen_c_per_decade": 0.1537,
+        "jjas_mk_p": 0,
+        "mam_ge40_sen_pct_per_decade": 0.375,
+        "mam_ge40_mk_p": 0.000535
+      }
+    ]
+  },
+  "ablation_summary": [
+    {
+      "window": "Expanding CV (1975–2016)",
+      "model_id": "CLIM",
+      "model_label": "Climatology Baseline",
+      "n_test_years": 42,
+      "mae_pct": 7.15,
+      "rmse_pct": 8.89,
+      "pearson_r": -0.218,
+      "msess_vs_clim": -0.027
+    },
+    {
+      "window": "Expanding CV (1975–2016)",
+      "model_id": "ASTRO-ONLY",
+      "model_label": "Traditional Knowledge Only (14 Rules)",
+      "n_test_years": 42,
+      "mae_pct": 7.33,
+      "rmse_pct": 8.85,
+      "pearson_r": 0.16,
+      "msess_vs_clim": -0.019
+    },
+    {
+      "window": "Expanding CV (1975–2016)",
+      "model_id": "PHYS-ENSO-IOD",
+      "model_label": "Pre-31-May ENSO + IOD",
+      "n_test_years": 42,
+      "mae_pct": 6.61,
+      "rmse_pct": 8.19,
+      "pearson_r": 0.359,
+      "msess_vs_clim": 0.127
+    },
+    {
+      "window": "Expanding CV (1975–2016)",
+      "model_id": "PHYS-ENSO-IOD-EQWIN",
+      "model_label": "Pre-31-May ENSO + IOD + ERA5 EQUINOO",
+      "n_test_years": 42,
+      "mae_pct": 6.57,
+      "rmse_pct": 8.19,
+      "pearson_r": 0.365,
+      "msess_vs_clim": 0.127
+    },
+    {
+      "window": "Expanding CV (1975–2016)",
+      "model_id": "PHYS-FULL-OCEAN-LAND",
+      "model_label": "Pre-31-May ENSO + IOD + EQUINOO + IMD Tmax",
+      "n_test_years": 42,
+      "mae_pct": 7.01,
+      "rmse_pct": 8.76,
+      "pearson_r": 0.191,
+      "msess_vs_clim": 0.001
+    },
+    {
+      "window": "Expanding CV (1975–2016)",
+      "model_id": "PHYS-FULL-PLUS-TK",
+      "model_label": "Full Physical (ENSO+IOD+EQUINOO+Tmax) + 14 TK Rules",
+      "n_test_years": 42,
+      "mae_pct": 6.99,
+      "rmse_pct": 8.7,
+      "pearson_r": 0.246,
+      "msess_vs_clim": 0.015
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "CLIM",
+      "model_label": "Climatology Baseline",
+      "n_test_years": 21,
+      "mae_pct": 6.86,
+      "rmse_pct": 8.36,
+      "pearson_r": -0.288,
+      "msess_vs_clim": -0.111
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "ASTRO-ONLY",
+      "model_label": "Traditional Knowledge Only (14 Rules)",
+      "n_test_years": 21,
+      "mae_pct": 7.36,
+      "rmse_pct": 8.85,
+      "pearson_r": -0.06,
+      "msess_vs_clim": -0.244
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "PHYS-ENSO-IOD",
+      "model_label": "Pre-31-May ENSO + IOD",
+      "n_test_years": 21,
+      "mae_pct": 6.02,
+      "rmse_pct": 7.36,
+      "pearson_r": 0.404,
+      "msess_vs_clim": 0.139
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "PHYS-ENSO-IOD-EQWIN",
+      "model_label": "Pre-31-May ENSO + IOD + ERA5 EQUINOO",
+      "n_test_years": 21,
+      "mae_pct": 5.74,
+      "rmse_pct": 7.06,
+      "pearson_r": 0.499,
+      "msess_vs_clim": 0.208
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "PHYS-FULL-OCEAN-LAND",
+      "model_label": "Pre-31-May ENSO + IOD + EQUINOO + IMD Tmax",
+      "n_test_years": 21,
+      "mae_pct": 6.12,
+      "rmse_pct": 7.51,
+      "pearson_r": 0.355,
+      "msess_vs_clim": 0.105
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "PHYS-FULL-PLUS-TK",
+      "model_label": "Full Physical (ENSO+IOD+EQUINOO+Tmax) + 14 TK Rules",
+      "n_test_years": 21,
+      "mae_pct": 6.38,
+      "rmse_pct": 8.35,
+      "pearson_r": 0.195,
+      "msess_vs_clim": -0.108
+    }
+  ]
+}
