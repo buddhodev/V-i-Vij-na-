@@ -1,0 +1,41 @@
+category,indicator,classical_or_physical_basis,target,span,n_years,pearson_r,spearman_rho,r_squared_pct,p_value,bh_fdr_q,significant_fdr_005
+Classical Vāyu (8-Compass Wind),India MAM N (Uttara) Wind (%),Auspicious / Good Monsoon (BS 21 · KP),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.0855,0.0849,0.73,0.470021,0.64474,No
+Classical Vāyu (8-Compass Wind),India MAM N (Uttara) Wind (%),Auspicious / Good Monsoon (BS 21 · KP),IMD Kerala Monsoon Onset (days),1951–2026,76,0.2537,0.2261,6.44,0.02669,0.13345,No
+Classical Vāyu (8-Compass Wind),India MAM NE (Ishanya) Wind (%),Highly Auspicious / Abundant Rain (BS 21 · KP),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.1136,-0.1228,1.29,0.336559,0.49861,No
+Classical Vāyu (8-Compass Wind),India MAM NE (Ishanya) Wind (%),Highly Auspicious / Abundant Rain (BS 21 · KP),IMD Kerala Monsoon Onset (days),1951–2026,76,0.0318,0.0237,0.1,0.78558,0.89781,No
+Classical Vāyu (8-Compass Wind),India MAM E (Purva) Wind (%),Auspicious / Sustained Rain (BS 21 · Khanā),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.0037,0.0076,0,0.975076,0.97508,No
+Classical Vāyu (8-Compass Wind),India MAM E (Purva) Wind (%),Auspicious / Sustained Rain (BS 21 · Khanā),IMD Kerala Monsoon Onset (days),1951–2026,76,-0.0788,-0.0608,0.62,0.499671,0.64474,No
+Classical Vāyu (8-Compass Wind),India MAM SE (Agneya) Wind (%),Fire / Drought Risk (BS 21 · KP),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.1389,0.1122,1.93,0.238715,0.43403,No
+Classical Vāyu (8-Compass Wind),India MAM SE (Agneya) Wind (%),Fire / Drought Risk (BS 21 · KP),IMD Kerala Monsoon Onset (days),1951–2026,76,0.0113,0.0132,0.01,0.923124,0.95982,No
+Classical Vāyu (8-Compass Wind),India MAM S (Dakshina) Wind (%),Moderate / Coastal Moisture (BS 21 · Khanā),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.132,0.1219,1.74,0.263149,0.43893,No
+Classical Vāyu (8-Compass Wind),India MAM S (Dakshina) Wind (%),Moderate / Coastal Moisture (BS 21 · Khanā),IMD Kerala Monsoon Onset (days),1951–2026,76,-0.1631,-0.1333,2.66,0.159621,0.32228,No
+Classical Vāyu (8-Compass Wind),India MAM SW (Nairutya) Wind (%),Monsoon Flow / Good Rain (BS 21 · Physical),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.1178,-0.0663,1.39,0.318664,0.49861,No
+Classical Vāyu (8-Compass Wind),India MAM SW (Nairutya) Wind (%),Monsoon Flow / Good Rain (BS 21 · Physical),IMD Kerala Monsoon Onset (days),1951–2026,76,-0.2252,-0.3022,5.07,0.050257,0.20103,No
+Classical Vāyu (8-Compass Wind),India MAM W (Paschima) Wind (%),Dry / Scanty Rain (BS 21 · KP),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.0491,-0.0122,0.24,0.67859,0.84824,No
+Classical Vāyu (8-Compass Wind),India MAM W (Paschima) Wind (%),Dry / Scanty Rain (BS 21 · KP),IMD Kerala Monsoon Onset (days),1951–2026,76,-0.2419,-0.2918,5.85,0.035019,0.15564,No
+Classical Vāyu (8-Compass Wind),India MAM NW (Vayavya) Wind (%),Stormy / Erratic or Dry (BS 21 · KP),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.022,0.0149,0.05,0.853178,0.94798,No
+Classical Vāyu (8-Compass Wind),India MAM NW (Vayavya) Wind (%),Stormy / Erratic or Dry (BS 21 · KP),IMD Kerala Monsoon Onset (days),1951–2026,76,0.3419,0.3278,11.69,0.002338,0.01959,Yes
+Meghagarbha (Cloud & Moisture),India DJF Total Cloud Cover (%),BS 21 Garbhalakṣaṇa (Pauṣa–Māgha cloud pregnancy),IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.215,0.2462,4.62,0.065736,0.23904,No
+Meghagarbha (Cloud & Moisture),India DJF Total Cloud Cover (%),BS 21 Garbhalakṣaṇa (Pauṣa–Māgha cloud pregnancy),IMD Kerala Monsoon Onset (days),1951–2026,76,0.1686,0.1461,2.84,0.1459,0.32228,No
+Meghagarbha (Cloud & Moisture),India DJF Relative Humidity (%),BS 21 · Khanār Bacan Pauṣa fog/moisture proxy,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.0116,-0.0142,0.01,0.922305,0.95982,No
+Meghagarbha (Cloud & Moisture),India DJF Relative Humidity (%),BS 21 · Khanār Bacan Pauṣa fog/moisture proxy,IMD Kerala Monsoon Onset (days),1951–2026,76,0.1774,0.2167,3.15,0.125539,0.32158,No
+Meghagarbha (Cloud & Moisture),India MAM Total Cloud Cover (%),Pre-monsoon Caitra–Jyeṣṭha cloud pregnancy,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.0096,-0.0061,0.01,0.935824,0.95982,No
+Meghagarbha (Cloud & Moisture),India MAM Total Cloud Cover (%),Pre-monsoon Caitra–Jyeṣṭha cloud pregnancy,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.2739,-0.2456,7.5,0.016343,0.09339,No
+Meghagarbha (Cloud & Moisture),India May CAPE (J/kg),Pre-onset atmospheric convective instability,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.0412,-0.0494,0.17,0.728015,0.88244,No
+Meghagarbha (Cloud & Moisture),India May CAPE (J/kg),Pre-onset atmospheric convective instability,IMD Kerala Monsoon Onset (days),1951–2026,76,0.1302,0.1475,1.69,0.263357,0.43893,No
+Meghagarbha (Cloud & Moisture),India May SW (Nairṛtya) Wind (%),Early southwest monsoon wind establishment over India,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.0906,-0.0576,0.82,0.444193,0.63456,No
+Meghagarbha (Cloud & Moisture),India May SW (Nairṛtya) Wind (%),Early southwest monsoon wind establishment over India,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.2755,-0.3756,7.59,0.015672,0.09339,No
+Physical Monsoon Dynamics,Arabian Sea May Zonal Wind u10 (m/s),Cross-equatorial Somali / Low-Level Jet onset trigger,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.1617,0.1604,2.62,0.169198,0.32228,No
+Physical Monsoon Dynamics,Arabian Sea May Zonal Wind u10 (m/s),Cross-equatorial Somali / Low-Level Jet onset trigger,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.4741,-0.52,22.47,0.000011,0.00043,Yes
+Physical Monsoon Dynamics,Arabian Sea May Wind Speed (m/s),Pre-onset marine wind intensification,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.1666,0.1854,2.78,0.156434,0.32228,No
+Physical Monsoon Dynamics,Arabian Sea May Wind Speed (m/s),Pre-onset marine wind intensification,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.4441,-0.4788,19.72,0.000045,0.00091,Yes
+Physical Monsoon Dynamics,Arabian Sea May CAPE (J/kg),Pre-onset marine moist convective energy,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,-0.0816,-0.0815,0.67,0.490675,0.64474,No
+Physical Monsoon Dynamics,Arabian Sea May CAPE (J/kg),Pre-onset marine moist convective energy,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.176,-0.2052,3.1,0.12863,0.32158,No
+Physical Monsoon Dynamics,Bay of Bengal May Cloud Cover (%),Pre-onset Bay of Bengal convective burst,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.1643,0.1868,2.7,0.162517,0.32228,No
+Physical Monsoon Dynamics,Bay of Bengal May Cloud Cover (%),Pre-onset Bay of Bengal convective burst,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.4059,-0.3733,16.48,0.000233,0.00311,Yes
+Physical Monsoon Dynamics,"MSLP Gradient (Arabian Sea − NW Heat Low, May)",Meridional surface pressure gradient driving monsoon flow,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.1868,0.1755,3.49,0.11119,0.31769,No
+Physical Monsoon Dynamics,"MSLP Gradient (Arabian Sea − NW Heat Low, May)",Meridional surface pressure gradient driving monsoon flow,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.188,-0.2195,3.54,0.103946,0.31769,No
+Physical Monsoon Dynamics,"Thermal Contrast (NW India − Arabian Sea, MAM)",Land–ocean surface thermal gradient,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.2017,0.2029,4.07,0.084858,0.28286,No
+Physical Monsoon Dynamics,"Thermal Contrast (NW India − Arabian Sea, MAM)",Land–ocean surface thermal gradient,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.3404,-0.4161,11.59,0.002449,0.01959,Yes
+Physical Monsoon Dynamics,Tibetan Plateau MAM T2m (°C),Elevated Himalayan–Tibetan thermal pump,IMD 0.25° All-India JJAS Rain (%),1951–2024,74,0.0351,0.0087,0.12,0.767264,0.89781,No
+Physical Monsoon Dynamics,Tibetan Plateau MAM T2m (°C),Elevated Himalayan–Tibetan thermal pump,IMD Kerala Monsoon Onset (days),1951–2026,76,-0.1126,-0.0853,1.27,0.334019,0.49861,No

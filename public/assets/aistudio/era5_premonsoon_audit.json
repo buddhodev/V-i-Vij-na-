@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-10T14:47:17.421Z",
+  "source_parts": [
+    "ERA5_Premonsoon_1951_2026_part01.csv",
+    "ERA5_Premonsoon_1951_2026_part02.csv"
+  ],
+  "total_rows_scanned": 780780,
+  "unique_1deg_grid_cells": 1716,
+  "spatial_extent": "5°S–38°N, 60°E–98°E (1°×1°)",
+  "year_span": "1951–2026 (76 years · Dec–May pre-monsoon)",
+  "vayu_direction_counts": {
+    "N (Uttara)": 99552,
+    "NW (Vayavya)": 99367,
+    "W (Paschima)": 161395,
+    "SW (Nairutya)": 108162,
+    "NE (Ishanya)": 171658,
+    "S (Dakshina)": 50418,
+    "E (Purva)": 54048,
+    "SE (Agneya)": 36180
+  },
+  "fdr_significant_tests_count": 5,
+  "total_tests_count": 40,
+  "era5_trends": [
+    {
+      "variable": "Indian Mainland MAM T2m",
+      "unit": "°C",
+      "n_years": 76,
+      "mean_1951_2026": 27.347,
+      "sen_per_decade": 0.0936,
+      "mk_z": 3.781,
+      "mk_p": 0.000156
+    },
+    {
+      "variable": "Tibetan Plateau MAM T2m",
+      "unit": "°C",
+      "n_years": 76,
+      "mean_1951_2026": -1.998,
+      "sen_per_decade": 0.2158,
+      "mk_z": 4.83,
+      "mk_p": 0.000001
+    },
+    {
+      "variable": "Indian Mainland May CAPE",
+      "unit": "J/kg",
+      "n_years": 76,
+      "mean_1951_2026": 1140.323,
+      "sen_per_decade": -18.3146,
+      "mk_z": -2.256,
+      "mk_p": 0.024078
+    },
+    {
+      "variable": "Arabian Sea May CAPE",
+      "unit": "J/kg",
+      "n_years": 76,
+      "mean_1951_2026": 1190.603,
+      "sen_per_decade": -51.1088,
+      "mk_z": -4.588,
+      "mk_p": 0.000004
+    },
+    {
+      "variable": "Indian Mainland MAM Total Cloud",
+      "unit": "%",
+      "n_years": 76,
+      "mean_1951_2026": 32.952,
+      "sen_per_decade": 0.1636,
+      "mk_z": 0.65,
+      "mk_p": 0.515495
+    },
+    {
+      "variable": "May MSLP Gradient (AS − NW)",
+      "unit": "hPa",
+      "n_years": 76,
+      "mean_1951_2026": 5.735,
+      "sen_per_decade": -0.1353,
+      "mk_z": -2.422,
+      "mk_p": 0.015443
+    },
+    {
+      "variable": "Arabian Sea May u10 Jet",
+      "unit": "m/s",
+      "n_years": 76,
+      "mean_1951_2026": 3.737,
+      "sen_per_decade": -0.0065,
+      "mk_z": -0.076,
+      "mk_p": 0.939226
+    }
+  ]
+}
