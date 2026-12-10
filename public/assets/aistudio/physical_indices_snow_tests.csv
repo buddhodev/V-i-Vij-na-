@@ -1,0 +1,49 @@
+group,timing,predictor,target,span,n_years,pearson_r,spearman_rho,r_squared_pct,p_value,bh_fdr_q,significant_fdr_005
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Rutgers Spring (MAM) Eurasian Snow (Mkm²),All-India JJAS Rainfall (%),1967–2024,58,-0.0446,-0.0242,0.2,0.739437,0.84175,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Rutgers Spring (MAM) Eurasian Snow (Mkm²),Northwest India JJAS Rainfall (%),1967–2024,58,0.01,0.0777,0.01,0.940486,0.9605,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Rutgers Spring (MAM) Eurasian Snow (Mkm²),Kerala Monsoon Onset (days),1967–2026,60,0.0756,0.0112,0.57,0.565889,0.82326,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Rutgers Spring (MAM) Eurasian Snow Anom (σ),All-India JJAS Rainfall (%),1967–2024,58,-0.0516,-0.0454,0.27,0.700268,0.84175,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Rutgers Spring (MAM) Eurasian Snow Anom (σ),Northwest India JJAS Rainfall (%),1967–2024,58,-0.0015,0.0598,0,0.99084,0.99084,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Rutgers Spring (MAM) Eurasian Snow Anom (σ),Kerala Monsoon Onset (days),1967–2026,60,0.0718,0.0068,0.52,0.585505,0.82326,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),May Eurasian Snow Anom (σ),All-India JJAS Rainfall (%),1967–2024,58,-0.0569,-0.0418,0.32,0.671341,0.84175,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),May Eurasian Snow Anom (σ),Northwest India JJAS Rainfall (%),1967–2024,58,-0.0348,0.0106,0.12,0.795539,0.84857,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),May Eurasian Snow Anom (σ),Kerala Monsoon Onset (days),1967–2026,60,0.022,-0.0351,0.05,0.86772,0.90545,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Winter (DJF) Eurasian Snow Anom (σ),All-India JJAS Rainfall (%),1967–2024,58,-0.084,-0.0609,0.71,0.530663,0.82326,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Winter (DJF) Eurasian Snow Anom (σ),Northwest India JJAS Rainfall (%),1967–2024,58,0.1227,0.1411,1.51,0.358915,0.61528,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Winter (DJF) Eurasian Snow Anom (σ),Kerala Monsoon Onset (days),1967–2026,60,0.1495,0.1266,2.24,0.254144,0.5545,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Spring Snowmelt Rate (Mar − May Mkm²),All-India JJAS Rainfall (%),1967–2024,58,0.072,-0.0193,0.52,0.590979,0.82326,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Spring Snowmelt Rate (Mar − May Mkm²),Northwest India JJAS Rainfall (%),1967–2024,58,0.1263,0.0753,1.59,0.344836,0.61528,No
+Eurasian Snow (Blanford 1884),Causal (Pre-31-May),Spring Snowmelt Rate (Mar − May Mkm²),Kerala Monsoon Onset (days),1967–2026,60,0.0464,-0.0125,0.22,0.724866,0.84175,No
+Walker Circulation (SOI),Causal (Pre-31-May),SOI Pre-Monsoon (MAM),All-India JJAS Rainfall (%),1951–2024,74,0.1782,0.1615,3.17,0.128805,0.30913,No
+Walker Circulation (SOI),Causal (Pre-31-May),SOI Pre-Monsoon (MAM),Northwest India JJAS Rainfall (%),1951–2024,74,0.2244,0.2037,5.03,0.054634,0.1639,No
+Walker Circulation (SOI),Causal (Pre-31-May),SOI Pre-Monsoon (MAM),Kerala Monsoon Onset (days),1951–2026,76,-0.3285,-0.3754,10.79,0.003764,0.02258,Yes
+Walker Circulation (SOI),Causal (Pre-31-May),SOI May (Immediate Pre-Onset),All-India JJAS Rainfall (%),1951–2024,74,0.3194,0.2889,10.2,0.005535,0.02952,Yes
+Walker Circulation (SOI),Causal (Pre-31-May),SOI May (Immediate Pre-Onset),Northwest India JJAS Rainfall (%),1951–2024,74,0.2861,0.2301,8.18,0.013486,0.05885,No
+Walker Circulation (SOI),Causal (Pre-31-May),SOI May (Immediate Pre-Onset),Kerala Monsoon Onset (days),1951–2026,76,-0.3983,-0.3457,15.86,0.000367,0.00352,Yes
+Walker Circulation (SOI),Causal (Pre-31-May),SOI Spring Tendency (May − DJF),All-India JJAS Rainfall (%),1951–2024,74,0.3809,0.3915,14.51,0.000815,0.00559,Yes
+Walker Circulation (SOI),Causal (Pre-31-May),SOI Spring Tendency (May − DJF),Northwest India JJAS Rainfall (%),1951–2024,74,0.2573,0.2362,6.62,0.02689,0.09929,No
+Walker Circulation (SOI),Causal (Pre-31-May),SOI Spring Tendency (May − DJF),Kerala Monsoon Onset (days),1951–2026,76,-0.0582,-0.0563,0.34,0.617446,0.82326,No
+Walker Circulation (SOI),Concurrent (JJAS),SOI Concurrent (JJAS),All-India JJAS Rainfall (%),1951–2024,74,0.4443,0.3927,19.74,0.000073,0.00117,Yes
+Walker Circulation (SOI),Concurrent (JJAS),SOI Concurrent (JJAS),Northwest India JJAS Rainfall (%),1951–2024,74,0.3931,0.3214,15.45,0.00053,0.00424,Yes
+Walker Circulation (SOI),Concurrent (JJAS),SOI Concurrent (JJAS),Kerala Monsoon Onset (days),1951–2026,76,-0.1098,-0.0952,1.21,0.3451,0.61528,No
+ENSO SST (Niño 3.4),Causal (Pre-31-May),Niño 3.4 May Anomaly (°C),All-India JJAS Rainfall (%),1951–2024,74,-0.1951,-0.1782,3.81,0.095758,0.27038,No
+ENSO SST (Niño 3.4),Causal (Pre-31-May),Niño 3.4 May Anomaly (°C),Northwest India JJAS Rainfall (%),1951–2024,74,-0.2415,-0.2102,5.83,0.038168,0.12214,No
+ENSO SST (Niño 3.4),Causal (Pre-31-May),Niño 3.4 May Anomaly (°C),Kerala Monsoon Onset (days),1951–2026,76,0.2565,0.2711,6.58,0.025321,0.09929,No
+ENSO SST (Niño 3.4),Causal (Pre-31-May),Niño 3.4 Spring Tendency (May − DJF),All-India JJAS Rainfall (%),1951–2024,74,-0.4278,-0.4475,18.3,0.000144,0.00173,Yes
+ENSO SST (Niño 3.4),Causal (Pre-31-May),Niño 3.4 Spring Tendency (May − DJF),Northwest India JJAS Rainfall (%),1951–2024,74,-0.3126,-0.2956,9.77,0.006696,0.03214,Yes
+ENSO SST (Niño 3.4),Causal (Pre-31-May),Niño 3.4 Spring Tendency (May − DJF),Kerala Monsoon Onset (days),1951–2026,76,-0.1072,-0.0897,1.15,0.356584,0.61528,No
+ENSO SST (Niño 3.4),Concurrent (JJAS),Niño 3.4 Concurrent (JJAS),All-India JJAS Rainfall (%),1951–2024,74,-0.5498,-0.5178,30.22,0,0,Yes
+ENSO SST (Niño 3.4),Concurrent (JJAS),Niño 3.4 Concurrent (JJAS),Northwest India JJAS Rainfall (%),1951–2024,74,-0.4595,-0.3962,21.11,0.000038,0.00091,Yes
+ENSO SST (Niño 3.4),Concurrent (JJAS),Niño 3.4 Concurrent (JJAS),Kerala Monsoon Onset (days),1951–2026,76,0.2464,0.2477,6.07,0.031911,0.10941,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),DMI (IOD) Pre-Monsoon (MAM),All-India JJAS Rainfall (%),1951–2024,74,-0.0429,-0.058,0.18,0.716517,0.84175,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),DMI (IOD) Pre-Monsoon (MAM),Northwest India JJAS Rainfall (%),1951–2024,74,-0.1263,-0.1748,1.6,0.283482,0.56696,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),DMI (IOD) Pre-Monsoon (MAM),Kerala Monsoon Onset (days),1951–2026,76,0.0899,0.0349,0.81,0.439977,0.72824,No
+Indian Ocean (IOD & EQUINOO),Concurrent (JJAS),DMI (IOD) Concurrent (JJAS),All-India JJAS Rainfall (%),1951–2024,74,-0.1415,-0.1333,2,0.229142,0.52375,No
+Indian Ocean (IOD & EQUINOO),Concurrent (JJAS),DMI (IOD) Concurrent (JJAS),Northwest India JJAS Rainfall (%),1951–2024,74,-0.1302,-0.1,1.69,0.269024,0.56144,No
+Indian Ocean (IOD & EQUINOO),Concurrent (JJAS),DMI (IOD) Concurrent (JJAS),Kerala Monsoon Onset (days),1951–2025,75,0.1831,0.1422,3.35,0.115891,0.29278,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),ERA5 EQUINOO (EQWIN MAM),All-India JJAS Rainfall (%),1951–2020,70,-0.0492,0.0546,0.24,0.685779,0.84175,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),ERA5 EQUINOO (EQWIN MAM),Northwest India JJAS Rainfall (%),1951–2020,70,-0.0653,0.0496,0.43,0.591103,0.82326,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),ERA5 EQUINOO (EQWIN MAM),Kerala Monsoon Onset (days),1951–2020,70,0.1938,0.279,3.76,0.107918,0.28778,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),ERA5 EQUINOO (EQWIN May),All-India JJAS Rainfall (%),1951–2020,70,-0.0381,0.0039,0.15,0.754067,0.84175,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),ERA5 EQUINOO (EQWIN May),Northwest India JJAS Rainfall (%),1951–2020,70,-0.0324,0.0172,0.11,0.789799,0.84857,No
+Indian Ocean (IOD & EQUINOO),Causal (Pre-31-May),ERA5 EQUINOO (EQWIN May),Kerala Monsoon Onset (days),1951–2020,70,-0.0608,-0.1289,0.37,0.617218,0.82326,No

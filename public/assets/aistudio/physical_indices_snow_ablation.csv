@@ -1,0 +1,17 @@
+window,model_id,model_label,n_test_years,mae_pct,rmse_pct,pearson_r,msess_vs_clim
+Expanding CV (1983–2016),CLIM,Climatology Baseline,34,7.01,8.55,-0.333,-0.036
+Expanding CV (1983–2016),ASTRO-14,Symbolic Jyotiṣa Only (14 Rules),34,8.52,9.9,-0.113,-0.388
+Expanding CV (1983–2016),RUTGERS-SNOW,Rutgers Pre-Monsoon Eurasian Snow Only (DJF/MAM/May),34,7.64,9.16,-0.239,-0.189
+Expanding CV (1983–2016),SOI-ONLY,Pre-31-May SOI Walker Circulation Only,34,6.7,7.93,0.362,0.108
+Expanding CV (1983–2016),ENSO-IOD-EQWIN,Pre-31-May Niño 3.4 + DMI + ERA5 EQUINOO,34,6.58,8.06,0.319,0.08
+Expanding CV (1983–2016),ENSO-SOI-IOD-EQWIN,Coupled ENSO (Niño 3.4 + SOI) + IOD + ERA5 EQUINOO,34,6.66,7.77,0.416,0.145
+Expanding CV (1983–2016),FULL-PHYS-WITH-SNOW,Full Multi-Driver (ENSO + SOI + IOD + EQUINOO + Rutgers Snow),34,6.86,7.97,0.362,0.099
+Expanding CV (1983–2016),FULL-PHYS-PLUS-ASTRO,Full Multi-Driver + 14 Symbolic Jyotiṣa Rules,34,7.6,8.71,0.237,-0.075
+Holdout (1996–2016),CLIM,Climatology Baseline,21,6.87,8.24,-0.301,-0.079
+Holdout (1996–2016),ASTRO-14,Symbolic Jyotiṣa Only (14 Rules),21,8.3,9.68,-0.192,-0.488
+Holdout (1996–2016),RUTGERS-SNOW,Rutgers Pre-Monsoon Eurasian Snow Only (DJF/MAM/May),21,8.17,9.42,-0.546,-0.409
+Holdout (1996–2016),SOI-ONLY,Pre-31-May SOI Walker Circulation Only,21,6.6,7.84,0.264,0.022
+Holdout (1996–2016),ENSO-IOD-EQWIN,Pre-31-May Niño 3.4 + DMI + ERA5 EQUINOO,21,5.87,7.24,0.416,0.166
+Holdout (1996–2016),ENSO-SOI-IOD-EQWIN,Coupled ENSO (Niño 3.4 + SOI) + IOD + ERA5 EQUINOO,21,6.31,7.49,0.397,0.109
+Holdout (1996–2016),FULL-PHYS-WITH-SNOW,Full Multi-Driver (ENSO + SOI + IOD + EQUINOO + Rutgers Snow),21,6.34,7.54,0.378,0.097
+Holdout (1996–2016),FULL-PHYS-PLUS-ASTRO,Full Multi-Driver + 14 Symbolic Jyotiṣa Rules,21,7.23,8.57,0.165,-0.167

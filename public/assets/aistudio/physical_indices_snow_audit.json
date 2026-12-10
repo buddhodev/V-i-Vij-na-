@@ -1,0 +1,316 @@
+{
+  "generated_at": "2026-12-10T15:15:11.250Z",
+  "source_files": [
+    "Physical_Climate_Indices_1871_2026.csv",
+    "Rutgers_Spring_Eurasian_Snow_Cover_1966_2026.csv"
+  ],
+  "monthly_master_rows": 1907,
+  "rutgers_spring_years": 60,
+  "rutgers_span": "1967–2026 (60 spring seasons)",
+  "fdr_significant_tests_count": 10,
+  "total_tests_count": 48,
+  "trends": [
+    {
+      "variable": "Rutgers Spring (MAM) Eurasian Snow Cover",
+      "unit": "Mkm²",
+      "span": "1967–2026",
+      "n_years": 60,
+      "mean_value": 17.111,
+      "sen_per_decade": -0.4362,
+      "mk_z": -5.058,
+      "mk_p": 0
+    },
+    {
+      "variable": "Rutgers Spring (MAM) Eurasian Snow Anomaly",
+      "unit": "σ",
+      "span": "1967–2026",
+      "n_years": 60,
+      "mean_value": -0.016,
+      "sen_per_decade": -0.3442,
+      "mk_z": -5.3,
+      "mk_p": 0
+    },
+    {
+      "variable": "May Eurasian Snow Cover (Late Spring)",
+      "unit": "Mkm²",
+      "span": "1967–2026",
+      "n_years": 60,
+      "mean_value": 9.718,
+      "sen_per_decade": -0.528,
+      "mk_z": -5.364,
+      "mk_p": 0
+    },
+    {
+      "variable": "Winter (DJF) Eurasian Snow Cover",
+      "unit": "Mkm²",
+      "span": "1967–2026",
+      "n_years": 60,
+      "mean_value": 28.362,
+      "sen_per_decade": -0.0419,
+      "mk_z": -0.478,
+      "mk_p": 0.632405
+    },
+    {
+      "variable": "Pre-Monsoon (MAM) SOI",
+      "unit": "idx",
+      "span": "1951–2026",
+      "n_years": 76,
+      "mean_value": 0.351,
+      "sen_per_decade": -0.0088,
+      "mk_z": -0.139,
+      "mk_p": 0.889426
+    },
+    {
+      "variable": "Concurrent (JJAS) SOI",
+      "unit": "idx",
+      "span": "1951–2026",
+      "n_years": 76,
+      "mean_value": 0.164,
+      "sen_per_decade": -0.042,
+      "mk_z": -0.641,
+      "mk_p": 0.521305
+    },
+    {
+      "variable": "Pre-Monsoon (MAM) Niño 3.4 Anomaly",
+      "unit": "°C",
+      "span": "1951–2026",
+      "n_years": 76,
+      "mean_value": -0.073,
+      "sen_per_decade": 0.0677,
+      "mk_z": 2.13,
+      "mk_p": 0.033146
+    },
+    {
+      "variable": "Pre-Monsoon (MAM) DMI (IOD)",
+      "unit": "°C",
+      "span": "1951–2026",
+      "n_years": 76,
+      "mean_value": -0.074,
+      "sen_per_decade": 0.0496,
+      "mk_z": 4.005,
+      "mk_p": 0.000062
+    },
+    {
+      "variable": "Pre-Monsoon (MAM) ERA5 EQUINOO",
+      "unit": "σ",
+      "span": "1951–2020",
+      "n_years": 70,
+      "mean_value": 0.143,
+      "sen_per_decade": -0.0703,
+      "mk_z": -2.2,
+      "mk_p": 0.02779
+    }
+  ],
+  "snow_secular_eras": [
+    {
+      "era": "Full Satellite Era (All-India JJAS)",
+      "span": "1967–2024",
+      "n_years": 58,
+      "pearson_r": -0.0516,
+      "spearman_rho": -0.0454,
+      "p_value": 0.700268
+    },
+    {
+      "era": "Early Satellite Era (All-India JJAS)",
+      "span": "1967–1995",
+      "n_years": 29,
+      "pearson_r": -0.0978,
+      "spearman_rho": -0.1106,
+      "p_value": 0.613788
+    },
+    {
+      "era": "Recent Warming Era (All-India JJAS)",
+      "span": "1996–2024",
+      "n_years": 29,
+      "pearson_r": -0.0654,
+      "spearman_rho": -0.1906,
+      "p_value": 0.736163
+    },
+    {
+      "era": "Full Satellite Era (NW India JJAS)",
+      "span": "1967–2024",
+      "n_years": 58,
+      "pearson_r": -0.0015,
+      "spearman_rho": 0.0598,
+      "p_value": 0.99084
+    },
+    {
+      "era": "Early Satellite Era (NW India JJAS)",
+      "span": "1967–1995",
+      "n_years": 29,
+      "pearson_r": -0.1714,
+      "spearman_rho": -0.1586,
+      "p_value": 0.373859
+    },
+    {
+      "era": "Recent Warming Era (NW India JJAS)",
+      "span": "1996–2024",
+      "n_years": 29,
+      "pearson_r": 0.2326,
+      "spearman_rho": 0.1473,
+      "p_value": 0.224628
+    }
+  ],
+  "ablation_summary": [
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "CLIM",
+      "model_label": "Climatology Baseline",
+      "n_test_years": 34,
+      "mae_pct": 7.01,
+      "rmse_pct": 8.55,
+      "pearson_r": -0.333,
+      "msess_vs_clim": -0.036
+    },
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "ASTRO-14",
+      "model_label": "Symbolic Jyotiṣa Only (14 Rules)",
+      "n_test_years": 34,
+      "mae_pct": 8.52,
+      "rmse_pct": 9.9,
+      "pearson_r": -0.113,
+      "msess_vs_clim": -0.388
+    },
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "RUTGERS-SNOW",
+      "model_label": "Rutgers Pre-Monsoon Eurasian Snow Only (DJF/MAM/May)",
+      "n_test_years": 34,
+      "mae_pct": 7.64,
+      "rmse_pct": 9.16,
+      "pearson_r": -0.239,
+      "msess_vs_clim": -0.189
+    },
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "SOI-ONLY",
+      "model_label": "Pre-31-May SOI Walker Circulation Only",
+      "n_test_years": 34,
+      "mae_pct": 6.7,
+      "rmse_pct": 7.93,
+      "pearson_r": 0.362,
+      "msess_vs_clim": 0.108
+    },
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "ENSO-IOD-EQWIN",
+      "model_label": "Pre-31-May Niño 3.4 + DMI + ERA5 EQUINOO",
+      "n_test_years": 34,
+      "mae_pct": 6.58,
+      "rmse_pct": 8.06,
+      "pearson_r": 0.319,
+      "msess_vs_clim": 0.08
+    },
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "ENSO-SOI-IOD-EQWIN",
+      "model_label": "Coupled ENSO (Niño 3.4 + SOI) + IOD + ERA5 EQUINOO",
+      "n_test_years": 34,
+      "mae_pct": 6.66,
+      "rmse_pct": 7.77,
+      "pearson_r": 0.416,
+      "msess_vs_clim": 0.145
+    },
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "FULL-PHYS-WITH-SNOW",
+      "model_label": "Full Multi-Driver (ENSO + SOI + IOD + EQUINOO + Rutgers Snow)",
+      "n_test_years": 34,
+      "mae_pct": 6.86,
+      "rmse_pct": 7.97,
+      "pearson_r": 0.362,
+      "msess_vs_clim": 0.099
+    },
+    {
+      "window": "Expanding CV (1983–2016)",
+      "model_id": "FULL-PHYS-PLUS-ASTRO",
+      "model_label": "Full Multi-Driver + 14 Symbolic Jyotiṣa Rules",
+      "n_test_years": 34,
+      "mae_pct": 7.6,
+      "rmse_pct": 8.71,
+      "pearson_r": 0.237,
+      "msess_vs_clim": -0.075
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "CLIM",
+      "model_label": "Climatology Baseline",
+      "n_test_years": 21,
+      "mae_pct": 6.87,
+      "rmse_pct": 8.24,
+      "pearson_r": -0.301,
+      "msess_vs_clim": -0.079
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "ASTRO-14",
+      "model_label": "Symbolic Jyotiṣa Only (14 Rules)",
+      "n_test_years": 21,
+      "mae_pct": 8.3,
+      "rmse_pct": 9.68,
+      "pearson_r": -0.192,
+      "msess_vs_clim": -0.488
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "RUTGERS-SNOW",
+      "model_label": "Rutgers Pre-Monsoon Eurasian Snow Only (DJF/MAM/May)",
+      "n_test_years": 21,
+      "mae_pct": 8.17,
+      "rmse_pct": 9.42,
+      "pearson_r": -0.546,
+      "msess_vs_clim": -0.409
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "SOI-ONLY",
+      "model_label": "Pre-31-May SOI Walker Circulation Only",
+      "n_test_years": 21,
+      "mae_pct": 6.6,
+      "rmse_pct": 7.84,
+      "pearson_r": 0.264,
+      "msess_vs_clim": 0.022
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "ENSO-IOD-EQWIN",
+      "model_label": "Pre-31-May Niño 3.4 + DMI + ERA5 EQUINOO",
+      "n_test_years": 21,
+      "mae_pct": 5.87,
+      "rmse_pct": 7.24,
+      "pearson_r": 0.416,
+      "msess_vs_clim": 0.166
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "ENSO-SOI-IOD-EQWIN",
+      "model_label": "Coupled ENSO (Niño 3.4 + SOI) + IOD + ERA5 EQUINOO",
+      "n_test_years": 21,
+      "mae_pct": 6.31,
+      "rmse_pct": 7.49,
+      "pearson_r": 0.397,
+      "msess_vs_clim": 0.109
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "FULL-PHYS-WITH-SNOW",
+      "model_label": "Full Multi-Driver (ENSO + SOI + IOD + EQUINOO + Rutgers Snow)",
+      "n_test_years": 21,
+      "mae_pct": 6.34,
+      "rmse_pct": 7.54,
+      "pearson_r": 0.378,
+      "msess_vs_clim": 0.097
+    },
+    {
+      "window": "Holdout (1996–2016)",
+      "model_id": "FULL-PHYS-PLUS-ASTRO",
+      "model_label": "Full Multi-Driver + 14 Symbolic Jyotiṣa Rules",
+      "n_test_years": 21,
+      "mae_pct": 7.23,
+      "rmse_pct": 8.57,
+      "pearson_r": 0.165,
+      "msess_vs_clim": -0.167
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import { EquinooTmaxSection } from '../components/EquinooTmaxSection';
 import { Era5PremonsoonSection } from '../components/Era5PremonsoonSection';
 import { ImdGriddedSection } from '../components/ImdGriddedSection';
 import { JyotisaReportSection } from '../components/JyotisaReportSection';
+import { PhysicalIndicesSnowSection } from '../components/PhysicalIndicesSnowSection';
 import {
   Footnote,
   KpiCard,
@@ -152,7 +153,13 @@ export function ResultsPage({
   lang: Language;
 }) {
   const [activeTab, setActiveTab] = useState<
-    'jyotisa' | 'climate' | 'equinoo_tmax' | 'era5_premonsoon' | 'gridded' | 'parts_ab'
+    | 'jyotisa'
+    | 'climate'
+    | 'physical_snow'
+    | 'equinoo_tmax'
+    | 'era5_premonsoon'
+    | 'gridded'
+    | 'parts_ab'
   >('jyotisa');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [customTk, setCustomTk] = useState<CustomTkAnalysisOutput | null>(null);
@@ -477,6 +484,17 @@ export function ResultsPage({
         >
           ERA5 Pre-Monsoon Vāyu &amp; Onset (1951–2026 · 780K Obs)
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('physical_snow')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'physical_snow'
+              ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+              : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          SOI, Multi-Driver &amp; Rutgers Eurasian Snow (1871–2026)
+        </button>
         {imdGriddedAudit && (
           <button
             type="button"
@@ -515,6 +533,8 @@ export function ResultsPage({
         <EquinooTmaxSection />
       ) : activeTab === 'era5_premonsoon' ? (
         <Era5PremonsoonSection />
+      ) : activeTab === 'physical_snow' ? (
+        <PhysicalIndicesSnowSection />
       ) : activeTab === 'gridded' && imdGriddedAudit ? (
         <ImdGriddedSection
           audit={imdGriddedAudit}
