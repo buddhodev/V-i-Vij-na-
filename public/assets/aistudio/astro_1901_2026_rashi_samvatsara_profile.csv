@@ -1,0 +1,52 @@
+profile_type,index,label,n_obs,mean_jjas_anom_pct,sd_jjas_anom_pct,mean_tmin_c,mean_tmax_c,mean_dtr_c,warm25_pct,window_tag
+Jupiter_Rashi,1,Meṣa (Aries),9,-1.6,8.69,,,,,Fiery Rāśi
+Saturn_Rashi,1,Meṣa (Aries),8,-1.24,7.65,,,,,Fiery Rāśi
+Jupiter_Rashi,2,Vṛṣabha (Taurus),12,-1.49,12.62,,,,,Earth/Air Rāśi
+Saturn_Rashi,2,Vṛṣabha (Taurus),10,-5.6,9.98,,,,,Earth/Air Rāśi
+Jupiter_Rashi,3,Mithuna (Gemini),11,-0.8,9.79,,,,,Earth/Air Rāśi
+Saturn_Rashi,3,Mithuna (Gemini),10,-1.02,9.64,,,,,Earth/Air Rāśi
+Jupiter_Rashi,4,Karkaṭa (Cancer),12,-2.19,9.64,,,,,Watery Rāśi
+Saturn_Rashi,4,Karkaṭa (Cancer),10,5.12,11.19,,,,,Watery Rāśi
+Jupiter_Rashi,5,Siṃha (Leo),13,-1.41,8.49,,,,,Fiery Rāśi
+Saturn_Rashi,5,Siṃha (Leo),10,-0.77,10.73,,,,,Fiery Rāśi
+Jupiter_Rashi,6,Kanyā (Virgo),13,4.29,6.41,,,,,Earth/Air Rāśi
+Saturn_Rashi,6,Kanyā (Virgo),11,-0.31,8.42,,,,,Earth/Air Rāśi
+Jupiter_Rashi,7,Tulā (Libra),10,0.87,8.99,,,,,Earth/Air Rāśi
+Saturn_Rashi,7,Tulā (Libra),11,1.47,6.85,,,,,Earth/Air Rāśi
+Jupiter_Rashi,8,Vṛścika (Scorpio),10,6.73,5.1,,,,,Watery Rāśi
+Saturn_Rashi,8,Vṛścika (Scorpio),10,-3.11,7.87,,,,,Watery Rāśi
+Jupiter_Rashi,9,Dhanu (Sagittarius),10,-3.68,9.75,,,,,Fiery Rāśi
+Saturn_Rashi,9,Dhanu (Sagittarius),11,2.46,9.57,,,,,Fiery Rāśi
+Jupiter_Rashi,10,Makara (Capricorn),8,0.55,9.96,,,,,Earth/Air Rāśi
+Saturn_Rashi,10,Makara (Capricorn),13,1.32,8.49,,,,,Earth/Air Rāśi
+Jupiter_Rashi,11,Kumbha (Aquarius),8,0.43,6.4,,,,,Earth/Air Rāśi
+Saturn_Rashi,11,Kumbha (Aquarius),12,1.23,9.62,,,,,Earth/Air Rāśi
+Jupiter_Rashi,12,Mīna (Pisces),8,-2.15,8.53,,,,,Watery Rāśi
+Saturn_Rashi,12,Mīna (Pisces),8,-1.02,6.92,,,,,Watery Rāśi
+Solar_Nakshatra_Thermal,1,Ashvini,1011,,,21.65,35.39,13.73,18.1,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,2,Bharani,1017,,,22.91,36.17,13.26,34.3,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,3,Krittika,1025,,,23.88,36.53,12.65,47.8,Transition
+Solar_Nakshatra_Thermal,4,Rohini,1029,,,24.54,36.49,11.95,53.9,Transition
+Solar_Nakshatra_Thermal,5,Mrigashira,1033,,,24.5,34.87,10.36,49.2,Transition
+Solar_Nakshatra_Thermal,6,Ardra,1036,,,24.18,33.03,8.86,40.6,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,7,Punarvasu,1034,,,23.86,31.75,7.89,33.5,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,8,Pushya,1032,,,23.67,31.1,7.43,29.6,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,9,Ashlesha,1029,,,23.53,30.86,7.33,26.5,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,10,Magha,1024,,,23.26,30.96,7.7,22,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,11,Purva Phalguni,1017,,,22.9,31.14,8.24,16.5,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,12,Uttara Phalguni,1010,,,22.35,31.46,9.12,10.4,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,13,Hasta,1002,,,21.33,31.69,10.37,4.9,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,14,Chitra,994,,,19.51,31.31,11.8,1.6,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,15,Svati,988,,,17.36,30.18,12.81,0.2,Mayūracitra Monsoon
+Solar_Nakshatra_Thermal,16,Vishakha,980,,,15.44,28.85,13.4,0.1,Transition
+Solar_Nakshatra_Thermal,17,Anuradha,976,,,13.67,27.36,13.69,0.1,Transition
+Solar_Nakshatra_Thermal,18,Jyeshtha,972,,,12.31,26.07,13.76,0.1,Transition
+Solar_Nakshatra_Thermal,19,Mula,968,,,11.07,24.96,13.89,0.1,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,20,Purva Ashadha,967,,,10.66,24.19,13.52,0,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,21,Uttara Ashadha,970,,,10.78,24.45,13.67,0,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,22,Shravana,971,,,11.49,25.36,13.87,0,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,23,Dhanishtha,976,,,12.74,26.93,14.19,0,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,24,Shatabhisha,981,,,14.46,28.88,14.42,0.1,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,25,Purva Bhadrapada,988,,,16.2,30.71,14.5,0.4,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,26,Uttara Bhadrapada,996,,,18.25,32.58,14.33,2.1,Mayūracitra Antecedent
+Solar_Nakshatra_Thermal,27,Revati,1003,,,20.03,34.13,14.1,7.7,Mayūracitra Antecedent

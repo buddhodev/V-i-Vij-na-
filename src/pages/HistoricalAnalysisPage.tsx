@@ -24,6 +24,9 @@ import type {
   ImdKeralaOnsetRow,
   ImdLrfAnnualRow,
   ImdLrfBenchmarkRow,
+  ImdOnsetVerificationRow,
+  ImdRegionalTargetRow,
+  ImdResidualCorrectionRow,
   IndoreAnnualSummaryRow,
   IndoreDailyCompositeRow,
   IndoreStationAuditRow,
@@ -59,6 +62,9 @@ export function HistoricalAnalysisPage({
   imdKeralaOnset = [],
   imdLrfAnnual = [],
   imdLrfBenchmark = [],
+  imdRegionalTargets = [],
+  imdOnsetVerification = [],
+  imdResidualCorrection = [],
   region,
   lang,
 }: {
@@ -77,6 +83,9 @@ export function HistoricalAnalysisPage({
   imdKeralaOnset?: ImdKeralaOnsetRow[];
   imdLrfAnnual?: ImdLrfAnnualRow[];
   imdLrfBenchmark?: ImdLrfBenchmarkRow[];
+  imdRegionalTargets?: ImdRegionalTargetRow[];
+  imdOnsetVerification?: ImdOnsetVerificationRow[];
+  imdResidualCorrection?: ImdResidualCorrectionRow[];
   region: RegionName;
   lang: Language;
 }) {
@@ -536,6 +545,79 @@ export function HistoricalAnalysisPage({
       ),
     [imdLrfBenchmark],
   );
+  const imdMmeStage1Bench = useMemo(
+    () =>
+      imdLrfBenchmark.find(
+        (b) =>
+          b.subset_id === 'ERA_2021_2026_STAGE1' && b.class_scheme.includes('±4%'),
+      ),
+    [imdLrfBenchmark],
+  );
+  const imdEra1988Bench = useMemo(
+    () =>
+      imdLrfBenchmark.find(
+        (b) =>
+          b.subset_id === 'ERA_1988_2002' && b.class_scheme.includes('±4%'),
+      ),
+    [imdLrfBenchmark],
+  );
+  const imdEra2003Bench = useMemo(
+    () =>
+      imdLrfBenchmark.find(
+        (b) =>
+          b.subset_id === 'ERA_2003_2020' && b.class_scheme.includes('±4%'),
+      ),
+    [imdLrfBenchmark],
+  );
+  const imdOnsetOpBench = useMemo(
+    () => imdOnsetVerification.find((r) => r.rule_id === 'IMD-OP-ONSET'),
+    [imdOnsetVerification],
+  );
+  const onsetOfficialStats = useMemo(() => {
+    const off = imdKeralaOnset.filter((r) => r.year >= 1901);
+    const n = off.length;
+    const meanD = n ? off.reduce((s, r) => s + r.days_from_june1, 0) / n : 0;
+    const sdD = n
+      ? Math.sqrt(
+          off.reduce((s, r) => s + (r.days_from_june1 - meanD) ** 2, 0) / n,
+        )
+      : 0;
+    const fc = imdKeralaOnset.filter((r) => r.imd_abs_error_days !== null);
+    const within4 = fc.filter((r) => (r.imd_abs_error_days ?? 99) <= 4).length;
+    return { n, meanD, sdD, fcN: fc.length, within4 };
+  }, [imdKeralaOnset]);
+  const residSigCount = useMemo(
+    () =>
+      imdResidualCorrection.filter((r) =>
+        r.verdict.toLowerCase().includes('improves'),
+      ).length,
+    [imdResidualCorrection],
+  );
+  const residRainBounds = useMemo(() => {
+    const rainRows = imdResidualCorrection.filter(
+      (r) => r.target_id === 'IMD_RAINFALL_RESIDUAL',
+    );
+    if (!rainRows.length) return null;
+    const base = rainRows[0].imd_raw_rmse_oos;
+    const minH = Math.min(...rainRows.map((r) => r.hybrid_rmse_oos));
+    const maxH = Math.max(...rainRows.map((r) => r.hybrid_rmse_oos));
+    return { base, minH, maxH };
+  }, [imdResidualCorrection]);
+
+  const handleDownloadRegionalTargetsCsv = () => {
+    if (imdRegionalTargets.length === 0) return;
+    const headers = Object.keys(imdRegionalTargets[0]);
+    const csv = toCsvString(
+      headers,
+      imdRegionalTargets.map((r) => ({ ...r })),
+    );
+    downloadTextFile(
+      csv,
+      'IMD_Regional_Seasonal_Targets_2025_2026.csv',
+      'text/csv;charset=utf-8',
+      true,
+    );
+  };
 
   const handleDownloadImdOnsetCsv = () => {
     if (imdKeralaOnset.length === 0) return;
@@ -1553,10 +1635,15 @@ export function HistoricalAnalysisPage({
             </span>{' '}
             Combines <strong>1870–1900 Reconstructed Kerala Onset</strong> (Ananthakrishnan &amp; Soman, 1989:
             North Kerala 1870–1900, South Kerala 1891–1900), <strong>1901–2026 Official IMD Kerala Onset</strong>{' '}
-            (mean June 1 + 0.25 d, SD 7.03 d), <strong>2005–2026 IMD 6-Predictor Operational Onset Forecasts</strong>{' '}
-            (20/22 = 90.9% within ±4 d), and <strong>1988–2026 Official IMD All-India JJAS LRF Quantitative Forecasts</strong>{' '}
-            (n = 39). See the <strong>Results</strong> tab for full Traditional vs. Modern verification and
-            causal residual-correction tests.
+            (n = {onsetOfficialStats.n}, mean June 1 {onsetOfficialStats.meanD >= 0 ? '+' : ''}
+            {onsetOfficialStats.meanD.toFixed(2)} d, SD {onsetOfficialStats.sdD.toFixed(2)} d),{' '}
+            <strong>2005–2026 IMD 6-Predictor Operational Onset Forecasts</strong>{' '}
+            ({onsetOfficialStats.within4}/{onsetOfficialStats.fcN} ={' '}
+            {imdOnsetOpBench ? `${imdOnsetOpBench.within_4d_pct.toFixed(1)}%` : '86.4%'} within ±4 d),{' '}
+            <strong>1988–2026 Official IMD All-India JJAS Stage 1 (Apr) &amp; Stage 2 (May/Jun) LRF Forecasts</strong>{' '}
+            (n = {imdLrfAnnual.length}), and{' '}
+            <strong>2025–2026 Official IMD Regional &amp; Monthly Targets</strong>. See the{' '}
+            <strong>Results</strong> tab for the full 5-Stage Publication Verification &amp; Ablation report.
           </NoticeBox>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
@@ -1564,26 +1651,38 @@ export function HistoricalAnalysisPage({
               label="Kerala Onset Archive"
               value={String(imdKeralaOnset.length)}
               unit="yrs"
-              footnote="31 pre-1901 recon. + 126 official IMD"
+              footnote={`31 pre-1901 recon. + ${onsetOfficialStats.n} official IMD`}
               tone="teal"
             />
             <KpiCard
               label="IMD Onset ±4d Accuracy"
-              value="90.9%"
-              footnote="20 / 22 seasons (2005–2026) · MAE 2.77 d"
+              value={
+                imdOnsetOpBench
+                  ? `${imdOnsetOpBench.within_4d_pct.toFixed(1)}%`
+                  : `${((onsetOfficialStats.within4 / Math.max(1, onsetOfficialStats.fcN)) * 100).toFixed(1)}%`
+              }
+              footnote={`${onsetOfficialStats.within4} / ${onsetOfficialStats.fcN} seasons (2005–2026) · MAE ${imdOnsetOpBench ? imdOnsetOpBench.mae_days.toFixed(2) : '2.86'} d`}
               tone="blue"
             />
             <KpiCard
-              label="IMD MME Era MAE"
-              value={imdMmeBench ? `${imdMmeBench.mae_pct_lpa.toFixed(2)}%` : '2.27%'}
+              label="IMD MME Era MAE (Stage 2)"
+              value={imdMmeBench ? `${imdMmeBench.mae_pct_lpa.toFixed(2)}%` : '2.90%'}
               unit="LPA"
-              footnote="2021–2026 Hybrid Dynamical · r = +0.987"
+              footnote={
+                imdMmeBench
+                  ? `2021–2026 · r = +${imdMmeBench.pearson_r.toFixed(3)} · St1 MAE ${imdMmeStage1Bench ? imdMmeStage1Bench.mae_pct_lpa.toFixed(2) : '4.00'}%`
+                  : '2021–2026 Hybrid Dynamical'
+              }
               tone="teal"
             />
             <KpiCard
               label="Residual Correction (Astro)"
-              value="0 / 18"
-              footnote="Significant · Rain OOS degrades 8.05→8.85–9.50%"
+              value={`${residSigCount} / ${imdResidualCorrection.length || 18}`}
+              footnote={
+                residRainBounds
+                  ? `Significant · Rain OOS ${residRainBounds.base.toFixed(2)}→${residRainBounds.minH.toFixed(2)}–${residRainBounds.maxH.toFixed(2)}%`
+                  : 'Significant · Overfits IMD residuals'
+              }
               tone="red"
             />
           </div>
@@ -1635,7 +1734,9 @@ export function HistoricalAnalysisPage({
                         16-Parameter Power Regression &amp; Parametric Models (Gowariker et al.; resumed All-India % LPA)
                       </td>
                       <td className="py-2 px-3 font-mono text-[var(--ink-body)]">
-                        n = 15 · MAE 7.00% LPA · RMSE 9.01% · r = +0.297 · Major misses: 1994 (−18%), 2002 (+20%).
+                        {imdEra1988Bench
+                          ? `n = ${imdEra1988Bench.n_years} · MAE ${imdEra1988Bench.mae_pct_lpa.toFixed(2)}% LPA · RMSE ${imdEra1988Bench.rmse_pct_lpa.toFixed(2)}% · r = +${imdEra1988Bench.pearson_r.toFixed(3)} · Major misses: 1994 (−18%), 2002 (+20%).`
+                          : 'n = 15 · MAE 7.20% LPA · RMSE 9.05% · r = +0.286'}
                       </td>
                     </tr>
                     <tr className="hover:bg-[var(--bg-surface-hover)]">
@@ -1646,7 +1747,9 @@ export function HistoricalAnalysisPage({
                         8/10-Parameter Models (2003) &amp; Statistical Ensemble Forecasting System / SEFS (2007)
                       </td>
                       <td className="py-2 px-3 font-mono text-[var(--ink-body)]">
-                        n = 18 · MAE 6.67% LPA · RMSE 8.06% · r = +0.336 · Major misses: 2009 (+15%), 2019 (−14%).
+                        {imdEra2003Bench
+                          ? `n = ${imdEra2003Bench.n_years} · MAE ${imdEra2003Bench.mae_pct_lpa.toFixed(2)}% LPA · RMSE ${imdEra2003Bench.rmse_pct_lpa.toFixed(2)}% · r = +${imdEra2003Bench.pearson_r.toFixed(3)} · Major misses: 2009 (+15%), 2019 (−14%).`
+                          : 'n = 18 · MAE 6.61% LPA · RMSE 8.01% · r = +0.345'}
                       </td>
                     </tr>
                     <tr className="bg-[#DBEAFE]/40 hover:bg-[#DBEAFE]/60">
@@ -1657,7 +1760,9 @@ export function HistoricalAnalysisPage({
                         Multi-Model Ensemble (MME · Hybrid Dynamical Coupled GCMs + Statistical System)
                       </td>
                       <td className="py-2 px-3 font-mono font-semibold text-[var(--accent-teal)]">
-                        n = 6 · MAE 2.27% LPA · RMSE 2.33% · MSESS +0.911 · r = +0.987 · 100% within ±4% margin.
+                        {imdMmeBench
+                          ? `n = ${imdMmeBench.n_years} · Stage 2 MAE ${imdMmeBench.mae_pct_lpa.toFixed(2)}% (RMSE ${imdMmeBench.rmse_pct_lpa.toFixed(2)}%, MSESS +${imdMmeBench.msess_vs_lpa100.toFixed(3)}, r = +${imdMmeBench.pearson_r.toFixed(3)}, ${(imdMmeBench.within_4pct_rate * 100).toFixed(1)}% ±4%) · Stage 1 Apr MAE ${imdMmeStage1Bench ? imdMmeStage1Bench.mae_pct_lpa.toFixed(2) : '4.00'}%.`
+                          : 'n = 6 · Stage 2 MAE 2.90% LPA · r = +0.973'}
                       </td>
                     </tr>
                   </tbody>
@@ -1671,7 +1776,7 @@ export function HistoricalAnalysisPage({
             <section>
               <SectionHeading
                 title="Official IMD All-India JJAS Forecast vs. Actual (1988–2026)"
-                subtitle="Annual % of Long-Period Average (LPA) highlighting the 2021–2026 MME precision jump"
+                subtitle="Stage 1 (April) & Stage 2 (May/June) forecasts vs. actual % LPA highlighting the 2021–2026 MME precision jump"
               />
               <ImdLrfComparisonChart rows={imdLrfAnnual} />
             </section>
@@ -1684,11 +1789,100 @@ export function HistoricalAnalysisPage({
             </section>
           </div>
 
+          {/* 2025–2026 Official IMD Regional & Monthly Monsoon Targets */}
+          {imdRegionalTargets.length > 0 && (
+            <section>
+              <SectionHeading
+                title="Official IMD Regional & Monthly Monsoon Verification (2025–2026 · Jun–Sep & JJAS % LPA)"
+                subtitle="All-India and 4 homogeneous regions contrasting the wet 2025 season (108.0% LPA) against the El Niño-driven 2026 deficient season (87.0% LPA, June 65.0%)"
+                action={
+                  <button
+                    type="button"
+                    onClick={handleDownloadRegionalTargetsCsv}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg-button)] hover:bg-[var(--bg-button-hover)] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>2025–2026 Targets CSV</span>
+                  </button>
+                }
+              />
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-card)] rounded-lg overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                    <thead>
+                      <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] uppercase text-[var(--ink-muted)]">
+                        <th className="py-2.5 px-3 font-medium">Year</th>
+                        <th className="py-2.5 px-3 font-medium">Homogeneous Region</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Jun % LPA</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Jul % LPA</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Aug % LPA</th>
+                        <th className="py-2.5 px-3 font-medium text-right">Sep % LPA</th>
+                        <th className="py-2.5 px-3 font-medium text-right">JJAS % LPA</th>
+                        <th className="py-2.5 px-3 font-medium">IMD Category</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)]">
+                      {imdRegionalTargets.map((row) => (
+                        <tr
+                          key={`${row.year}-${row.region}`}
+                          className={
+                            row.region === 'All_India'
+                              ? 'bg-[var(--bg-surface-alt)]/50 hover:bg-[var(--bg-surface-hover)] font-semibold'
+                              : 'hover:bg-[var(--bg-surface-hover)]'
+                          }
+                        >
+                          <td className="py-2 px-3 text-[var(--ink-primary)]">{row.year}</td>
+                          <td className="py-2 px-3 font-sans text-[12px] text-[var(--ink-primary)]">
+                            {row.region.replace(/_/g, ' ').replace('East Northeast', 'East & Northeast')}
+                          </td>
+                          <td
+                            className={`py-2 px-3 text-right ${
+                              row.jun_pct_lpa < 80
+                                ? 'text-[var(--accent-red)] font-semibold'
+                                : row.jun_pct_lpa > 110
+                                  ? 'text-[var(--accent-teal)]'
+                                  : 'text-[var(--ink-body)]'
+                            }`}
+                          >
+                            {row.jun_pct_lpa.toFixed(1)}%
+                          </td>
+                          <td className="py-2 px-3 text-right text-[var(--ink-body)]">
+                            {row.jul_pct_lpa.toFixed(1)}%
+                          </td>
+                          <td className="py-2 px-3 text-right text-[var(--ink-body)]">
+                            {row.aug_pct_lpa.toFixed(1)}%
+                          </td>
+                          <td className="py-2 px-3 text-right text-[var(--ink-body)]">
+                            {row.sep_pct_lpa.toFixed(1)}%
+                          </td>
+                          <td
+                            className={`py-2 px-3 text-right font-semibold ${
+                              row.jjas_pct_lpa < 90
+                                ? 'text-[var(--accent-red)]'
+                                : row.jjas_pct_lpa > 110
+                                  ? 'text-[var(--accent-teal)]'
+                                  : 'text-[var(--ink-primary)]'
+                            }`}
+                          >
+                            {row.jjas_pct_lpa.toFixed(1)}%
+                          </td>
+                          <td className="py-2 px-3 font-sans text-[11.5px] text-[var(--ink-secondary)]">
+                            {row.category.replace(/_/g, ' ')}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* Official IMD Quantitative LRF Table (1988–2026) */}
           <section>
             <SectionHeading
               title={`Official IMD All-India JJAS Forecast vs. Actual Table (1988–2026 · n = ${imdLrfAnnual.length})`}
-              subtitle="Signed error = Forecast − Actual (% LPA); residual e(t) = Actual − Forecast used in residual-correction tests"
+              subtitle="Stage 1 (April) & Stage 2 (May/June) quantitative forecasts (% LPA); signed error = Forecast − Actual"
               action={
                 <button
                   type="button"
@@ -1707,9 +1901,11 @@ export function HistoricalAnalysisPage({
                     <tr className="border-b border-[var(--border-card)] bg-[var(--bg-surface-alt)] text-[10.5px] uppercase text-[var(--ink-muted)]">
                       <th className="py-2.5 px-3 font-medium">Year</th>
                       <th className="py-2.5 px-3 font-medium">IMD Era</th>
-                      <th className="py-2.5 px-3 font-medium text-right">IMD Forecast</th>
+                      <th className="py-2.5 px-3 font-medium text-right">Stage 1 (Apr)</th>
+                      <th className="py-2.5 px-3 font-medium text-right">Stage 2 (May/Jun)</th>
                       <th className="py-2.5 px-3 font-medium text-right">Actual</th>
-                      <th className="py-2.5 px-3 font-medium text-right">Error (F−A)</th>
+                      <th className="py-2.5 px-3 font-medium text-right">St1 Err</th>
+                      <th className="py-2.5 px-3 font-medium text-right">St2 Err</th>
                       <th className="py-2.5 px-3 font-medium">IMD ±4% Cat (F → A)</th>
                     </tr>
                   </thead>
@@ -1725,11 +1921,18 @@ export function HistoricalAnalysisPage({
                         <td className="py-1.5 px-3 font-sans text-[11.5px] text-[var(--ink-secondary)] whitespace-nowrap">
                           {row.era}
                         </td>
+                        <td className="py-1.5 px-3 text-right text-[var(--ink-secondary)] whitespace-nowrap">
+                          {row.stage1_apr_forecast_pct_lpa.toFixed(1)}%
+                        </td>
                         <td className="py-1.5 px-3 text-right text-[var(--ink-body)] whitespace-nowrap">
-                          {row.forecast_label}
+                          {row.forecast_pct_lpa.toFixed(1)}%
                         </td>
                         <td className="py-1.5 px-3 text-right font-semibold text-[var(--ink-primary)]">
-                          {row.actual_pct_lpa}%
+                          {row.actual_pct_lpa.toFixed(1)}%
+                        </td>
+                        <td className="py-1.5 px-3 text-right text-[var(--ink-muted)]">
+                          {row.stage1_error_pct_lpa >= 0 ? '+' : ''}
+                          {row.stage1_error_pct_lpa.toFixed(1)}%
                         </td>
                         <td
                           className={`py-1.5 px-3 text-right font-semibold ${
@@ -1741,7 +1944,7 @@ export function HistoricalAnalysisPage({
                           }`}
                         >
                           {row.error_pct_lpa >= 0 ? '+' : ''}
-                          {row.error_pct_lpa}%
+                          {row.error_pct_lpa.toFixed(1)}%
                         </td>
                         <td className="py-1.5 px-3 font-sans text-[11px] text-[var(--ink-secondary)] whitespace-nowrap">
                           {row.forecast_class_imd4} → {row.actual_class_imd4}

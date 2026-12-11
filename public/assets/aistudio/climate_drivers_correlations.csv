@@ -29,13 +29,13 @@ IMD 0.25° Gridded South Peninsula,1901–2024,Niño 3.4 (May),Pre-Monsoon (Caus
 IMD 0.25° Gridded South Peninsula,1901–2024,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),124,-0.212,-0.192,4.5,0.01787,Yes
 IMD 0.25° Gridded South Peninsula,1901–2024,IOD DMI (JJAS),Concurrent (JJAS),124,-0.0108,-0.0702,0.01,0.905337,No
 IMD 0.25° Gridded South Peninsula,1901–2024,IOD DMI (May),Pre-Monsoon (Causal),124,0.0699,0.0282,0.49,0.441076,No
-IMD Operational Forecast Residual,1988–2026,Niño 3.4 (JJAS),Concurrent (JJAS),39,-0.1323,-0.2237,1.75,0.424431,No
-IMD Operational Forecast Residual,1988–2026,Niño 3.4 (May),Pre-Monsoon (Causal),39,-0.0052,-0.0338,0,0.975012,No
-IMD Operational Forecast Residual,1988–2026,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),39,-0.2425,-0.2936,5.88,0.137679,No
-IMD Operational Forecast Residual,1988–2026,IOD DMI (JJAS),Concurrent (JJAS),38,0.2329,0.08,5.42,0.160436,No
-IMD Operational Forecast Residual,1988–2026,IOD DMI (May),Pre-Monsoon (Causal),39,0.2009,0.0878,4.04,0.221737,No
-IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (JJAS),Concurrent (JJAS),157,0.2361,0.2579,5.58,0.002821,Yes
-IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (May),Pre-Monsoon (Causal),157,0.234,0.2599,5.47,0.003093,Yes
-IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),156,-0.1624,-0.1831,2.64,0.042744,Yes
-IMD Kerala Monsoon Onset,1870–2026,IOD DMI (JJAS),Concurrent (JJAS),156,0.0597,0.0543,0.36,0.459899,No
-IMD Kerala Monsoon Onset,1870–2026,IOD DMI (May),Pre-Monsoon (Causal),157,0.0971,0.0571,0.94,0.226524,No
+IMD Operational Forecast Residual,1988–2026,Niño 3.4 (JJAS),Concurrent (JJAS),39,-0.1712,-0.2515,2.93,0.299552,No
+IMD Operational Forecast Residual,1988–2026,Niño 3.4 (May),Pre-Monsoon (Causal),39,-0.0325,-0.0803,0.11,0.84516,No
+IMD Operational Forecast Residual,1988–2026,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),39,-0.2499,-0.2858,6.24,0.125641,No
+IMD Operational Forecast Residual,1988–2026,IOD DMI (JJAS),Concurrent (JJAS),38,0.2191,0.0735,4.8,0.187551,No
+IMD Operational Forecast Residual,1988–2026,IOD DMI (May),Pre-Monsoon (Causal),39,0.1793,0.067,3.22,0.27668,No
+IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (JJAS),Concurrent (JJAS),157,0.2361,0.2581,5.57,0.002828,Yes
+IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (May),Pre-Monsoon (Causal),157,0.2328,0.259,5.42,0.003248,Yes
+IMD Kerala Monsoon Onset,1870–2026,Niño 3.4 (MAM−DJF Tendency),Pre-Monsoon (Causal),156,-0.162,-0.1824,2.63,0.043166,Yes
+IMD Kerala Monsoon Onset,1870–2026,IOD DMI (JJAS),Concurrent (JJAS),156,0.0602,0.0547,0.36,0.456166,No
+IMD Kerala Monsoon Onset,1870–2026,IOD DMI (May),Pre-Monsoon (Causal),157,0.0962,0.0554,0.93,0.231088,No

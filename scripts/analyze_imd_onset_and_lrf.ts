@@ -63,41 +63,41 @@ const PRE_1901_ONSET: Array<[number, string, string]> = [
   [1900, '10 June', '10 June'],
 ];
 
-/** Official IMD Kerala Monsoon Onset Dates (1901–2026, n = 126 years). */
-const OFFICIAL_ONSET_1901_2026: Array<[number, string]> = [
-  [1901, '7 June'], [1902, '6 June'], [1903, '12 June'], [1904, '7 June'],
-  [1905, '10 June'], [1906, '13 June'], [1907, '8 June'], [1908, '11 June'],
-  [1909, '2 June'], [1910, '2 June'], [1911, '6 June'], [1912, '8 June'],
-  [1913, '2 June'], [1914, '4 June'], [1915, '15 June'], [1916, '2 June'],
-  [1917, '31 May'], [1918, '11 May'], [1919, '3 June'], [1920, '3 June'],
-  [1921, '2 June'], [1922, '31 May'], [1923, '11 June'], [1924, '2 June'],
-  [1925, '27 May'], [1926, '6 June'], [1927, '27 May'], [1928, '3 June'],
-  [1929, '29 May'], [1930, '8 June'], [1931, '4 June'], [1932, '2 June'],
-  [1933, '22 May'], [1934, '8 June'], [1935, '12 June'], [1936, '19 May'],
-  [1937, '4 June'], [1938, '26 May'], [1939, '5 June'], [1940, '14 June'],
-  [1941, '23 May'], [1942, '10 June'], [1943, '29 May'], [1944, '3 June'],
-  [1945, '5 June'], [1946, '29 May'], [1947, '3 June'], [1948, '11 June'],
-  [1949, '23 May'], [1950, '27 May'], [1951, '31 May'], [1952, '20 May'],
-  [1953, '7 June'], [1954, '31 May'], [1955, '29 May'], [1956, '21 May'],
-  [1957, '1 June'], [1958, '14 June'], [1959, '31 May'], [1960, '14 May'],
-  [1961, '18 May'], [1962, '17 May'], [1963, '31 May'], [1964, '6 June'],
-  [1965, '26 May'], [1966, '1 June'], [1967, '9 June'], [1968, '8 June'],
-  [1969, '17 May'], [1970, '26 May'], [1971, '27 May'], [1972, '18 June'],
-  [1973, '4 June'], [1974, '26 May'], [1975, '31 May'], [1976, '31 May'],
-  [1977, '30 May'], [1978, '28 May'], [1979, '11 June'], [1980, '1 June'],
-  [1981, '30 May'], [1982, '30 May'], [1983, '13 June'], [1984, '31 May'],
-  [1985, '28 May'], [1986, '4 June'], [1987, '2 June'], [1988, '26 May'],
-  [1989, '3 June'], [1990, '19 May'], [1991, '2 June'], [1992, '5 June'],
-  [1993, '27 May'], [1994, '28 May'], [1995, '8 June'], [1996, '3 June'],
-  [1997, '9 June'], [1998, '2 June'], [1999, '25 May'], [2000, '1 June'],
-  [2001, '23 May'], [2002, '29 May'], [2003, '8 June'], [2004, '18 May'],
-  [2005, '7 June'], [2006, '26 May'], [2007, '28 May'], [2008, '31 May'],
-  [2009, '23 May'], [2010, '31 May'], [2011, '29 May'], [2012, '5 June'],
-  [2013, '1 June'], [2014, '6 June'], [2015, '5 June'], [2016, '8 June'],
-  [2017, '30 May'], [2018, '29 May'], [2019, '8 June'], [2020, '1 June'],
-  [2021, '3 June'], [2022, '29 May'], [2023, '8 June'], [2024, '30 May'],
-  [2025, '24 May'], [2026, '4 June'],
-];
+/** Helper to format YYYY-MM-DD (May/June) into readable "D May" / "D June". */
+function formatIsoMayJune(isoDate: string): string {
+  const m = isoDate.trim().match(/^\d{4}-(\d{2})-(\d{2})$/);
+  if (!m) return isoDate.trim();
+  const mon = Number(m[1]);
+  const day = Number(m[2]);
+  return `${day} ${mon === 5 ? 'May' : mon === 6 ? 'June' : `M${mon}`}`;
+}
+
+/** Official IMD Kerala Monsoon Onset Dates (1901–2026, n = 126 years) loaded directly from attached CSV. */
+const ONSET_CSV_PATH = path.join(
+  OUT_DIR,
+  'IMD_Kerala_Onset_Dates_1901_2026_0a191105.csv',
+);
+const OFFICIAL_ONSET_1901_2026: Array<{
+  year: number;
+  isoDate: string;
+  dateLabel: string;
+  doy: number;
+  daysFromJune1: number;
+  csvCategory: string;
+}> = Papa.parse<Record<string, string>>(
+  fs.readFileSync(ONSET_CSV_PATH, 'utf-8'),
+  { header: true, skipEmptyLines: true },
+).data
+  .filter((r) => (r.Year ?? '').trim().length > 0)
+  .map((r) => ({
+    year: Number(r.Year),
+    isoDate: (r.Kerala_Onset_Date ?? '').trim(),
+    dateLabel: formatIsoMayJune(r.Kerala_Onset_Date ?? ''),
+    doy: Number(r.Onset_DOY),
+    daysFromJune1: Number(r.Onset_Anomaly_Days_vs_June1),
+    csvCategory: (r.Onset_Category ?? '').trim(),
+  }))
+  .sort((a, b) => a.year - b.year);
 
 /** IMD Operational Kerala Onset Forecasts (2005–2026, ±4-day model error margin). */
 const IMD_ONSET_FORECASTS: Record<number, string> = {
@@ -125,48 +125,38 @@ const IMD_ONSET_FORECASTS: Record<number, string> = {
   2026: '26 May',
 };
 
-/** Official IMD Quantitative All-India JJAS LRF Forecasts vs. Actual (1988–2026, % LPA). */
-const IMD_LRF_1988_2026: Array<[number, string, number, number]> = [
-  [1988, '113% (109–117%)', 113, 119],
-  [1989, '102% (98–106%)', 102, 101],
-  [1990, '101% (97–105%)', 101, 106],
-  [1991, '94% (90–98%)', 94, 92],
-  [1992, '92% (88–96%)', 92, 92],
-  [1993, '103%', 103, 101],
-  [1994, '92%', 92, 110],
-  [1995, '97%', 97, 100],
-  [1996, '96%', 96, 102],
-  [1997, '92%', 92, 102],
-  [1998, '99%', 99, 106],
-  [1999, '108%', 108, 96],
-  [2000, '99%', 99, 92],
-  [2001, '98%', 98, 92],
-  [2002, '101%', 101, 81],
-  [2003, '98% (±4%)', 98, 102],
-  [2004, '100% (±4%)', 100, 87],
-  [2005, '98% (±4%)', 98, 99],
-  [2006, '92% (±4%)', 92, 100],
-  [2007, '93% (±4%)', 93, 106],
-  [2008, '100% (±4%)', 100, 98],
-  [2009, '93% (±4%)', 93, 78],
-  [2010, '102% (±4%)', 102, 102],
-  [2011, '95% (±4%)', 95, 102],
-  [2012, '96% (±4%)', 96, 93],
-  [2013, '98% (±4%)', 98, 106],
-  [2014, '93% (±4%)', 93, 88],
-  [2015, '88% (±4%)', 88, 86],
-  [2016, '106% (±4%)', 106, 97],
-  [2017, '98% (±4%)', 98, 95],
-  [2018, '97% (±4%)', 97, 91],
-  [2019, '96% (±4%)', 96, 110],
-  [2020, '102% (±4%)', 102, 109],
-  [2021, '101% (±4%)', 101, 99],
-  [2022, '103% (±4%)', 103, 106],
-  [2023, '96% (±4%)', 96, 94.4],
-  [2024, '106% (±4%)', 106, 108],
-  [2025, '106% (±4%)', 106, 108],
-  [2026, '90% (±4%)', 90, 87],
-];
+/** Official IMD Quantitative All-India JJAS LRF Forecasts vs. Actual (1988–2026, Stage 1 April + Stage 2 May/June) loaded directly from attached CSV. */
+const LRF_CSV_PATH = path.join(
+  OUT_DIR,
+  'IMD_Operational_LRF_Benchmark_1988_2026_ba556a55.csv',
+);
+const IMD_LRF_1988_2026: Array<{
+  year: number;
+  imdModelEra: string;
+  stage1AprFc: number;
+  stage2MayJunFc: number;
+  actualPct: number;
+  stage1Err: number;
+  stage2Err: number;
+  stage1AbsErr: number;
+  stage2AbsErr: number;
+}> = Papa.parse<Record<string, string>>(
+  fs.readFileSync(LRF_CSV_PATH, 'utf-8'),
+  { header: true, skipEmptyLines: true },
+).data
+  .filter((r) => (r.Year ?? '').trim().length > 0)
+  .map((r) => ({
+    year: Number(r.Year),
+    imdModelEra: (r.IMD_Model_Era ?? '').trim(),
+    stage1AprFc: Number(r.Stage1_Apr_Forecast_PctLPA),
+    stage2MayJunFc: Number(r.Stage2_MayJun_Forecast_PctLPA),
+    actualPct: Number(r.Actual_JJAS_PctLPA),
+    stage1Err: Number(r.Stage1_Error_Pct),
+    stage2Err: Number(r.Stage2_Error_Pct),
+    stage1AbsErr: Number(r.Stage1_Abs_Error),
+    stage2AbsErr: Number(r.Stage2_Abs_Error),
+  }))
+  .sort((a, b) => a.year - b.year);
 
 // ---------------------------------------------------------------------------
 // 2. Calendar & Mathematical Helpers
@@ -553,7 +543,7 @@ function evalThreeClass(actualCls: number[], predCls: number[]) {
 if (PRE_1901_ONSET.length !== 31) throw new Error('Expected 31 pre-1901 onset years');
 if (OFFICIAL_ONSET_1901_2026.length !== 126) throw new Error('Expected 126 official onset years');
 for (let i = 0; i < OFFICIAL_ONSET_1901_2026.length; i++) {
-  if (OFFICIAL_ONSET_1901_2026[i][0] !== 1901 + i) {
+  if (OFFICIAL_ONSET_1901_2026[i].year !== 1901 + i) {
     throw new Error(`Gap in official onset year at ${1901 + i}`);
   }
 }
@@ -596,8 +586,10 @@ for (const [yr, nkDate, skDate] of PRE_1901_ONSET) {
   });
 }
 
-for (const [yr, actualDate] of OFFICIAL_ONSET_1901_2026) {
-  const d = parseMayJuneToDaysFromJune1(actualDate);
+for (const row of OFFICIAL_ONSET_1901_2026) {
+  const yr = row.year;
+  const actualDate = row.dateLabel;
+  const d = row.daysFromJune1;
   const cat = d <= -4 ? 'Early (≤ 28 May)' : d >= 4 ? 'Late (≥ 5 June)' : 'Normal (29 May–4 June)';
   const fcDate = IMD_ONSET_FORECASTS[yr] ?? '';
   let fcD = '';
@@ -619,7 +611,7 @@ for (const [yr, actualDate] of OFFICIAL_ONSET_1901_2026) {
     south_kerala_date: '—',
     days_from_june1: d,
     doy_standard: 152 + d,
-    doy_calendar: daysFromJune1ToCalendarDoy(yr, d),
+    doy_calendar: row.doy,
     onset_category: cat,
     imd_forecast_date: fcDate || '—',
     imd_forecast_days_from_june1: fcD,
@@ -654,21 +646,31 @@ function clsImd4(pct: number): { code: number; label: string } {
   return { code: 1, label: 'Normal (96–104%)' };
 }
 
-const lrfAnnualRows = IMD_LRF_1988_2026.map(([year, fcLabel, fcPct, actPct]) => {
-  const err = Number((fcPct - actPct).toFixed(2));
+const lrfAnnualRows = IMD_LRF_1988_2026.map((row) => {
+  const err = Number((row.stage2MayJunFc - row.actualPct).toFixed(2));
   const absErr = Number(Math.abs(err).toFixed(2));
+  const s1Err = Number((row.stage1AprFc - row.actualPct).toFixed(2));
+  const s1AbsErr = Number(Math.abs(s1Err).toFixed(2));
+  const fcLabel =
+    row.stage1AprFc !== row.stage2MayJunFc
+      ? `${row.stage2MayJunFc}% (Apr: ${row.stage1AprFc}%)`
+      : `${row.stage2MayJunFc}%`;
   return {
-    year,
-    era: lrfEra(year),
+    year: row.year,
+    era: lrfEra(row.year),
+    imd_model_era: row.imdModelEra,
     forecast_label: fcLabel,
-    forecast_pct_lpa: fcPct,
-    actual_pct_lpa: actPct,
+    stage1_apr_forecast_pct_lpa: row.stage1AprFc,
+    forecast_pct_lpa: row.stage2MayJunFc,
+    actual_pct_lpa: row.actualPct,
+    stage1_error_pct_lpa: s1Err,
+    stage1_abs_error_pct_lpa: s1AbsErr,
     error_pct_lpa: err,
     abs_error_pct_lpa: absErr,
-    forecast_class_pm10: cls10(fcPct).label,
-    actual_class_pm10: cls10(actPct).label,
-    forecast_class_imd4: clsImd4(fcPct).label,
-    actual_class_imd4: clsImd4(actPct).label,
+    forecast_class_pm10: cls10(row.stage2MayJunFc).label,
+    actual_class_pm10: cls10(row.actualPct).label,
+    forecast_class_imd4: clsImd4(row.stage2MayJunFc).label,
+    actual_class_imd4: clsImd4(row.actualPct).label,
   };
 });
 
@@ -678,20 +680,23 @@ fs.writeFileSync(
   'utf-8',
 );
 
-// C. Build imd_lrf_verification_benchmark.csv (Full Era, Sub-Eras, 1996–2016 Holdout Overlap, ±10% & ±4% schemes)
+// C. Build imd_lrf_verification_benchmark.csv (Full Era, Sub-Eras, Stage 1 vs Stage 2, 1996–2016 Holdout Overlap, ±10% & ±4% schemes)
 interface LrfSubset {
   id: string;
   label: string;
   span: string;
+  useStage1?: boolean;
   rows: typeof lrfAnnualRows;
 }
 
 const lrfSubsets: LrfSubset[] = [
-  { id: 'ALL_1988_2026', label: 'Official IMD LRF (All Quantitative Years)', span: '1988–2026', rows: lrfAnnualRows },
+  { id: 'ALL_1988_2026', label: 'Official IMD LRF · Stage 2 May/Jun (All Years)', span: '1988–2026', rows: lrfAnnualRows },
+  { id: 'ALL_1988_2026_STAGE1', label: 'Official IMD LRF · Stage 1 April (All Years)', span: '1988–2026', useStage1: true, rows: lrfAnnualRows },
   { id: 'ERA_1988_2002', label: 'IMD 16-Param Power Regression Era', span: '1988–2002', rows: lrfAnnualRows.filter((r) => r.year <= 2002) },
-  { id: 'ERA_2003_2020', label: 'IMD 8/10-Param & SEFS Era', span: '2003–2020', rows: lrfAnnualRows.filter((r) => r.year >= 2003 && r.year <= 2020) },
-  { id: 'ERA_2021_2026', label: 'IMD Hybrid Dynamical MME Era', span: '2021–2026', rows: lrfAnnualRows.filter((r) => r.year >= 2021) },
-  { id: 'HOLDOUT_1996_2016', label: 'Official IMD LRF (App Holdout Overlap)', span: '1996–2016', rows: lrfAnnualRows.filter((r) => r.year >= 1996 && r.year <= 2016) },
+  { id: 'ERA_2003_2020', label: 'IMD 8/10-Param & SEFS Era (Stage 2)', span: '2003–2020', rows: lrfAnnualRows.filter((r) => r.year >= 2003 && r.year <= 2020) },
+  { id: 'ERA_2021_2026', label: 'IMD Hybrid Dynamical MME Era (Stage 2 May/Jun)', span: '2021–2026', rows: lrfAnnualRows.filter((r) => r.year >= 2021) },
+  { id: 'ERA_2021_2026_STAGE1', label: 'IMD Hybrid Dynamical MME Era (Stage 1 April)', span: '2021–2026', useStage1: true, rows: lrfAnnualRows.filter((r) => r.year >= 2021) },
+  { id: 'HOLDOUT_1996_2016', label: 'Official IMD LRF (App Holdout Overlap · Stage 2)', span: '1996–2016', rows: lrfAnnualRows.filter((r) => r.year >= 1996 && r.year <= 2016) },
 ];
 
 const lrfBenchmarkRows: Array<Record<string, string | number>> = [];
@@ -699,18 +704,26 @@ const lrfBenchmarkRows: Array<Record<string, string | number>> = [];
 for (const scheme of ['IMD Official (±4% · <96 / 96–104 / >104)', 'App Standard (±10% · <90 / 90–110 / >110)'] as const) {
   const useImd4 = scheme.startsWith('IMD');
   for (const sub of lrfSubsets) {
-    const fc = sub.rows.map((r) => r.forecast_pct_lpa);
+    const fc = sub.rows.map((r) =>
+      sub.useStage1 ? r.stage1_apr_forecast_pct_lpa : r.forecast_pct_lpa,
+    );
     const act = sub.rows.map((r) => r.actual_pct_lpa);
+    const errs = sub.rows.map((r) =>
+      sub.useStage1 ? r.stage1_error_pct_lpa : r.error_pct_lpa,
+    );
+    const absErrs = sub.rows.map((r) =>
+      sub.useStage1 ? r.stage1_abs_error_pct_lpa : r.abs_error_pct_lpa,
+    );
     const n = sub.rows.length;
-    const mae = mean(sub.rows.map((r) => r.abs_error_pct_lpa));
-    const mse = mean(sub.rows.map((r) => r.error_pct_lpa ** 2));
+    const mae = mean(absErrs);
+    const mse = mean(errs.map((e) => e * e));
     const rmse = Math.sqrt(mse);
-    const bias = mean(sub.rows.map((r) => r.error_pct_lpa));
+    const bias = mean(errs);
     const mseClim = mean(act.map((a) => (100 - a) ** 2));
     const msess = mseClim > 1e-12 ? 1 - mse / mseClim : 0;
     const r = pearsonR(fc, act);
     const rho = spearmanRho(fc, act);
-    const within4Pct = (sub.rows.filter((r) => r.abs_error_pct_lpa <= 4).length / n) * 100;
+    const within4Pct = (absErrs.filter((ae) => ae <= 4).length / n) * 100;
 
     const actCls = act.map((a) => (useImd4 ? clsImd4(a).code : cls10(a).code));
     const predCls = fc.map((f) => (useImd4 ? clsImd4(f).code : cls10(f).code));
@@ -1435,7 +1448,7 @@ if (fs.existsSync(wholeIndiaPath)) {
   const rainMap = new Map<number, number>();
   for (const r of parsed) {
     const y = Number(r.YEAR ?? r.Year);
-    const jjas = Number(r['Jun-Sep'] ?? r.JJAS);
+    const jjas = Number(r['Monsoon Season'] ?? r['Jun-Sep'] ?? r.JJAS);
     if (Number.isFinite(y) && Number.isFinite(jjas)) rainMap.set(y, jjas);
   }
   const xs: number[] = [], ys: number[] = [];

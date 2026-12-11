@@ -831,7 +831,7 @@ export function JyotisaReportSection({
                   </td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
                     {hasImdOnset
-                      ? '(b) Formula D onset_error_days verified below: 1870–1900 reconstructed (Ananthakrishnan & Soman, 1989) + 1901–2026 official IMD; IMD 6-predictor operational model MAE = 2.77 d (90.9% ±4d, HSS = +0.727) vs. 0/8 classical rules supported.'
+                      ? `(b) Formula D onset_error_days verified below: 1870–1900 reconstructed (Ananthakrishnan & Soman, 1989) + 1901–2026 official IMD; IMD 6-predictor operational model MAE = ${imdOnsetBench ? imdOnsetBench.mae_days.toFixed(2) : '2.86'} d (${imdOnsetBench ? imdOnsetBench.within_4d_pct.toFixed(1) : '86.4'}% ±4d, HSS = +${imdOnsetBench ? imdOnsetBench.early_hss.toFixed(3) : '0.727'}) vs. ${onsetAstroSupported}/8 classical rules supported.`
                       : 'Formula D onset_error_days = UNVERIFIED.'}
                   </td>
                 </tr>
@@ -847,12 +847,12 @@ export function JyotisaReportSection({
                     }`}
                   >
                     {hasImdLrf
-                      ? `(a) UPLOADED (${imdLrfAnnual.length} quantitative yrs + 4 historical eras)`
+                      ? `(a) UPLOADED (${imdLrfAnnual.length} quantitative yrs · Stage 1 & Stage 2 + 4 historical eras)`
                       : 'MISSING INPUT — NOT UPLOADED'}
                   </td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
                     {hasImdLrf
-                      ? '(b) Benchmarked in Part A (2021–2026 MME MAE = 2.27% LPA, r = +0.987, MSESS = +0.911) and used below for causal Expanding-Origin & LOO Residual-Correction tests (0/18 traditional correctors significant).'
+                      ? `(b) Benchmarked in Part A (2021–2026 MME Stage 2 MAE = ${imdMmeBench ? imdMmeBench.mae_pct_lpa.toFixed(2) : '2.90'}% LPA, r = +${imdMmeBench ? imdMmeBench.pearson_r.toFixed(3) : '0.973'}, MSESS = +${imdMmeBench ? imdMmeBench.msess_vs_lpa100.toFixed(3) : '0.799'}) and used below for causal Expanding-Origin & LOO Residual-Correction tests (${residSupportedCount}/${imdResidualCorrection.length || 18} traditional correctors significant).`
                       : 'Benchmarked against Climatology, Naïve Persistence, and Rainfall ML baselines instead.'}
                   </td>
                 </tr>
@@ -882,41 +882,67 @@ export function JyotisaReportSection({
           />
 
           {/* 4 Headline KPIs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-            <KpiCard
-              label="Modern IMD MME (2021–2026)"
-              value={imdMmeBench ? `${imdMmeBench.mae_pct_lpa.toFixed(2)}%` : '2.27%'}
-              unit="LPA MAE"
-              footnote={
-                imdMmeBench
-                  ? `r = +${imdMmeBench.pearson_r.toFixed(3)} · MSESS +${imdMmeBench.msess_vs_lpa100.toFixed(3)} · 100% ±4%`
-                  : '100% within ±4% margin'
-              }
-              tone="teal"
-            />
-            <KpiCard
-              label="IMD Kerala Onset (2005–2026)"
-              value={imdOnsetBench ? `${imdOnsetBench.within_4d_pct.toFixed(1)}%` : '90.9%'}
-              footnote={
-                imdOnsetBench
-                  ? `20/22 within ±4d · MAE ${imdOnsetBench.mae_days.toFixed(2)} d · HSS +${imdOnsetBench.early_hss.toFixed(3)}`
-                  : 'MAE 2.77 d · q = 0.0005'
-              }
-              tone="blue"
-            />
-            <KpiCard
-              label="Classical Onset Rules (1976–2026)"
-              value={`${onsetAstroSupported} / 8`}
-              footnote="Supported · MAE 4.35–4.68 d · all q = 1.0000"
-              tone="amber"
-            />
-            <KpiCard
-              label="Residual Correction (IMD + Astro)"
-              value={`${residSupportedCount} / ${imdResidualCorrection.length}`}
-              footnote="Significant · Rain OOS degrades 8.05→8.85–9.50%"
-              tone="red"
-            />
-          </div>
+          {(() => {
+            const astroOnsetRows = imdOnsetVerification.filter(
+              (r) => r.rule_id !== 'IMD-OP-ONSET' && r.rule_id !== 'CLIM-JUNE1',
+            );
+            const astroMinMae = astroOnsetRows.length
+              ? Math.min(...astroOnsetRows.map((r) => r.mae_days))
+              : 4.32;
+            const astroMaxMae = astroOnsetRows.length
+              ? Math.max(...astroOnsetRows.map((r) => r.mae_days))
+              : 4.64;
+            const rainResidRows = imdResidualCorrection.filter(
+              (r) => r.target_id === 'IMD_RAINFALL_RESIDUAL',
+            );
+            const rawRainRmse = rainResidRows[0]?.imd_raw_rmse_oos ?? 8.08;
+            const minHybRmse = rainResidRows.length
+              ? Math.min(...rainResidRows.map((r) => r.hybrid_rmse_oos))
+              : 8.83;
+            const maxHybRmse = rainResidRows.length
+              ? Math.max(...rainResidRows.map((r) => r.hybrid_rmse_oos))
+              : 9.51;
+            const onsetHits = imdOnsetBench
+              ? Math.round((imdOnsetBench.within_4d_pct / 100) * imdOnsetBench.n_years)
+              : 19;
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+                <KpiCard
+                  label="Modern IMD MME (2021–2026)"
+                  value={imdMmeBench ? `${imdMmeBench.mae_pct_lpa.toFixed(2)}%` : '2.90%'}
+                  unit="LPA MAE"
+                  footnote={
+                    imdMmeBench
+                      ? `r = +${imdMmeBench.pearson_r.toFixed(3)} · MSESS +${imdMmeBench.msess_vs_lpa100.toFixed(3)} · ${(imdMmeBench.within_4pct_rate * 100).toFixed(1)}% ±4%`
+                      : '83.3% within ±4% margin'
+                  }
+                  tone="teal"
+                />
+                <KpiCard
+                  label="IMD Kerala Onset (2005–2026)"
+                  value={imdOnsetBench ? `${imdOnsetBench.within_4d_pct.toFixed(1)}%` : '86.4%'}
+                  footnote={
+                    imdOnsetBench
+                      ? `${onsetHits}/${imdOnsetBench.n_years} within ±4d · MAE ${imdOnsetBench.mae_days.toFixed(2)} d · HSS +${imdOnsetBench.early_hss.toFixed(3)}`
+                      : 'MAE 2.86 d · q = 0.0005'
+                  }
+                  tone="blue"
+                />
+                <KpiCard
+                  label="Classical Onset Rules (1976–2026)"
+                  value={`${onsetAstroSupported} / ${astroOnsetRows.length || 8}`}
+                  footnote={`Supported · MAE ${astroMinMae.toFixed(2)}–${astroMaxMae.toFixed(2)} d · all q = 1.0000`}
+                  tone="amber"
+                />
+                <KpiCard
+                  label="Residual Correction (IMD + Astro)"
+                  value={`${residSupportedCount} / ${imdResidualCorrection.length}`}
+                  footnote={`Significant · Rain OOS degrades ${rawRainRmse.toFixed(2)}→${minHybRmse.toFixed(2)}–${maxHybRmse.toFixed(2)}%`}
+                  tone="red"
+                />
+              </div>
+            );
+          })()}
 
           {/* PANEL A: RESIDUAL-CORRECTION HYPOTHESIS TEST */}
           {imdResidualCorrection.length > 0 && (

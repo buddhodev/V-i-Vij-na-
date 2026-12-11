@@ -1818,6 +1818,7 @@ export function ImdLrfComparisonChart({
 }: {
   rows: Array<{
     year: number;
+    stage1_apr_forecast_pct_lpa?: number;
     forecast_pct_lpa: number;
     actual_pct_lpa: number;
     error_pct_lpa: number;
@@ -1888,11 +1889,20 @@ export function ImdLrfComparisonChart({
             <Line
               type="monotone"
               dataKey="forecast_pct_lpa"
-              name="IMD Operational Forecast (% LPA)"
+              name="Stage 2 May/Jun Forecast (% LPA)"
               stroke={p.amber}
               strokeWidth={1.8}
               strokeDasharray="4 3"
               dot={{ r: 2 }}
+            />
+            <Line
+              type="monotone"
+              dataKey="stage1_apr_forecast_pct_lpa"
+              name="Stage 1 April Forecast (% LPA)"
+              stroke={p.blue}
+              strokeWidth={1.4}
+              strokeDasharray="2 3"
+              dot={false}
             />
           </LineChart>
         </ResponsiveContainer>

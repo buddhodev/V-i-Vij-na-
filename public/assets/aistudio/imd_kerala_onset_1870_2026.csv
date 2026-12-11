@@ -134,7 +134,7 @@ year,provenance,actual_date,south_kerala_date,days_from_june1,doy_standard,doy_c
 2002,IMD Official Kerala Onset Archive,29 May,—,-3,149,149,Normal (29 May–4 June),—,,,,—
 2003,IMD Official Kerala Onset Archive,8 June,—,7,159,159,Late (≥ 5 June),—,,,,—
 2004,IMD Official Kerala Onset Archive,18 May,—,-14,138,139,Early (≤ 28 May),—,,,,—
-2005,IMD Official Kerala Onset Archive,7 June,—,6,158,158,Late (≥ 5 June),10 June,9,3,3,Correct (Within ±4d)
+2005,IMD Official Kerala Onset Archive,5 June,—,4,156,156,Late (≥ 5 June),10 June,9,5,5,Missed (> ±4d)
 2006,IMD Official Kerala Onset Archive,26 May,—,-6,146,146,Early (≤ 28 May),30 May,-2,4,4,Correct (Within ±4d)
 2007,IMD Official Kerala Onset Archive,28 May,—,-4,148,148,Early (≤ 28 May),24 May,-8,-4,4,Correct (Within ±4d)
 2008,IMD Official Kerala Onset Archive,31 May,—,-1,151,152,Normal (29 May–4 June),29 May,-3,-2,2,Correct (Within ±4d)

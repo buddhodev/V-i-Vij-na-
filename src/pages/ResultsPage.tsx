@@ -10,6 +10,8 @@ import { Era5PremonsoonSection } from '../components/Era5PremonsoonSection';
 import { ImdGriddedSection } from '../components/ImdGriddedSection';
 import { JyotisaReportSection } from '../components/JyotisaReportSection';
 import { PhysicalIndicesSnowSection } from '../components/PhysicalIndicesSnowSection';
+import { PublicationVerificationSection } from '../components/PublicationVerificationSection';
+import { TminDtrAstroSection } from '../components/TminDtrAstroSection';
 import {
   Footnote,
   KpiCard,
@@ -36,6 +38,7 @@ import type {
   ImdLrfAnnualRow,
   ImdLrfBenchmarkRow,
   ImdOnsetVerificationRow,
+  ImdRegionalTargetRow,
   ImdResidualCorrectionRow,
   IndoreAnnualSummaryRow,
   IndoreDailyAstroTestRow,
@@ -94,6 +97,7 @@ export function ResultsPage({
   imdKeralaOnset = [],
   imdLrfAnnual = [],
   imdLrfBenchmark = [],
+  imdRegionalTargets = [],
   imdOnsetVerification = [],
   imdResidualCorrection = [],
   imdGriddedAudit,
@@ -136,6 +140,7 @@ export function ResultsPage({
   imdKeralaOnset?: ImdKeralaOnsetRow[];
   imdLrfAnnual?: ImdLrfAnnualRow[];
   imdLrfBenchmark?: ImdLrfBenchmarkRow[];
+  imdRegionalTargets?: ImdRegionalTargetRow[];
   imdOnsetVerification?: ImdOnsetVerificationRow[];
   imdResidualCorrection?: ImdResidualCorrectionRow[];
   imdGriddedAudit?: ImdGriddedAudit;
@@ -153,14 +158,16 @@ export function ResultsPage({
   lang: Language;
 }) {
   const [activeTab, setActiveTab] = useState<
+    | 'publication_report'
     | 'jyotisa'
     | 'climate'
     | 'physical_snow'
     | 'equinoo_tmax'
     | 'era5_premonsoon'
+    | 'tmin_dtr_astro'
     | 'gridded'
     | 'parts_ab'
-  >('jyotisa');
+  >('publication_report');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [customTk, setCustomTk] = useState<CustomTkAnalysisOutput | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -440,6 +447,17 @@ export function ResultsPage({
       <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[var(--border-card)] pb-3">
         <button
           type="button"
+          onClick={() => setActiveTab('publication_report')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'publication_report'
+              ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+              : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          5-Stage Verification &amp; Ablation Report (1951–2026)
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab('jyotisa')}
           className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
             activeTab === 'jyotisa'
@@ -495,6 +513,17 @@ export function ResultsPage({
         >
           SOI, Multi-Driver &amp; Rutgers Eurasian Snow (1871–2026)
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('tmin_dtr_astro')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'tmin_dtr_astro'
+              ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+              : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          IMD 1° Tmin/DTR &amp; 1901–2026 Ephemeris (9.50M Obs)
+        </button>
         {imdGriddedAudit && (
           <button
             type="button"
@@ -521,7 +550,9 @@ export function ResultsPage({
         </button>
       </div>
 
-      {activeTab === 'climate' && climateDriversAnnual.length > 0 ? (
+      {activeTab === 'publication_report' ? (
+        <PublicationVerificationSection imdRegionalTargets={imdRegionalTargets} />
+      ) : activeTab === 'climate' && climateDriversAnnual.length > 0 ? (
         <EnsoIodBaselineSection
           driversAnnual={climateDriversAnnual}
           correlations={climateDriverCorrs}
@@ -535,6 +566,8 @@ export function ResultsPage({
         <Era5PremonsoonSection />
       ) : activeTab === 'physical_snow' ? (
         <PhysicalIndicesSnowSection />
+      ) : activeTab === 'tmin_dtr_astro' ? (
+        <TminDtrAstroSection />
       ) : activeTab === 'gridded' && imdGriddedAudit ? (
         <ImdGriddedSection
           audit={imdGriddedAudit}
@@ -957,23 +990,68 @@ export function ResultsPage({
                   <div className="font-semibold text-[var(--ink-primary)]">
                     Modern Dynamical Leap (1988–2002 → 2003–2020 → 2021–2026 MME)
                   </div>
-                  <p>
-                    Early statistical IMD regressions (1988–2002 MAE{' '}
-                    <span className="font-mono font-semibold">7.00%</span>; 2003–2020 SEFS MAE{' '}
-                    <span className="font-mono font-semibold">6.67%</span>) struggled with extreme
-                    unforecasted droughts (2002 +20%, 2009 +15%). Following the 2021 shift to the
-                    coupled dynamical <strong>Multi-Model Ensemble (MME)</strong>, error dropped to{' '}
-                    <span className="font-mono font-semibold text-[var(--accent-teal)]">
-                      2.27% LPA MAE
-                    </span>{' '}
-                    (<span className="font-mono">r = +0.987</span>,{' '}
-                    <span className="font-mono">MSESS = +0.911</span>,{' '}
-                    <span className="font-mono">100%</span> within ±4% margin). Even in the
-                    hardest 1996–2016 overlap window, IMD’s ±10% Generalised HSS (
-                    <span className="font-mono">+0.276</span>) and Balanced Accuracy (
-                    <span className="font-mono">60.0%</span>) substantially outpace all classical
-                    astronomical models below.
-                  </p>
+                  {(() => {
+                    const b88 = imdLrfBenchmark.find(
+                      (b) => b.subset_id === 'ERA_1988_2002' && b.class_scheme.includes('±4%'),
+                    );
+                    const b03 = imdLrfBenchmark.find(
+                      (b) => b.subset_id === 'ERA_2003_2020' && b.class_scheme.includes('±4%'),
+                    );
+                    const b21 = imdLrfBenchmark.find(
+                      (b) => b.subset_id === 'ERA_2021_2026' && b.class_scheme.includes('±4%'),
+                    );
+                    const b21s1 = imdLrfBenchmark.find(
+                      (b) => b.subset_id === 'ERA_2021_2026_STAGE1' && b.class_scheme.includes('±4%'),
+                    );
+                    const b96 = imdLrfBenchmark.find(
+                      (b) => b.subset_id === 'HOLDOUT_1996_2016' && b.class_scheme.includes('±10%'),
+                    );
+                    return (
+                      <p>
+                        Early statistical IMD regressions (1988–2002 MAE{' '}
+                        <span className="font-mono font-semibold">
+                          {b88 ? `${b88.mae_pct_lpa.toFixed(2)}%` : '7.20%'}
+                        </span>
+                        ; 2003–2020 SEFS MAE{' '}
+                        <span className="font-mono font-semibold">
+                          {b03 ? `${b03.mae_pct_lpa.toFixed(2)}%` : '6.61%'}
+                        </span>
+                        ) struggled with extreme unforecasted droughts (2002 +20%, 2009 +15%).
+                        Following the 2021 shift to the coupled dynamical{' '}
+                        <strong>Multi-Model Ensemble (MME)</strong>, Stage 2 May/June error dropped
+                        to{' '}
+                        <span className="font-mono font-semibold text-[var(--accent-teal)]">
+                          {b21 ? `${b21.mae_pct_lpa.toFixed(2)}% LPA MAE` : '2.90% LPA MAE'}
+                        </span>{' '}
+                        (
+                        <span className="font-mono">
+                          r = +{b21 ? b21.pearson_r.toFixed(3) : '0.973'}
+                        </span>
+                        ,{' '}
+                        <span className="font-mono">
+                          MSESS = +{b21 ? b21.msess_vs_lpa100.toFixed(3) : '0.799'}
+                        </span>
+                        ,{' '}
+                        <span className="font-mono">
+                          {b21 ? `${(b21.within_4pct_rate * 100).toFixed(1)}%` : '83.3%'}
+                        </span>{' '}
+                        within ±4%; Stage 1 Apr MAE{' '}
+                        <span className="font-mono">
+                          {b21s1 ? `${b21s1.mae_pct_lpa.toFixed(2)}%` : '4.00%'}
+                        </span>
+                        ). Even in the hardest 1996–2016 overlap window, IMD’s ±10% Generalised HSS
+                        (
+                        <span className="font-mono">
+                          +{b96 ? b96.generalised_hss.toFixed(3) : '0.276'}
+                        </span>
+                        ) and Balanced Accuracy (
+                        <span className="font-mono">
+                          {b96 ? `${(b96.balanced_accuracy * 100).toFixed(1)}%` : '60.0%'}
+                        </span>
+                        ) substantially outpace all classical astronomical models below.
+                      </p>
+                    );
+                  })()}
                 </div>
               </div>
             )}

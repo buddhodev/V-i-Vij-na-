@@ -1,0 +1,11 @@
+Year,Region,Jun_PctLPA,Jul_PctLPA,Aug_PctLPA,Sep_PctLPA,JJAS_PctLPA,Category
+2025,All_India,109.0,105.0,105.0,115.0,108.0,Above_Normal
+2025,Northwest_India,142.0,118.0,122.0,130.0,127.0,Excess
+2025,Central_India,112.0,114.0,108.0,124.0,115.0,Excess
+2025,South_Peninsula,102.0,96.0,109.0,110.0,104.0,Normal
+2025,East_Northeast_India,78.0,75.0,82.0,86.0,80.0,Deficient
+2026,All_India,65.0,101.0,84.0,92.0,87.0,Deficient
+2026,Northwest_India,72.0,105.0,91.0,98.0,94.1,Below_Normal
+2026,Central_India,70.0,112.0,96.0,102.0,97.0,Normal
+2026,South_Peninsula,58.0,88.0,71.0,82.0,76.0,Deficient
+2026,East_Northeast_India,56.0,84.0,72.0,79.0,74.0,Deficient

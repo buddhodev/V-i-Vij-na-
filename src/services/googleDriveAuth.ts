@@ -7,7 +7,6 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
 
 export const DRIVE_READONLY_SCOPE =
   'https://www.googleapis.com/auth/drive.readonly';
@@ -15,20 +14,59 @@ export const DRIVE_READONLY_SCOPE =
 export const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
 export const DRIVE_SHEET_MIME = 'application/vnd.google-apps.spreadsheet';
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
+interface FirebaseWebConfig {
+  apiKey?: string;
+  authDomain?: string;
+  projectId?: string;
+  storageBucket?: string;
+  messagingSenderId?: string;
+  appId?: string;
+}
+
+const localConfigModules = import.meta.glob<{ default?: FirebaseWebConfig }>(
+  '../../firebase-applet-config.json',
+  { eager: true },
+);
+const localConfig: FirebaseWebConfig =
+  Object.values(localConfigModules)[0]?.default ?? {};
+
+const firebaseConfig: FirebaseWebConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || localConfig.apiKey,
+  authDomain:
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || localConfig.authDomain,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || localConfig.projectId,
+  storageBucket:
+    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || localConfig.storageBucket,
+  messagingSenderId:
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID ||
+    localConfig.messagingSenderId,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || localConfig.appId,
+};
+
+const hasFirebaseConfig = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId,
+);
+
+const app = hasFirebaseConfig
+  ? getApps().length
+    ? getApp()
+    : initializeApp(firebaseConfig)
+  : null;
+const auth = app ? getAuth(app) : null;
 
 // In-memory OAuth access token only — never written to localStorage or sessionStorage.
 let cachedAccessToken: string | null = null;
 let cachedTokenAcquiredAt = 0;
 const TOKEN_SOFT_TTL_MS = 50 * 60 * 1000; // 50 minutes (Google OAuth tokens live ~60 min)
 
-onAuthStateChanged(auth, (user) => {
-  if (!user) {
-    cachedAccessToken = null;
-    cachedTokenAcquiredAt = 0;
-  }
-});
+if (auth) {
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      cachedAccessToken = null;
+      cachedTokenAcquiredAt = 0;
+    }
+  });
+}
 
 export interface GoogleDriveUser {
   uid: string;
@@ -70,6 +108,10 @@ function toDriveUser(user: User | null): GoogleDriveUser | null {
 export function subscribeDriveAuth(
   callback: (user: GoogleDriveUser | null, hasToken: boolean) => void,
 ): () => void {
+  if (!auth) {
+    callback(null, false);
+    return () => {};
+  }
   return onAuthStateChanged(auth, (user) => {
     if (!user) {
       cachedAccessToken = null;
@@ -97,6 +139,11 @@ export function clearCachedDriveToken(): void {
 export async function signInForGoogleDrive(
   forceAccountSelect = false,
 ): Promise<{ user: GoogleDriveUser; accessToken: string }> {
+  if (!auth) {
+    throw new Error(
+      'Google Drive sign-in is not configured in this environment. Set VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, and VITE_FIREBASE_APP_ID in environment variables.',
+    );
+  }
   const provider = new GoogleAuthProvider();
   provider.addScope(DRIVE_READONLY_SCOPE);
   if (forceAccountSelect) {
@@ -125,7 +172,9 @@ export async function signInForGoogleDrive(
 export async function signOutGoogleDrive(): Promise<void> {
   cachedAccessToken = null;
   cachedTokenAcquiredAt = 0;
-  await signOut(auth);
+  if (auth) {
+    await signOut(auth);
+  }
 }
 
 /**

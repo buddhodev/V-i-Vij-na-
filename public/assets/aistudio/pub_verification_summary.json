@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-12-10T16:03:37.764Z",
+  "methodology": {
+    "full_span": "1951–2026 (76 years)",
+    "train_split": "1951–2016 (66 years)",
+    "holdout_split": "2017–2026 (10 years)",
+    "imd_mme_subperiod": "2021–2026 (6 years)",
+    "antecedent_window": "Dec(t−1) through May(t) strictly pre-monsoon",
+    "tercile_thresholds": "Deficient < 90% LPA, Normal 90–110% LPA, Excess > 110% LPA",
+    "train_clim_mean_pct_lpa": 99.37,
+    "train_clim_sd_pct_lpa": 10.17,
+    "train_tercile_base_rates": {
+      "deficient": 0.1818,
+      "normal": 0.6818,
+      "excess": 0.1364
+    },
+    "selected_tier2_premonsoon_features": [
+      {
+        "feature": "garbha_mslp_grad_may",
+        "train_r": 0.265,
+        "train_p": 0.0316
+      },
+      {
+        "feature": "garbha_mam_rh",
+        "train_r": -0.214,
+        "train_p": 0.0846
+      },
+      {
+        "feature": "vayu_mam_ishanya_ne",
+        "train_r": -0.211,
+        "train_p": 0.0891
+      },
+      {
+        "feature": "garbha_mam_mid_cloud",
+        "train_r": -0.184,
+        "train_p": 0.1384
+      }
+    ],
+    "break_spell_note": "Raw 1951–2024 daily 0.25° gridded rainfall was pre-aggregated into monthly/annual regional files; CMZ (18°–28°N, 73°–82°E) July–August break-spell days are computed from daily IMD 1° Tmax/Tmin thermodynamic dry-hot break criteria calibrated strictly on 1951–2016, complemented by exact daily rain-gauge break spells (<2.5 mm/d for ≥3 consecutive days) on the 7 valid Indore stations (2020–2024)."
+  },
+  "tier_counts": {
+    "total_hypotheses": 40,
+    "tier1_pass_q05": 3,
+    "tier2_pass_q05": 2,
+    "tier2_pass_q10": 2,
+    "tier3_pass_q05": 0,
+    "tier3_pass_q10": 0
+  },
+  "indore_audit": {
+    "total_station_files": 8,
+    "valid_stations": 7,
+    "excluded_empty": "MANPUR(TAPPA) — 0 records in file",
+    "excluded_partial_2023_jjas": "HATOD — missing June 2023 (starts 2023-07-01), excluded from full-season 2023 JJAS totals",
+    "corr_indore_vs_central_india_grid_2020_2024": -0.221,
+    "corr_indore_vs_wmp_era5_mam_rh": 0.654,
+    "corr_indore_vs_wmp_era5_mam_t2m": -0.48,
+    "corr_indore_vs_indore_jul_aug_break_days": 0.387,
+    "annual_cross_validation": [
+      {
+        "year": 2020,
+        "valid_full_season_gauges": 4,
+        "excluded_stations": "MANPUR(TAPPA) [empty]",
+        "indore_jjas_mm": 1207.8,
+        "indore_mam_mm": 8.6,
+        "indore_jul_aug_break_3d": 23,
+        "central_india_grid_jjas_mm": 1082.11,
+        "central_india_grid_pct_lpa": 116.5,
+        "wmp_era5_mam_t2m_c": 30.11,
+        "wmp_era5_mam_rh_pct": 38.9,
+        "wmp_era5_mam_cape_jkg": 71.8,
+        "wmp_era5_mam_sw_pct": 2.7
+      },
+      {
+        "year": 2021,
+        "valid_full_season_gauges": 5,
+        "excluded_stations": "MANPUR(TAPPA) [empty]",
+        "indore_jjas_mm": 836.1,
+        "indore_mam_mm": 35.3,
+        "indore_jul_aug_break_3d": 25,
+        "central_india_grid_jjas_mm": 970.68,
+        "central_india_grid_pct_lpa": 104.5,
+        "wmp_era5_mam_t2m_c": 29.98,
+        "wmp_era5_mam_rh_pct": 36.8,
+        "wmp_era5_mam_cape_jkg": 86.9,
+        "wmp_era5_mam_sw_pct": 2.7
+      },
+      {
+        "year": 2022,
+        "valid_full_season_gauges": 5,
+        "excluded_stations": "MANPUR(TAPPA) [empty]",
+        "indore_jjas_mm": 1044.4,
+        "indore_mam_mm": 5.2,
+        "indore_jul_aug_break_3d": 21,
+        "central_india_grid_jjas_mm": 1134.34,
+        "central_india_grid_pct_lpa": 122.1,
+        "wmp_era5_mam_t2m_c": 31.29,
+        "wmp_era5_mam_rh_pct": 34.4,
+        "wmp_era5_mam_cape_jkg": 63.1,
+        "wmp_era5_mam_sw_pct": 2.7
+      },
+      {
+        "year": 2023,
+        "valid_full_season_gauges": 5,
+        "excluded_stations": "MANPUR(TAPPA) [empty], HATOD [missing Jun 2023]",
+        "indore_jjas_mm": 1293,
+        "indore_mam_mm": 69.3,
+        "indore_jul_aug_break_3d": 23,
+        "central_india_grid_jjas_mm": 950.2,
+        "central_india_grid_pct_lpa": 102.3,
+        "wmp_era5_mam_t2m_c": 28.76,
+        "wmp_era5_mam_rh_pct": 42.8,
+        "wmp_era5_mam_cape_jkg": 166.7,
+        "wmp_era5_mam_sw_pct": 2.7
+      },
+      {
+        "year": 2024,
+        "valid_full_season_gauges": 5,
+        "excluded_stations": "MANPUR(TAPPA) [empty]",
+        "indore_jjas_mm": 885.3,
+        "indore_mam_mm": 21.7,
+        "indore_jul_aug_break_3d": 8,
+        "central_india_grid_jjas_mm": 1125.68,
+        "central_india_grid_pct_lpa": 121.2,
+        "wmp_era5_mam_t2m_c": 30.34,
+        "wmp_era5_mam_rh_pct": 37.9,
+        "wmp_era5_mam_cape_jkg": 94.8,
+        "wmp_era5_mam_sw_pct": 0
+      },
+      {
+        "year": 2025,
+        "valid_full_season_gauges": 5,
+        "excluded_stations": "MANPUR(TAPPA) [empty]",
+        "indore_jjas_mm": null,
+        "indore_mam_mm": 111.4,
+        "indore_jul_aug_break_3d": null,
+        "central_india_grid_jjas_mm": null,
+        "central_india_grid_pct_lpa": 115,
+        "wmp_era5_mam_t2m_c": 30.04,
+        "wmp_era5_mam_rh_pct": 40,
+        "wmp_era5_mam_cape_jkg": 193.1,
+        "wmp_era5_mam_sw_pct": 8
+      }
+    ]
+  },
+  "case_study_2026": {
+    "year": 2026,
+    "actual_jjas_pct_lpa": 87,
+    "actual_category": "Deficient",
+    "june_pct_lpa_bs23": 65,
+    "bs23_dry_first_round_signal": "Severe Dry First Round (<85% Jun)",
+    "nino34_may": 0.96,
+    "nino34_tend_may_djf": 1.44,
+    "nino34_jjas": 2.05,
+    "soi_may": -1.5,
+    "dmi_may": 0.15,
+    "eqwin_may": -1.15,
+    "mayur_ante_cooling_anom_c": -0.93,
+    "mayur_signal": "Warmer Pre-Monsoon (Dry Claim)",
+    "imd_stage1_apr_pct": 96,
+    "imd_stage2_mayjun_pct": 94,
+    "model_b_astro_pct": 100,
+    "model_c_phys_pct": 88.6,
+    "model_d_phys_itk_pct": 91.6,
+    "model_d_plus_jun_pct": 85.1,
+    "kerala_onset_anom_d": 3,
+    "diagnostic_summary": "Rapid El Niño surge (Jan −0.64 → May +0.96 → JJAS +2.05°C, SOI −1.5→−4.0) with no positive IOD buffer (DMI +0.15) & negative EQUINOO (−1.15) collapsed June (65%) & JJAS (87%). BS 23.5 Dry First Round fired sharply; IMD Stage 2 (94%) lagged the speed of El Niño intensification."
+  }
+}

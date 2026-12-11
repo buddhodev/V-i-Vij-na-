@@ -698,15 +698,30 @@ export interface ImdKeralaOnsetRow {
 export interface ImdLrfAnnualRow {
   year: number;
   era: string;
+  imd_model_era: string;
   forecast_label: string;
+  stage1_apr_forecast_pct_lpa: number;
   forecast_pct_lpa: number;
   actual_pct_lpa: number;
+  stage1_error_pct_lpa: number;
+  stage1_abs_error_pct_lpa: number;
   error_pct_lpa: number;
   abs_error_pct_lpa: number;
   forecast_class_pm10: string;
   actual_class_pm10: string;
   forecast_class_imd4: string;
   actual_class_imd4: string;
+}
+
+export interface ImdRegionalTargetRow {
+  year: number;
+  region: string;
+  jun_pct_lpa: number;
+  jul_pct_lpa: number;
+  aug_pct_lpa: number;
+  sep_pct_lpa: number;
+  jjas_pct_lpa: number;
+  category: string;
 }
 
 export interface ImdLrfBenchmarkRow {
@@ -988,6 +1003,7 @@ export interface AppDataset {
   imdKeralaOnset: ImdKeralaOnsetRow[];
   imdLrfAnnual: ImdLrfAnnualRow[];
   imdLrfBenchmark: ImdLrfBenchmarkRow[];
+  imdRegionalTargets: ImdRegionalTargetRow[];
   imdOnsetVerification: ImdOnsetVerificationRow[];
   imdResidualCorrection: ImdResidualCorrectionRow[];
   imdGriddedAudit: ImdGriddedAudit;
@@ -1252,6 +1268,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     imdOnsetText,
     imdLrfAnnualText,
     imdLrfBenchText,
+    imdRegionalTargetsText,
     imdOnsetVerifText,
     imdResidTestText,
     imdGridAuditText,
@@ -1320,6 +1337,9 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     fetchCsvText('/assets/aistudio/imd_kerala_onset_1870_2026.csv'),
     fetchCsvText('/assets/aistudio/imd_lrf_all_india_1988_2026.csv'),
     fetchCsvText('/assets/aistudio/imd_lrf_verification_benchmark.csv'),
+    fetchCsvText(
+      '/assets/aistudio/IMD_Regional_Seasonal_Targets_2025_2026_344ca282.csv',
+    ),
     fetchCsvText('/assets/aistudio/imd_onset_verification_report.csv'),
     fetchCsvText('/assets/aistudio/imd_residual_correction_tests.csv'),
     fetchCsvText('/assets/aistudio/imd_gridded_audit.json'),
@@ -2387,15 +2407,38 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     .map((r) => ({
       year: Number(r.year),
       era: (r.era ?? '').trim(),
+      imd_model_era: (r.imd_model_era ?? r.era ?? '').trim(),
       forecast_label: (r.forecast_label ?? '').trim(),
+      stage1_apr_forecast_pct_lpa: Number(
+        r.stage1_apr_forecast_pct_lpa ?? r.forecast_pct_lpa,
+      ),
       forecast_pct_lpa: Number(r.forecast_pct_lpa),
       actual_pct_lpa: Number(r.actual_pct_lpa),
+      stage1_error_pct_lpa: Number(r.stage1_error_pct_lpa ?? r.error_pct_lpa),
+      stage1_abs_error_pct_lpa: Number(
+        r.stage1_abs_error_pct_lpa ?? r.abs_error_pct_lpa,
+      ),
       error_pct_lpa: Number(r.error_pct_lpa),
       abs_error_pct_lpa: Number(r.abs_error_pct_lpa),
       forecast_class_pm10: (r.forecast_class_pm10 ?? '').trim(),
       actual_class_pm10: (r.actual_class_pm10 ?? '').trim(),
       forecast_class_imd4: (r.forecast_class_imd4 ?? '').trim(),
       actual_class_imd4: (r.actual_class_imd4 ?? '').trim(),
+    }));
+
+  const imdRegionalTargets: ImdRegionalTargetRow[] = parseCsvRows<
+    Record<string, string>
+  >(imdRegionalTargetsText)
+    .filter((r) => Number(r.Year) > 0)
+    .map((r) => ({
+      year: Number(r.Year),
+      region: (r.Region ?? '').trim(),
+      jun_pct_lpa: Number(r.Jun_PctLPA),
+      jul_pct_lpa: Number(r.Jul_PctLPA),
+      aug_pct_lpa: Number(r.Aug_PctLPA),
+      sep_pct_lpa: Number(r.Sep_PctLPA),
+      jjas_pct_lpa: Number(r.JJAS_PctLPA),
+      category: (r.Category ?? '').trim(),
     }));
 
   const imdLrfBenchmark: ImdLrfBenchmarkRow[] = parseCsvRows<
@@ -2706,6 +2749,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     imdKeralaOnset,
     imdLrfAnnual,
     imdLrfBenchmark,
+    imdRegionalTargets,
     imdOnsetVerification,
     imdResidualCorrection,
     imdGriddedAudit,

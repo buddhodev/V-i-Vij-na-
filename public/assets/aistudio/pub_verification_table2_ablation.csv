@@ -1,0 +1,41 @@
+window,model_config,model_label,algorithm,is_primary_row,n_test_years,train_cv_rmse_pct,pearson_r,rmse_pct,mae_pct,tercile_hit_rate_pct,hss,rpss,msess_vs_clim
+Holdout 2017–2026 (n=10),Model A,Climatology Baseline (1951–2016 Mean),Training Mean,Primary,10,10.17,0,8.16,7.44,90,0,-0.024,0
+IMD MME Sub-Period 2021–2026 (n=6),Model A,Climatology Baseline (1951–2016 Mean),Training Mean,Primary,6,10.17,0,7.86,6.9,83.3,0,-0.02,0
+Holdout 2017–2026 (n=10),Model A-AR1,Persistence Baseline (AR(1) Lag-1),AR(1) (φ=0.00),Detail,10,10.1,-0.159,8.16,7.45,90,0,-0.019,-0.001
+IMD MME Sub-Period 2021–2026 (n=6),Model A-AR1,Persistence Baseline (AR(1) Lag-1),AR(1) (φ=0.00),Detail,6,10.1,-0.574,7.87,6.92,83.3,0,-0.019,-0.003
+Holdout 2017–2026 (n=10),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),Ridge (α=250),Primary,10,10.38,-0.306,8.59,7.8,90,0,-0.102,-0.108
+IMD MME Sub-Period 2021–2026 (n=6),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),Ridge (α=250),Primary,6,10.38,-0.583,8.4,7.3,83.3,0,-0.081,-0.141
+Holdout 2017–2026 (n=10),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),ElasticNet (α=3),Detail,10,10.44,-0.189,8.26,7.56,90,0,-0.052,-0.024
+IMD MME Sub-Period 2021–2026 (n=6),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),ElasticNet (α=3),Detail,6,10.44,-0.041,7.91,6.93,83.3,0,-0.034,-0.013
+Holdout 2017–2026 (n=10),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),Random Forest (140 trees),Detail,10,10.76,-0.614,9.7,8.92,90,0,-0.239,-0.415
+IMD MME Sub-Period 2021–2026 (n=6),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),Random Forest (140 trees),Detail,6,10.76,-0.843,9.65,8.53,83.3,0,-0.198,-0.507
+Holdout 2017–2026 (n=10),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),Gradient Boosting (40 trees),Detail,10,11.35,-0.188,10.03,8.66,90,0,-0.525,-0.513
+IMD MME Sub-Period 2021–2026 (n=6),Model B,Jyotiṣa / Astronomical Features Only (Tier 3),Gradient Boosting (40 trees),Detail,6,11.35,-0.292,9.34,8.28,83.3,0,-0.209,-0.413
+Holdout 2017–2026 (n=10),Model C,Physical Climate Indices Only (Tier 1),Ridge (α=25),Primary,10,9.2,0.597,7.71,6.4,90,0.615,0.165,0.107
+IMD MME Sub-Period 2021–2026 (n=6),Model C,Physical Climate Indices Only (Tier 1),Ridge (α=25),Primary,6,9.2,0.931,5.47,4.92,83.3,0.571,0.259,0.516
+Holdout 2017–2026 (n=10),Model C,Physical Climate Indices Only (Tier 1),ElasticNet (α=0.75),Detail,10,9.22,0.609,7.46,6.42,90,0,0.156,0.164
+IMD MME Sub-Period 2021–2026 (n=6),Model C,Physical Climate Indices Only (Tier 1),ElasticNet (α=0.75),Detail,6,9.22,0.91,5.52,5.12,83.3,0,0.215,0.507
+Holdout 2017–2026 (n=10),Model C,Physical Climate Indices Only (Tier 1),Random Forest (140 trees),Detail,10,9.76,0.539,7.74,6.69,90,0,0.179,0.099
+IMD MME Sub-Period 2021–2026 (n=6),Model C,Physical Climate Indices Only (Tier 1),Random Forest (140 trees),Detail,6,9.76,0.897,6.25,5.47,83.3,0,0.255,0.369
+Holdout 2017–2026 (n=10),Model C,Physical Climate Indices Only (Tier 1),Gradient Boosting (40 trees),Detail,10,10.05,0.499,7.41,6.18,90,0,0.138,0.174
+IMD MME Sub-Period 2021–2026 (n=6),Model C,Physical Climate Indices Only (Tier 1),Gradient Boosting (40 trees),Detail,6,10.05,0.849,5.67,4.58,83.3,0,0.209,0.481
+Holdout 2017–2026 (n=10),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),Ridge (α=120),Primary,10,9.56,0.521,8.72,7.75,80,-0.111,-0.058,-0.142
+IMD MME Sub-Period 2021–2026 (n=6),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),Ridge (α=120),Primary,6,9.56,0.802,7.51,7.05,66.7,-0.2,0.021,0.086
+Holdout 2017–2026 (n=10),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),ElasticNet (α=1.5),Detail,10,9.61,0.551,8.13,7.36,80,-0.111,-0.017,0.007
+IMD MME Sub-Period 2021–2026 (n=6),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),ElasticNet (α=1.5),Detail,6,9.61,0.804,6.86,6.52,66.7,-0.2,0.027,0.238
+Holdout 2017–2026 (n=10),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),Random Forest (140 trees),Detail,10,10,0.609,8.16,7.01,90,0,0.058,0
+IMD MME Sub-Period 2021–2026 (n=6),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),Random Forest (140 trees),Detail,6,10,0.843,7.14,6.31,83.3,0,0.158,0.175
+Holdout 2017–2026 (n=10),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),Gradient Boosting (40 trees),Detail,10,10.38,0.458,8.99,7.56,90,0,-0.049,-0.213
+IMD MME Sub-Period 2021–2026 (n=6),Model D,Physical Indices + Atmospheric ITK Precursors (Tier 1 + Tier 2),Gradient Boosting (40 trees),Detail,6,10.38,0.795,7.63,6.66,83.3,0,0.116,0.059
+Holdout 2017–2026 (n=10),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),Ridge (α=60),Detail,10,8.91,0.59,9.25,7.9,90,0.615,0.024,-0.287
+IMD MME Sub-Period 2021–2026 (n=6),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),Ridge (α=60),Detail,6,8.91,0.949,7.8,7.12,83.3,0.571,0.174,0.015
+Holdout 2017–2026 (n=10),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),ElasticNet (α=0.75),Primary,10,8.82,0.594,9,7.77,90,0.615,0.094,-0.216
+IMD MME Sub-Period 2021–2026 (n=6),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),ElasticNet (α=0.75),Primary,6,8.82,0.97,7.37,6.87,83.3,0.571,0.243,0.121
+Holdout 2017–2026 (n=10),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),Random Forest (140 trees),Detail,10,9.59,0.46,8.42,6.86,100,1,0.245,-0.065
+IMD MME Sub-Period 2021–2026 (n=6),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),Random Forest (140 trees),Detail,6,9.59,0.94,6.32,5.15,100,1,0.415,0.354
+Holdout 2017–2026 (n=10),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),Gradient Boosting (40 trees),Detail,10,9.44,0.434,8.39,6.75,100,1,0.256,-0.058
+IMD MME Sub-Period 2021–2026 (n=6),Model D+Jun,Tier 1 + Tier 2 + BS 23.5 June Update (Intra-Seasonal),Gradient Boosting (40 trees),Detail,6,9.44,0.905,6.45,5.14,100,1,0.425,0.327
+Holdout 2017–2026 (n=10),Model E (Stage 1),IMD Operational LRF Benchmark — Stage 1 (April),IMD Operational (Apr),Primary,10,8.9,0.596,6.83,5.4,90,0,0.029,0.298
+Holdout 2017–2026 (n=10),Model E (Stage 2),IMD Operational LRF Benchmark — Stage 2 (May/June),IMD Operational (May/Jun),Primary,10,8.64,0.696,6.03,4.74,90,0,0.133,0.454
+IMD MME Sub-Period 2021–2026 (n=6),Model E (Stage 1),IMD Operational LRF Benchmark — Stage 1 (April MME),IMD MME (Apr),Primary,6,8.9,0.821,5.05,4,83.3,0,0.047,0.587
+IMD MME Sub-Period 2021–2026 (n=6),Model E (Stage 2),IMD Operational LRF Benchmark — Stage 2 (May/June MME),IMD MME (May/Jun),Primary,6,8.64,0.973,3.49,2.9,83.3,0,0.141,0.802

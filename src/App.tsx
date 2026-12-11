@@ -175,6 +175,9 @@ export default function App() {
                   imdKeralaOnset={dataset.imdKeralaOnset}
                   imdLrfAnnual={dataset.imdLrfAnnual}
                   imdLrfBenchmark={dataset.imdLrfBenchmark}
+                  imdRegionalTargets={dataset.imdRegionalTargets}
+                  imdOnsetVerification={dataset.imdOnsetVerification}
+                  imdResidualCorrection={dataset.imdResidualCorrection}
                   region={region}
                   lang={lang}
                 />
@@ -229,6 +232,7 @@ export default function App() {
                   imdKeralaOnset={dataset.imdKeralaOnset}
                   imdLrfAnnual={dataset.imdLrfAnnual}
                   imdLrfBenchmark={dataset.imdLrfBenchmark}
+                  imdRegionalTargets={dataset.imdRegionalTargets}
                   imdOnsetVerification={dataset.imdOnsetVerification}
                   imdResidualCorrection={dataset.imdResidualCorrection}
                   imdGriddedAudit={dataset.imdGriddedAudit}
