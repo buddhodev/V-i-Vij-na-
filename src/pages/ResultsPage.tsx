@@ -9,6 +9,7 @@ import { EquinooTmaxSection } from '../components/EquinooTmaxSection';
 import { Era5PremonsoonSection } from '../components/Era5PremonsoonSection';
 import { ImdGriddedSection } from '../components/ImdGriddedSection';
 import { JyotisaReportSection } from '../components/JyotisaReportSection';
+import { KhanarBhadrabahuResearchSection } from '../components/KhanarBhadrabahuResearchSection';
 import { PhysicalIndicesSnowSection } from '../components/PhysicalIndicesSnowSection';
 import { PrecessionAblationSection } from '../components/PrecessionAblationSection';
 import { PublicationVerificationSection } from '../components/PublicationVerificationSection';
@@ -161,6 +162,7 @@ export function ResultsPage({
   const [activeTab, setActiveTab] = useState<
     | 'publication_report'
     | 'precession_ablation'
+    | 'kb_bb_research'
     | 'jyotisa'
     | 'climate'
     | 'physical_snow'
@@ -441,7 +443,7 @@ export function ResultsPage({
         metaItems={[
           regionName(lang, region),
           'Jyotiṣa Falsification Report (Steps 1–6 · Formulas A–H)',
-          `${totalCatalogRules.toLocaleString()} Rules · 13 Corpora`,
+          `${totalCatalogRules.toLocaleString()} Rules · 14 Corpora`,
         ]}
       />
 
@@ -479,6 +481,17 @@ export function ResultsPage({
           }`}
         >
           Precession Correction (Tropical vs. Sidereal · 1951–2026)
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('kb_bb_research')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'kb_bb_research'
+              ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+              : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          Khanār Bacan &amp; Bhadrabāhu Research (1901–2026)
         </button>
         {climateDriversAnnual.length > 0 && (
           <button
@@ -567,6 +580,8 @@ export function ResultsPage({
         <PublicationVerificationSection imdRegionalTargets={imdRegionalTargets} />
       ) : activeTab === 'precession_ablation' ? (
         <PrecessionAblationSection />
+      ) : activeTab === 'kb_bb_research' ? (
+        <KhanarBhadrabahuResearchSection />
       ) : activeTab === 'climate' && climateDriversAnnual.length > 0 ? (
         <EnsoIodBaselineSection
           driversAnnual={climateDriversAnnual}

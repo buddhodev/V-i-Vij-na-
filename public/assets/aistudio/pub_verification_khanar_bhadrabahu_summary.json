@@ -1,0 +1,302 @@
+{
+  "generated_at": "2026-12-14T15:48:19.303Z",
+  "corpus_scope": {
+    "khanar_bacan_catalog_rules": 27,
+    "bhadrabahu_samhita_catalog_rules": 43,
+    "total_catalog_rules_all_14_corpora": 2670,
+    "operationalized_annual_tests": 22,
+    "khanar_tests": 15,
+    "bhadrabahu_tests": 7,
+    "tier2_tests": 8,
+    "tier3_tests": 14,
+    "pass_fdr_q05": 2,
+    "pass_fdr_q10": 2,
+    "nominal_p05_count": 3
+  },
+  "daily_indore_audits": {
+    "kb_190_weekday_persistence_all_year": {
+      "n_total_spells": 138,
+      "r_claimed_vs_actual": -0.1287,
+      "p_value": 0.1325,
+      "groups": [
+        {
+          "group": "Saturday (Claimed 7 d)",
+          "claimed_days": 7,
+          "n_spells": 24,
+          "mean_duration_days": 2.08,
+          "median_duration_days": 2,
+          "mean_7d_rain_mm": 41
+        },
+        {
+          "group": "Tuesday (Claimed 3 d)",
+          "claimed_days": 3,
+          "n_spells": 20,
+          "mean_duration_days": 2.1,
+          "median_duration_days": 2,
+          "mean_7d_rain_mm": 48.6
+        },
+        {
+          "group": "Other Days (Claimed 1 d)",
+          "claimed_days": 1,
+          "n_spells": 94,
+          "mean_duration_days": 2.82,
+          "median_duration_days": 2,
+          "mean_7d_rain_mm": 67.5
+        }
+      ]
+    },
+    "kb_190_weekday_persistence_jjas": {
+      "n_total_spells": 102,
+      "r_claimed_vs_actual": -0.125,
+      "p_value": 0.2106,
+      "groups": [
+        {
+          "group": "Saturday (Claimed 7 d)",
+          "claimed_days": 7,
+          "n_spells": 16,
+          "mean_duration_days": 2.38,
+          "median_duration_days": 2,
+          "mean_7d_rain_mm": 51.6
+        },
+        {
+          "group": "Tuesday (Claimed 3 d)",
+          "claimed_days": 3,
+          "n_spells": 16,
+          "mean_duration_days": 2.25,
+          "median_duration_days": 2,
+          "mean_7d_rain_mm": 57
+        },
+        {
+          "group": "Other Days (Claimed 1 d)",
+          "claimed_days": 1,
+          "n_spells": 70,
+          "mean_duration_days": 3.16,
+          "median_duration_days": 2,
+          "mean_7d_rain_mm": 81.8
+        }
+      ]
+    },
+    "bb_ch10_first_rain_indore_2020_2024": [
+      {
+        "year": 2020,
+        "first_rain_date": "2020-06-02",
+        "first_rain_mm": 5.1,
+        "moon_naksatra": "Citrā",
+        "bb_predicted_adhaka": 32,
+        "bb_apagraha_days": 0,
+        "bb_crop_verdict": "Moderate",
+        "observed_indore_jjas_mm": 1207.9
+      },
+      {
+        "year": 2021,
+        "first_rain_date": "2021-05-29",
+        "first_rain_mm": 13.3,
+        "moon_naksatra": "Pūrvāṣāḍhā",
+        "bb_predicted_adhaka": 64,
+        "bb_apagraha_days": 10,
+        "bb_crop_verdict": "High",
+        "observed_indore_jjas_mm": 836.1
+      },
+      {
+        "year": 2022,
+        "first_rain_date": "2022-06-12",
+        "first_rain_mm": 24.1,
+        "moon_naksatra": "Viśākhā",
+        "bb_predicted_adhaka": 64,
+        "bb_apagraha_days": 10,
+        "bb_crop_verdict": "High",
+        "observed_indore_jjas_mm": 1044.4
+      },
+      {
+        "year": 2023,
+        "first_rain_date": "2023-05-29",
+        "first_rain_mm": 9,
+        "moon_naksatra": "Uttaraphalgunī",
+        "bb_predicted_adhaka": 67,
+        "bb_apagraha_days": 12,
+        "bb_crop_verdict": "High",
+        "observed_indore_jjas_mm": 1293
+      },
+      {
+        "year": 2024,
+        "first_rain_date": "2024-06-04",
+        "first_rain_mm": 5.4,
+        "moon_naksatra": "Bharaṇī",
+        "bb_predicted_adhaka": 19,
+        "bb_apagraha_days": 0,
+        "bb_crop_verdict": "Poor",
+        "observed_indore_jjas_mm": 885.3
+      }
+    ],
+    "bb_ch12_196day_garbha_audit": {
+      "n_jjas_days_matched": 566,
+      "r_day_t_minus_196_vs_t": -0.0506,
+      "p_value": 0.2291,
+      "abundant_naksatra_garbha_n": 93,
+      "abundant_naksatra_mean_delivery_mm_day": 10.39,
+      "condemned_krsna_citra_garbha_n": 274,
+      "condemned_krsna_citra_mean_delivery_mm_day": 8.21,
+      "neutral_garbha_n": 199,
+      "neutral_mean_delivery_mm_day": 8.84,
+      "welch_p_abundant_vs_condemned": 0.1885
+    }
+  },
+  "holdout_ablation": [
+    {
+      "window": "2017–2026",
+      "model_id": "CLIM",
+      "model_label": "Model 0 · Climatology Baseline (1951–2016 Mean)",
+      "tier_summary": "Reference",
+      "n_test": 10,
+      "r": 0,
+      "rmse_pct_lpa": 8.84,
+      "mae_pct_lpa": 7.78,
+      "hit_rate_pct": 60,
+      "hss": 0,
+      "rpss": 0
+    },
+    {
+      "window": "2021–2026",
+      "model_id": "CLIM",
+      "model_label": "Model 0 · Climatology Baseline (1951–2016 Mean)",
+      "tier_summary": "Reference",
+      "n_test": 6,
+      "r": 0,
+      "rmse_pct_lpa": 8.47,
+      "mae_pct_lpa": 7.61,
+      "hit_rate_pct": 66.7,
+      "hss": 0,
+      "rpss": 0
+    },
+    {
+      "window": "2017–2026",
+      "model_id": "KB_T3",
+      "model_label": "Model 1 · Khanār Bacan Tier 3 Astro/Calendar Only",
+      "tier_summary": "KB vv. 1.16, 1.34, 2.5, 2.8–10 (6 features)",
+      "n_test": 10,
+      "r": -0.18,
+      "rmse_pct_lpa": 9.16,
+      "mae_pct_lpa": 8,
+      "hit_rate_pct": 60,
+      "hss": 0,
+      "rpss": 0.002
+    },
+    {
+      "window": "2021–2026",
+      "model_id": "KB_T3",
+      "model_label": "Model 1 · Khanār Bacan Tier 3 Astro/Calendar Only",
+      "tier_summary": "KB vv. 1.16, 1.34, 2.5, 2.8–10 (6 features)",
+      "n_test": 6,
+      "r": -0.271,
+      "rmse_pct_lpa": 8.81,
+      "mae_pct_lpa": 7.73,
+      "hit_rate_pct": 66.7,
+      "hss": 0,
+      "rpss": 0.013
+    },
+    {
+      "window": "2017–2026",
+      "model_id": "BB_T3",
+      "model_label": "Model 2 · Bhadrabāhu Saṃhitā Tier 3 Nakṣatra/War Only",
+      "tier_summary": "BB Ch. 10 Āḍhaka/Apagraha + Ch. 12 Graha-Yuddha (3 features)",
+      "n_test": 10,
+      "r": -0.318,
+      "rmse_pct_lpa": 9.31,
+      "mae_pct_lpa": 8.09,
+      "hit_rate_pct": 60,
+      "hss": 0,
+      "rpss": -0.038
+    },
+    {
+      "window": "2021–2026",
+      "model_id": "BB_T3",
+      "model_label": "Model 2 · Bhadrabāhu Saṃhitā Tier 3 Nakṣatra/War Only",
+      "tier_summary": "BB Ch. 10 Āḍhaka/Apagraha + Ch. 12 Graha-Yuddha (3 features)",
+      "n_test": 6,
+      "r": -0.141,
+      "rmse_pct_lpa": 8.72,
+      "mae_pct_lpa": 7.67,
+      "hit_rate_pct": 66.7,
+      "hss": 0,
+      "rpss": -0.022
+    },
+    {
+      "window": "2017–2026",
+      "model_id": "KB_BB_T2",
+      "model_label": "Model 3 · Khanā + Bhadrabāhu Tier 2 Physical ITK Only",
+      "tier_summary": "BB-12 DJF Cloud/RH Garbha + KB-1.83 May Clear Sky & CAPE (3 features)",
+      "n_test": 10,
+      "r": 0.284,
+      "rmse_pct_lpa": 9.39,
+      "mae_pct_lpa": 8.38,
+      "hit_rate_pct": 60,
+      "hss": 0,
+      "rpss": -0.031
+    },
+    {
+      "window": "2021–2026",
+      "model_id": "KB_BB_T2",
+      "model_label": "Model 3 · Khanā + Bhadrabāhu Tier 2 Physical ITK Only",
+      "tier_summary": "BB-12 DJF Cloud/RH Garbha + KB-1.83 May Clear Sky & CAPE (3 features)",
+      "n_test": 6,
+      "r": 0.428,
+      "rmse_pct_lpa": 8.83,
+      "mae_pct_lpa": 8.07,
+      "hit_rate_pct": 66.7,
+      "hss": 0,
+      "rpss": 0.026
+    },
+    {
+      "window": "2017–2026",
+      "model_id": "PHYS_T1",
+      "model_label": "Model 4 · Tier 1 Physical Climate Baseline (Frame-Invariant)",
+      "tier_summary": "Niño 3.4 MAM + Tendency, SOI MAM + Tendency, DMI MAM, EQUINOO MAM (6 features)",
+      "n_test": 10,
+      "r": 0.722,
+      "rmse_pct_lpa": 7.46,
+      "mae_pct_lpa": 6.39,
+      "hit_rate_pct": 60,
+      "hss": 0,
+      "rpss": 0.12
+    },
+    {
+      "window": "2021–2026",
+      "model_id": "PHYS_T1",
+      "model_label": "Model 4 · Tier 1 Physical Climate Baseline (Frame-Invariant)",
+      "tier_summary": "Niño 3.4 MAM + Tendency, SOI MAM + Tendency, DMI MAM, EQUINOO MAM (6 features)",
+      "n_test": 6,
+      "r": 0.912,
+      "rmse_pct_lpa": 5.49,
+      "mae_pct_lpa": 5.06,
+      "hit_rate_pct": 66.7,
+      "hss": 0,
+      "rpss": 0.286
+    },
+    {
+      "window": "2017–2026",
+      "model_id": "PHYS_PLUS_KB_BB",
+      "model_label": "Model 5 · Tier 1 Physical + Khanār Bacan & Bhadrabāhu Combined",
+      "tier_summary": "Tier 1 Physical + All KB/BB Tier 2 & Tier 3 Rules (18 features)",
+      "n_test": 10,
+      "r": 0.62,
+      "rmse_pct_lpa": 9.21,
+      "mae_pct_lpa": 8.51,
+      "hit_rate_pct": 50,
+      "hss": -0.111,
+      "rpss": -0.016
+    },
+    {
+      "window": "2021–2026",
+      "model_id": "PHYS_PLUS_KB_BB",
+      "model_label": "Model 5 · Tier 1 Physical + Khanār Bacan & Bhadrabāhu Combined",
+      "tier_summary": "Tier 1 Physical + All KB/BB Tier 2 & Tier 3 Rules (18 features)",
+      "n_test": 6,
+      "r": 0.867,
+      "rmse_pct_lpa": 7.75,
+      "mae_pct_lpa": 7.44,
+      "hit_rate_pct": 50,
+      "hss": -0.2,
+      "rpss": 0.162
+    }
+  ]
+}
