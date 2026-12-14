@@ -10,7 +10,6 @@ import {
 } from './data/translations';
 import { AiModelLabPage } from './pages/AiModelLabPage';
 import { DashboardPage } from './pages/DashboardPage';
-import { DataUploadFolderPage } from './pages/DataUploadFolderPage';
 import { HistoricalAnalysisPage } from './pages/HistoricalAnalysisPage';
 import { InsightsReportsPage } from './pages/InsightsReportsPage';
 import { MethodologyPage } from './pages/MethodologyPage';
@@ -284,9 +283,6 @@ export default function App() {
                   imdOnsetYears={dataset.imdKeralaOnset.length}
                   imdLrfYears={dataset.imdLrfAnnual.length}
                 />
-              )}
-              {activePage === 'gridded' && (
-                <DataUploadFolderPage lang={lang} />
               )}
             </>
           )}

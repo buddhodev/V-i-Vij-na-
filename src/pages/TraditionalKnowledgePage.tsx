@@ -617,9 +617,33 @@ export function TraditionalKnowledgePage({
                 </button>
                 {verseOpen && (() => {
                   const verseText = activeRule.verse || '—';
+                  const hasDevanagari = /[\u0900-\u097F]/.test(verseText);
+                  const hasBengali = /[\u0980-\u09FF]/.test(verseText);
+                  if (hasDevanagari && hasBengali) {
+                    const lines = verseText.split('\n').filter((l) => l.trim().length > 0);
+                    return (
+                      <div className="mt-2.5 p-4 rounded-md bg-[var(--bg-inset)] border border-[var(--border-subtle)] space-y-2.5">
+                        {lines.map((line, i) => {
+                          const lineIsBengali = /[\u0980-\u09FF]/.test(line);
+                          return (
+                            <p
+                              key={i}
+                              lang={lineIsBengali ? 'bn' : 'sa'}
+                              className={`text-[17px] leading-[1.9] tracking-[0.01em] whitespace-pre-wrap ${
+                                lineIsBengali
+                                  ? 'font-indic-bn text-[var(--ink-secondary)] pt-2 border-t border-[var(--border-subtle)]'
+                                  : 'font-indic-sa text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              {line}
+                            </p>
+                          );
+                        })}
+                      </div>
+                    );
+                  }
                   const isBengali =
-                    /[\u0980-\u09FF]/.test(verseText) ||
-                    activeRule.corpus === 'Khanār Bacan';
+                    hasBengali || activeRule.corpus === 'Khanār Bacan';
                   const isHindiFolk =
                     !isBengali &&
                     activeRule.corpus === 'Rājasthānī Proverbs';

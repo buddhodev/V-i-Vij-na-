@@ -62,6 +62,7 @@ export type CorpusName =
   | 'Kādambinī'
   | 'Rājasthānī Proverbs'
   | 'Khanār Bacan'
+  | 'Bhadrabāhu Saṃhitā'
   | 'Śārdūlakarṇāvadāna'
   | 'ICAR / CRIDA ITK';
 
@@ -77,6 +78,7 @@ export const CORPORA: readonly CorpusName[] = [
   'Kādambinī',
   'Rājasthānī Proverbs',
   'Khanār Bacan',
+  'Bhadrabāhu Saṃhitā',
   'Śārdūlakarṇāvadāna',
   'ICAR / CRIDA ITK',
 ] as const;
@@ -1232,6 +1234,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     gsRulesText,
     guruRulesText,
     khanarRulesText,
+    bhadrabahuRulesText,
     djRulesText,
     notesText,
     predsText,
@@ -1299,6 +1302,9 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     fetchCsvText('/assets/aistudio/Astronomical_Rain_Rules_Gargi_Samhita.csv'),
     fetchCsvText('/assets/aistudio/Book1_ebb622d1.csv'),
     fetchCsvText('/assets/aistudio/Astronomical_Rain_Rules_Khanar_Bacan.csv'),
+    fetchCsvText(
+      '/assets/aistudio/Astronomical_Rain_Rules_Bhadrabahu_Samhita.csv',
+    ),
     fetchCsvText('/assets/aistudio/dj_4c2532d5.csv'),
     fetchCsvText(
       '/assets/aistudio/Astronomical_Rain_Rules_BS_Narada_Narapati-Notes_8094c7d7.csv',
@@ -1525,8 +1531,13 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     'KB',
     'Khanār Bacan',
   );
+  const bhadrabahuRules = normalizeClassicalRuleRows(
+    parseCsvRows<Record<string, string>>(bhadrabahuRulesText),
+    'BB',
+    'Bhadrabāhu Saṃhitā',
+  );
 
-  // 8–13. Uploaded 6-text concatenated astronomical corpus (1,774 rules)
+  // 9–14. Uploaded 6-text concatenated astronomical corpus (1,774 rules)
   const djRules = parseDjConcatenatedCsv(djRulesText);
 
   const rules: TraditionalRule[] = [
@@ -1537,6 +1548,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
     ...gsRules,
     ...guruRules,
     ...khanarRules,
+    ...bhadrabahuRules,
     ...djRules,
   ];
 
@@ -1556,7 +1568,7 @@ export async function loadAllDatasets(): Promise<AppDataset> {
       n.item === 'Row counts'
         ? {
             item: `Row counts (${CORPORA.length}-text astronomical corpus)`,
-            note: `Total: ${rules.length} rules across ${CORPORA.length} texts (${pureAstroCount} pure astronomical; ${mixedCount} mixed astronomical + atmospheric/omen whose non-astronomical terms are logged & dropped during falsification testing). Breakdown: KP ${kpRules.length}, BS ${bsRules.length}, NM ${nmRules.length}, NJ ${njRules.length}, GS ${gsRules.length}, Gurusaṃhitā ${guruRules.length}, Khanār Bacan ${khanarRules.length}, Meghamālā / Meghamahodaya / Kādambinī / Rājasthānī Proverbs / Śārdūlakarṇāvadāna / ICAR-CRIDA ITK: ${djRules.length}.`,
+            note: `Total: ${rules.length} rules across ${CORPORA.length} texts (${pureAstroCount} pure astronomical; ${mixedCount} mixed astronomical + atmospheric/omen whose non-astronomical terms are logged & dropped during falsification testing). Breakdown: KP ${kpRules.length}, BS ${bsRules.length}, NM ${nmRules.length}, NJ ${njRules.length}, GS ${gsRules.length}, Gurusaṃhitā ${guruRules.length}, Khanār Bacan ${khanarRules.length}, Bhadrabāhu Saṃhitā ${bhadrabahuRules.length}, Meghamālā / Meghamahodaya / Kādambinī / Rājasthānī Proverbs / Śārdūlakarṇāvadāna / ICAR-CRIDA ITK: ${djRules.length}.`,
           }
         : n,
     );
@@ -1575,7 +1587,11 @@ export async function loadAllDatasets(): Promise<AppDataset> {
   });
   editorialNotes.splice(8, 0, {
     item: 'Khanār Bacan (খনার বচন)',
-    note: '19 Bengali astronomical rain, crop, and agricultural-calendar sayings from Khanār Bacan bā Jyotiṣ Saṃgraha (comp. Rāmlāl Śīl, Prathama & Dvitīya Adhyāya, PDF pp. 15–47), with original Bengali verses and English prose glosses.',
+    note: '27 astronomical rain, crop, and agricultural-calendar sayings from Khanār Bacan bā Jyotiṣ Saṃgraha (coll. & publ. Rāmlāl Śīl, Calcutta, B.S. 1332; Prathama & Dvitīya Adhyāya, PDF pp. 15–47, plus 7 Pariśiṣṭa ka appendix sayings), with Sanskrit verse renderings, original Bengali verses, and English translations.',
+  });
+  editorialNotes.splice(9, 0, {
+    item: 'Bhadrabāhu Saṃhitā',
+    note: '43 astronomical monsoon and cloud-conception (garbha) rules from Bhadrabāhu Saṃhitā, ed. & Hindi tr. Nemichandra Shastri Jyotishacharya (Bharatiya Jnanpith), covering Daśama Adhyāya (Varṣaṇa — first rain by nakṣatra, vv. 10.2–54) and Dvādaśa Adhyāya (Garbhavāta-lakṣaṇa, vv. 12.2–33).',
   });
   editorialNotes.push({
     item: '6-Text Expansion (dj.csv)',

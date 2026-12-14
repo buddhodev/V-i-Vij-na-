@@ -1,0 +1,317 @@
+{
+  "generated_at": "2026-12-11T04:44:40.891Z",
+  "precession_constants": {
+    "iau2006_rate_arcsec_per_yr": 50.28796,
+    "lahiri_ayanamsa_2026_deg": 24.2203,
+    "lahiri_ayanamsa_2026_days": 24.57,
+    "varahamihira_550ce_to_2026_deg": 20.6181,
+    "varahamihira_550ce_to_2026_days": 20.92,
+    "gargi_100bce_to_2026_deg": 29.6978,
+    "gargi_100bce_to_2026_days": 30.13
+  },
+  "counts": {
+    "total_paired_rules": 16,
+    "total_frame_tests_fdr": 48,
+    "tier2_pairs": 9,
+    "tier3_pairs": 7,
+    "tier3_pass_sidereal_q10": 0,
+    "tier3_pass_550ce_q10": 0,
+    "tier3_pass_tropical_q10": 0
+  },
+  "solar_window_alignment": [
+    {
+      "frame": "sidereal",
+      "label": "Modern Sidereal (Lahiri)",
+      "shift_deg_2026": 0,
+      "shift_days_2026": 0,
+      "mula_bharani_window_2024": "12-17 → 05-11",
+      "ardra_svati_window_2024": "06-23 → 11-06",
+      "ardra_svati_jjas_day_overlap_pct": 73.4,
+      "ardra_svati_mean_rain_mm": 846.3,
+      "jjas_mean_rain_mm": 879.6,
+      "corr_ardra_svati_vs_jjas": 0.9391
+    },
+    {
+      "frame": "epoch550",
+      "label": "De-Precessed Varāhamihira (~550 CE)",
+      "shift_deg_2026": 20.62,
+      "shift_days_2026": 20.9,
+      "mula_bharani_window_2024": "11-27 → 04-20",
+      "ardra_svati_window_2024": "06-01 → 10-16",
+      "ardra_svati_jjas_day_overlap_pct": 88.1,
+      "ardra_svati_mean_rain_mm": 919.7,
+      "jjas_mean_rain_mm": 879.6,
+      "corr_ardra_svati_vs_jjas": 0.9887
+    },
+    {
+      "frame": "tropical",
+      "label": "De-Precessed Tropical (0° Ayanāṃśa)",
+      "shift_deg_2026": 24.22,
+      "shift_days_2026": 24.6,
+      "mula_bharani_window_2024": "11-23 → 04-16",
+      "ardra_svati_window_2024": "05-28 → 10-13",
+      "ardra_svati_jjas_day_overlap_pct": 88.2,
+      "ardra_svati_mean_rain_mm": 918.8,
+      "jjas_mean_rain_mm": 879.6,
+      "corr_ardra_svati_vs_jjas": 0.9926
+    }
+  ],
+  "indore_daily_precession": [
+    {
+      "frame": "sidereal",
+      "mean_ante_mm": 27.3,
+      "mean_ardra_svati_mm": 1046,
+      "mean_jjas_mm": 1014.7,
+      "capture_ratio_pct": 103.1,
+      "yearly": [
+        {
+          "year": 2021,
+          "anteMm": 12,
+          "monMm": 928.1,
+          "jjasMm": 836.1
+        },
+        {
+          "year": 2022,
+          "anteMm": 25.2,
+          "monMm": 1105.6,
+          "jjasMm": 1044.4
+        },
+        {
+          "year": 2023,
+          "anteMm": 48.7,
+          "monMm": 1261.5,
+          "jjasMm": 1293
+        },
+        {
+          "year": 2024,
+          "anteMm": 23.1,
+          "monMm": 888.8,
+          "jjasMm": 885.3
+        }
+      ]
+    },
+    {
+      "frame": "epoch550",
+      "mean_ante_mm": 39.5,
+      "mean_ardra_svati_mm": 1074.4,
+      "mean_jjas_mm": 1014.7,
+      "capture_ratio_pct": 105.9,
+      "yearly": [
+        {
+          "year": 2021,
+          "anteMm": 31.4,
+          "monMm": 920,
+          "jjasMm": 836.1
+        },
+        {
+          "year": 2022,
+          "anteMm": 43.3,
+          "monMm": 1148.7,
+          "jjasMm": 1044.4
+        },
+        {
+          "year": 2023,
+          "anteMm": 23.8,
+          "monMm": 1293,
+          "jjasMm": 1293
+        },
+        {
+          "year": 2024,
+          "anteMm": 59.5,
+          "monMm": 935.9,
+          "jjasMm": 885.3
+        }
+      ]
+    },
+    {
+      "frame": "tropical",
+      "mean_ante_mm": 39.1,
+      "mean_ardra_svati_mm": 1073.1,
+      "mean_jjas_mm": 1014.7,
+      "capture_ratio_pct": 105.8,
+      "yearly": [
+        {
+          "year": 2021,
+          "anteMm": 31.4,
+          "monMm": 929.3,
+          "jjasMm": 836.1
+        },
+        {
+          "year": 2022,
+          "anteMm": 43.3,
+          "monMm": 1148.7,
+          "jjasMm": 1044.4
+        },
+        {
+          "year": 2023,
+          "anteMm": 22.3,
+          "monMm": 1302.1,
+          "jjasMm": 1293
+        },
+        {
+          "year": 2024,
+          "anteMm": 59.5,
+          "monMm": 912.4,
+          "jjasMm": 885.3
+        }
+      ]
+    }
+  ],
+  "holdout_precession_ablation": [
+    {
+      "window": "Holdout 2017–2026 (n=10)",
+      "model_group": "Reference (Tier 1 Physical)",
+      "frame": "Frame-Invariant (Ocean–Atmosphere)",
+      "r": 0.642,
+      "rmse_pct": 6.93,
+      "mae_pct": 5.6,
+      "tercile_hit_pct": 80,
+      "hss": 0,
+      "rpss": 0.05
+    },
+    {
+      "window": "IMD MME Sub-Period 2021–2026 (n=6)",
+      "model_group": "Reference (Tier 1 Physical)",
+      "frame": "Frame-Invariant (Ocean–Atmosphere)",
+      "r": 0.865,
+      "rmse_pct": 5,
+      "mae_pct": 4.17,
+      "tercile_hit_pct": 83.3,
+      "hss": 0,
+      "rpss": 0.28
+    },
+    {
+      "window": "Holdout 2017–2026 (n=10)",
+      "model_group": "Model B (Tier 3 Jyotiṣa)",
+      "frame": "Modern Sidereal (Lahiri)",
+      "r": -0.015,
+      "rmse_pct": 8.01,
+      "mae_pct": 7.19,
+      "tercile_hit_pct": 80,
+      "hss": 0,
+      "rpss": 0.062
+    },
+    {
+      "window": "IMD MME Sub-Period 2021–2026 (n=6)",
+      "model_group": "Model B (Tier 3 Jyotiṣa)",
+      "frame": "Modern Sidereal (Lahiri)",
+      "r": -0.101,
+      "rmse_pct": 7.73,
+      "mae_pct": 6.55,
+      "tercile_hit_pct": 83.3,
+      "hss": 0,
+      "rpss": 0.021
+    },
+    {
+      "window": "Holdout 2017–2026 (n=10)",
+      "model_group": "Model D (Tier 1 + Tier 2 ITK)",
+      "frame": "Modern Sidereal (Lahiri)",
+      "r": 0.455,
+      "rmse_pct": 7.69,
+      "mae_pct": 6.68,
+      "tercile_hit_pct": 80,
+      "hss": 0,
+      "rpss": -0.042
+    },
+    {
+      "window": "IMD MME Sub-Period 2021–2026 (n=6)",
+      "model_group": "Model D (Tier 1 + Tier 2 ITK)",
+      "frame": "Modern Sidereal (Lahiri)",
+      "r": 0.647,
+      "rmse_pct": 6.47,
+      "mae_pct": 5.67,
+      "tercile_hit_pct": 83.3,
+      "hss": 0,
+      "rpss": 0.022
+    },
+    {
+      "window": "Holdout 2017–2026 (n=10)",
+      "model_group": "Model B (Tier 3 Jyotiṣa)",
+      "frame": "De-Precessed ~550 CE (−21 d)",
+      "r": -0.208,
+      "rmse_pct": 8.17,
+      "mae_pct": 7.38,
+      "tercile_hit_pct": 80,
+      "hss": 0,
+      "rpss": 0.024
+    },
+    {
+      "window": "IMD MME Sub-Period 2021–2026 (n=6)",
+      "model_group": "Model B (Tier 3 Jyotiṣa)",
+      "frame": "De-Precessed ~550 CE (−21 d)",
+      "r": -0.253,
+      "rmse_pct": 7.72,
+      "mae_pct": 6.62,
+      "tercile_hit_pct": 83.3,
+      "hss": 0,
+      "rpss": 0.019
+    },
+    {
+      "window": "Holdout 2017–2026 (n=10)",
+      "model_group": "Model D (Tier 1 + Tier 2 ITK)",
+      "frame": "De-Precessed ~550 CE (−21 d)",
+      "r": 0.486,
+      "rmse_pct": 8.01,
+      "mae_pct": 6.91,
+      "tercile_hit_pct": 80,
+      "hss": 0,
+      "rpss": -0.016
+    },
+    {
+      "window": "IMD MME Sub-Period 2021–2026 (n=6)",
+      "model_group": "Model D (Tier 1 + Tier 2 ITK)",
+      "frame": "De-Precessed ~550 CE (−21 d)",
+      "r": 0.763,
+      "rmse_pct": 6.4,
+      "mae_pct": 5.83,
+      "tercile_hit_pct": 83.3,
+      "hss": 0,
+      "rpss": 0.137
+    },
+    {
+      "window": "Holdout 2017–2026 (n=10)",
+      "model_group": "Model B (Tier 3 Jyotiṣa)",
+      "frame": "De-Precessed Tropical (−24 d)",
+      "r": 0.029,
+      "rmse_pct": 7.92,
+      "mae_pct": 7.13,
+      "tercile_hit_pct": 80,
+      "hss": 0,
+      "rpss": 0.05
+    },
+    {
+      "window": "IMD MME Sub-Period 2021–2026 (n=6)",
+      "model_group": "Model B (Tier 3 Jyotiṣa)",
+      "frame": "De-Precessed Tropical (−24 d)",
+      "r": 0.097,
+      "rmse_pct": 7.53,
+      "mae_pct": 6.45,
+      "tercile_hit_pct": 83.3,
+      "hss": 0,
+      "rpss": 0.046
+    },
+    {
+      "window": "Holdout 2017–2026 (n=10)",
+      "model_group": "Model D (Tier 1 + Tier 2 ITK)",
+      "frame": "De-Precessed Tropical (−24 d)",
+      "r": 0.53,
+      "rmse_pct": 7.87,
+      "mae_pct": 6.74,
+      "tercile_hit_pct": 80,
+      "hss": 0,
+      "rpss": 0.021
+    },
+    {
+      "window": "IMD MME Sub-Period 2021–2026 (n=6)",
+      "model_group": "Model D (Tier 1 + Tier 2 ITK)",
+      "frame": "De-Precessed Tropical (−24 d)",
+      "r": 0.831,
+      "rmse_pct": 6.15,
+      "mae_pct": 5.58,
+      "tercile_hit_pct": 83.3,
+      "hss": 0,
+      "rpss": 0.202
+    }
+  ],
+  "naksatra_rain_profile_count": 27
+}

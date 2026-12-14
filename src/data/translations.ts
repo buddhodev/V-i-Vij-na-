@@ -81,7 +81,6 @@ export const TEXT: Record<Language, Record<string, string>> = {
     knowledge: 'Traditional Knowledge',
     insights: 'Insights & Reports',
     method: 'Methodology',
-    gridded: 'Data Upload Folder',
     disclaimer:
       'Research prototype · Historical observations through 2016 (primary) & 1901–2024 Whole-India archive stored for examination · Not a live forecast or an official warning',
     hero_eyebrow: 'MISRI · MI FOR A SUSTAINABLE RURAL INDIA',
@@ -141,10 +140,10 @@ export const TEXT: Record<Language, Record<string, string>> = {
     missing_climate:
       'Evaluated: rainfall baselines, 16 pre-31-May sidereal astronomical features (from all 5 classical texts), astronomical hybrids, and a 30-seed matched random-feature control. Still not evaluated: climate-driver models (ENSO/IOD), because numeric climate-index datasets have not been supplied.',
     rules_intro:
-      'Browse 2,619 astronomical monsoon, crop & price rules across 13 classical and folk texts (including Kṛṣi Parāśara, Bṛhat Saṃhitā, Nāradīya Mayūracitra, Narapati Jayacaryā, Gārgī Saṃhitā, Gurusaṃhitā, Meghamālā, Meghamahodaya, Kādambinī, Rājasthānī Proverbs, Khanār Bacan, Śārdūlakarṇāvadāna, and ICAR/CRIDA ITK). Documented does NOT mean validated.',
+      'Browse 2,670 astronomical monsoon, crop & price rules across 14 classical and folk texts (including Kṛṣi Parāśara, Bṛhat Saṃhitā, Nāradīya Mayūracitra, Narapati Jayacaryā, Gārgī Saṃhitā, Gurusaṃhitā, Meghamālā, Meghamahodaya, Kādambinī, Rājasthānī Proverbs, Khanār Bacan, Bhadrabāhu Saṃhitā, Śārdūlakarṇāvadāna, and ICAR/CRIDA ITK). Documented does NOT mean validated.',
     all_categories: 'All categories',
     all_subcategories: 'All subcategories',
-    all_corpora: 'All 13 texts',
+    all_corpora: 'All 14 texts',
     corpus_filter: 'Classical text (corpus)',
     category_filter: 'Rule category',
     subcategory_filter: 'Method type / subcategory',
@@ -274,7 +273,6 @@ export const TEXT: Record<Language, Record<string, string>> = {
     knowledge: 'पारंपरिक ज्ञान',
     insights: 'निष्कर्ष और रिपोर्ट',
     method: 'कार्यप्रणाली',
-    gridded: 'ग्रिडेड डेटा फ़ोल्डर',
     disclaimer:
       'शोध प्रोटोटाइप · 2016 तक के प्राथमिक अवलोकन व 1901–2024 अखिल-भारत परीक्षण संग्रह · लाइव पूर्वानुमान या आधिकारिक चेतावनी नहीं',
     hero_eyebrow: 'MISRI · सतत ग्रामीण भारत के लिए एमआई',
@@ -334,10 +332,10 @@ export const TEXT: Record<Language, Record<string, string>> = {
     missing_climate:
       'परीक्षण पूरा: वर्षा बेसलाइन, 5 शास्त्रीय ग्रंथों से 16 प्री-31-मई खगोलीय संकेतक, खगोल-हाइब्रिड मॉडल और 30-सीड यादृच्छिक फ़ीचर कंट्रोल। अभी अपरीक्षित: ENSO/IOD जलवायु-चालक मॉडल (आवश्यक संख्यात्मक डेटा उपलब्ध नहीं है)।',
     rules_intro:
-      '13 शास्त्रीय एवं लोक ग्रंथों (कृषि पराशर, बृहत् संहिता, नारदीय मयूरचित्र, नरपति जयचर्या, गार्गी संहिता, गुरुसंहिता, मेघमाला, मेघमहोदय, कादम्बिनी, राजस्थानी कहावतें, खनार बचन, शार्दूलकर्णावदान व ICAR/CRIDA ITK) से 2,619 खगोलीय वर्षा-नियम देखें। दस्तावेज़ में दर्ज होना वैज्ञानिक प्रमाण नहीं है।',
+      '14 शास्त्रीय एवं लोक ग्रंथों (कृषि पराशर, बृहत् संहिता, नारदीय मयूरचित्र, नरपति जयचर्या, गार्गी संहिता, गुरुसंहिता, मेघमाला, मेघमहोदय, कादम्बिनी, राजस्थानी कहावतें, खनार बचन, भद्रबाहु संहिता, शार्दूलकर्णावदान व ICAR/CRIDA ITK) से 2,670 खगोलीय वर्षा-नियम देखें। दस्तावेज़ में दर्ज होना वैज्ञानिक प्रमाण नहीं है।',
     all_categories: 'सभी श्रेणियाँ',
     all_subcategories: 'सभी उपश्रेणियाँ',
-    all_corpora: 'सभी 13 ग्रंथ',
+    all_corpora: 'सभी 14 ग्रंथ',
     corpus_filter: 'शास्त्रीय ग्रंथ (संग्रह)',
     category_filter: 'नियम श्रेणी',
     subcategory_filter: 'विधि प्रकार / उपश्रेणी',
@@ -467,7 +465,6 @@ export const TEXT: Record<Language, Record<string, string>> = {
     knowledge: 'पारम्परिक-ज्ञानम्',
     insights: 'निष्कर्षाः प्रतिवेदनानि च',
     method: 'कार्यपद्धतिः',
-    gridded: 'ग्रिड्-दत्तांश-कोशः',
     disclaimer:
       'अनुसन्धान-प्रारूपम् · २०१६ पर्यन्तं प्राथमिक-अवलोकनानि तथा १९०१–२०२४ अखिलभारत-परीक्षणसंग्रहः · न प्रत्यक्ष-पूर्वानुमानं न वा आधिकारिक-चेतावनी',
     hero_eyebrow: 'MISRI · धारणीय-ग्रामीण-भारताय प्रावृट्-प्रज्ञानम्',
@@ -527,10 +524,10 @@ export const TEXT: Record<Language, Record<string, string>> = {
     missing_climate:
       'परीक्षितम्: वृष्टि-आधारप्रतिरूपाः, ५ शास्त्रीयग्रन्थेभ्यः १६ पूर्व-३१-मई खगोलसंकेतकाः, खगोल-सङ्करप्रतिरूपाः, तथा ३०-बीज यादृच्छिक-नियन्त्रणम्। अद्यापि अपरीक्षितम्: ENSO/IOD जलवायु-प्रतिरूपम् (संख्यात्मक-दत्तांशः न प्रदत्तः)।',
     rules_intro:
-      'त्रयोदशभ्यः शास्त्रीयलोकग्रन्थेभ्यः (कृषिपराशरः, बृहत्संहिता, नारदीयमयूरचित्रम्, नरपतिजयचर्या, गार्गीसंहिता, गुरुसंहिता, मेघमाला, मेघमहोदयः, कादम्बिनी, राजस्थानी-लोकोक्तयः, खनारवचनानि, शार्दूलकर्णावदानम्, ICAR/CRIDA ITK) २,६१९ खगोलवृष्टिनियमान् अवलोकयत। अभिलेखनम् वैज्ञानिक-प्रमाणीकरणं न अस्ति।',
+      'चतुर्दशभ्यः शास्त्रीयलोकग्रन्थेभ्यः (कृषिपराशरः, बृहत्संहिता, नारदीयमयूरचित्रम्, नरपतिजयचर्या, गार्गीसंहिता, गुरुसंहिता, मेघमाला, मेघमहोदयः, कादम्बिनी, राजस्थानी-लोकोक्तयः, खनारवचनानि, भद्रबाहुसंहिता, शार्दूलकर्णावदानम्, ICAR/CRIDA ITK) २,६७० खगोलवृष्टिनियमान् अवलोकयत। अभिलेखनम् वैज्ञानिक-प्रमाणीकरणं न अस्ति।',
     all_categories: 'सर्वाः श्रेण्यः',
     all_subcategories: 'सर्वाः उपश्रेण्यः',
-    all_corpora: 'सर्वे १३ ग्रन्थाः',
+    all_corpora: 'सर्वे १४ ग्रन्थाः',
     corpus_filter: 'शास्त्रीयग्रन्थः (संग्रहः)',
     category_filter: 'नियम-श्रेणी',
     subcategory_filter: 'विधिप्रकारः / उपश्रेणी',

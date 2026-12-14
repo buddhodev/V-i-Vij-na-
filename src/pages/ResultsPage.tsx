@@ -10,6 +10,7 @@ import { Era5PremonsoonSection } from '../components/Era5PremonsoonSection';
 import { ImdGriddedSection } from '../components/ImdGriddedSection';
 import { JyotisaReportSection } from '../components/JyotisaReportSection';
 import { PhysicalIndicesSnowSection } from '../components/PhysicalIndicesSnowSection';
+import { PrecessionAblationSection } from '../components/PrecessionAblationSection';
 import { PublicationVerificationSection } from '../components/PublicationVerificationSection';
 import { TminDtrAstroSection } from '../components/TminDtrAstroSection';
 import {
@@ -159,6 +160,7 @@ export function ResultsPage({
 }) {
   const [activeTab, setActiveTab] = useState<
     | 'publication_report'
+    | 'precession_ablation'
     | 'jyotisa'
     | 'climate'
     | 'physical_snow'
@@ -467,6 +469,17 @@ export function ResultsPage({
         >
           Jyotiṣa Falsification Report (Steps 1–6 · Formulas A–H)
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('precession_ablation')}
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+            activeTab === 'precession_ablation'
+              ? 'bg-[var(--bg-button)] text-white border-[var(--border-strong)]'
+              : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-card)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          Precession Correction (Tropical vs. Sidereal · 1951–2026)
+        </button>
         {climateDriversAnnual.length > 0 && (
           <button
             type="button"
@@ -552,6 +565,8 @@ export function ResultsPage({
 
       {activeTab === 'publication_report' ? (
         <PublicationVerificationSection imdRegionalTargets={imdRegionalTargets} />
+      ) : activeTab === 'precession_ablation' ? (
+        <PrecessionAblationSection />
       ) : activeTab === 'climate' && climateDriversAnnual.length > 0 ? (
         <EnsoIodBaselineSection
           driversAnnual={climateDriversAnnual}
